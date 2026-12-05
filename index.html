@@ -4,12 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다. Seoul subway door-side guide: which doors open at every stop, the quiet side, quick-transfer cars and train times. In Korean and English.">
+<meta name="description" content="수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.">
+<link rel="canonical" href="https://henmoogi.github.io/jjangbaki/">
+<link rel="alternate" hreflang="ko" href="https://henmoogi.github.io/jjangbaki/">
+<link rel="alternate" hreflang="en" href="https://henmoogi.github.io/jjangbaki/en/">
+<link rel="alternate" hreflang="x-default" href="https://henmoogi.github.io/jjangbaki/en/">
 <meta property="og:title" content="짱박이 Jjangbaki">
 <meta property="og:description" content="수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henmoogi.github.io/jjangbaki/">
-<style>[hidden]{display:none!important}body{margin:0}</style>
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Jjangbaki">
+<meta property="og:image" content="https://henmoogi.github.io/jjangbaki/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jjangbaki showing a Seoul subway route with the side the doors open at each stop">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"짱박이","alternateName":["Jjangbaki","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/","description":"수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script>
+window.JJ_SITE = { lang: 'ko', root: '' };
+(function () {
+  var v = null;
+  try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
+  if (!v) { var m = /(?:^|;)eonumun\.lang=(ko|en)/.exec(window.name || ''); if (m) v = m[1]; }
+  window.JJ_SITE.chosen = v;
+  if (v === 'en') location.replace('en/' + location.search + location.hash);
+})();
+</script>
+<style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}.lang-hint{margin:0;font-size:14px}.lang-hint a{color:var(--focus);font-weight:500}</style>
 <title>짱박이</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,10 +394,22 @@ button.name[aria-expanded="true"] strong { text-decoration-color: var(--ink); }
 </head>
 <body>
 <div class="wrap">
+<p class="lang-hint" id="lang-hint" lang="en" hidden><a href="en/" hreflang="en">This guide is also in English →</a></p>
+<script>
+(function () {
+  var hint = document.getElementById('lang-hint');
+  var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
+  if (!window.JJ_SITE.chosen && !/^ko\b/i.test(nav)) hint.hidden = false;
+  hint.firstChild.addEventListener('click', function () {
+    try { localStorage.setItem('eonumun.lang', 'en'); } catch (e) {}
+    window.name = (window.name || '').replace(/(?:^|;)eonumun\.lang=(ko|en)/g, '') + ';eonumun.lang=en';
+  });
+})();
+</script>
   <header class="top">
     <div class="mark" data-en="Jjangbak<b>i</b>">짱박<b>이</b></div>
     <div class="tag" data-en="See which doors open at every stop, and ride on the side that opens least">역마다 열리는 문을 보고, 덜 열리는 쪽에 짱박혀 가요</div>
-    <button type="button" class="lang" id="lang" lang="en" aria-label="Show in English" data-en="한국어" data-en-aria="한국어로 보기">EN</button>
+    <a class="lang" id="lang" href="en/" hreflang="en" lang="en" aria-label="Show in English" data-en="한국어" data-en-aria="한국어로 보기">EN</a>
   </header>
 
   <form class="search" id="form" autocomplete="off">
@@ -456,7 +491,7 @@ button.name[aria-expanded="true"] strong { text-decoration-color: var(--ink); }
       <li data-en="Departure time is 'Now' by default. Change the time, or pick Weekday or Sat · holiday, to see the train you would catch then. Saturdays and public holidays use the holiday timetable.">출발 시각은 '지금'이 기본이에요. 시각을 바꾸거나 평일·토·휴일을 고르면 그때 탈 열차로 다시 찾아요. 토요일과 공휴일은 휴일 시간표를 써요.</li>
       <li data-en="The time chips under the arrival time are the next trains from your start station, each with its arrival. Tap one to see the whole trip on that train, changes included. 'Same arrival' means it still meets the same connecting train, so you can leave later and arrive at the same time.">도착 시각 아래 시각 칩은 출발역에서 탈 수 있는 다음 열차들과 각각의 도착 시각이에요. 칩을 누르면 그 열차를 탔을 때의 경로(갈아탈 열차 포함)로 바꿔 보여 줘요. '도착 같음'은 늦게 타도 같은 열차로 갈아타서 도착 시각이 같다는 뜻이에요.</li>
       <li data-en="Right of each station: the time your train stops there and the lines you can change to. Where there is no timetable it shows minutes from the start (an estimate). The number next to a line badge is the car and door to get off at for the quickest change to that line: '3-2' is car 3, door 2, and when it depends on direction both are shown, like '3-2·7-1'. The change you actually make on this route is outlined.">각 역 오른쪽에는 시간표로 찾은 열차가 그 역에 서는 시각과 갈아탈 수 있는 노선을 적었어요. 시간표가 없는 구간은 출발 후 걸리는 시간(어림)이에요. 노선 배지 옆 숫자는 그 노선으로 빨리 갈아타려면 내릴 칸과 문이에요. 예를 들어 '3-2'는 3번째 칸 2번 문이고, 방향에 따라 다르면 '3-2·7-1'처럼 둘 다 적어요. 이번 경로에서 실제로 갈아타는 곳은 테두리로 표시돼요.</li>
-      <li data-en="Tap a door marker to correct it to the side that actually opened. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Collected fixes are checked and then added for everyone in the next version.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">문 표시를 누르면 실제로 열린 쪽으로 고칠 수 있어요. 고친 값은 이 기기에서 바로 반영돼요. <span id="fix-note">모인 값은 확인을 거쳐 다음 판에 모두에게 반영해요.</span> <span class="fixcount" id="fixcount"></span></li>
+      <li data-en="Tap a door marker to correct it to the side that actually opened. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Other devices and other riders do not see it.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">문 표시를 누르면 실제로 열린 쪽으로 고칠 수 있어요. 고친 값은 이 기기에서 바로 반영돼요. <span id="fix-note">다른 기기나 다른 사람에게는 보이지 않아요.</span> <span class="fixcount" id="fixcount"></span></li>
       <li data-en="Tap a station name (dotted underline) to see where the name comes from.">역 이름(점선 밑줄)을 누르면 그 이름이 어디서 왔는지 보여 줘요.</li>
     </ul>
     <h3 data-en="Data and limits">자료와 한계</h3>
@@ -764,8 +799,10 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // ---- language: Korean unless chosen otherwise, or the browser is set to another language ----
-  // the choice is kept in local storage and, where that is blocked, in window.name for this tab
-  const LANG = (() => {
+  // the choice is kept in local storage and, where that is blocked, in window.name for this tab.
+  // The GitHub Pages copy has one page per language (build_site.py sets window.JJ_SITE): there the address decides.
+  const SITE = window.JJ_SITE || null;
+  const LANG = SITE ? SITE.lang : (() => {
     let v = null; try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
     if (!v) { const m = /(?:^|;)eonumun\.lang=(ko|en)/.exec(window.name || ''); if (m) v = m[1]; }
     if (v === 'ko' || v === 'en') return v;
@@ -780,7 +817,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   const headOf = (h) => EN ? (HEAD_EN[h] || nameOf(h)) : h;
   if (EN) {
     document.documentElement.lang = 'en';
-    document.title = 'Jjangbaki';
+    if (!SITE) document.title = 'Jjangbaki';   // the English page there has its own title
     for (const e of document.querySelectorAll('[data-en]')) e.innerHTML = e.dataset.en;
     for (const e of document.querySelectorAll('[data-en-aria]')) e.setAttribute('aria-label', e.dataset.enAria);
     $('lang').lang = 'ko';
@@ -790,7 +827,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const next = EN ? 'ko' : 'en';
     try { localStorage.setItem('eonumun.lang', next); } catch (e) {}
     window.name = (window.name || '').replace(/(?:^|;)eonumun\.lang=(ko|en)/g, '') + ';eonumun.lang=' + next;
-    location.reload();
+    if (!SITE) location.reload();   // on GitHub Pages the switch is a link to the other language's page
   });
   const SIDE = EN ? { L: 'Left', R: 'Right' } : { L: '왼쪽', R: '오른쪽' };
   if (EN) for (const s of allStations) { const k = keyOf(nameOf(s)); if (!byKey.has(k)) byKey.set(k, s); const full = nameOf(s).toLowerCase().replace(/[^a-z0-9]/g, ''); if (!byKey.has(full)) byKey.set(full, s); }
@@ -850,7 +887,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const k = `${L}_${day}`;
     if (k in TT) return TT[k];
     TT[k] = 'loading';
-    fetch(`tt/${k}.json`).then(r => r.ok ? r.json() : null)
+    fetch(`${SITE ? SITE.root : ''}tt/${k}.json`).then(r => r.ok ? r.json() : null)
       .then(doc => { TT[k] = doc ? makeTimetable(doc) : null; }, () => { TT[k] = null; })
       .then(() => { if (current) render(); });
     return 'loading';

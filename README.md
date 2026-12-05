@@ -7,12 +7,12 @@
 
 ## 👉 바로 쓰기
 
-**https://henmoogi.github.io/jjangbaki/**
+**https://henmoogi.github.io/jjangbaki/** (영어 English: **https://henmoogi.github.io/jjangbaki/en/**)
 
 1. 노선도에서 출발역과 도착역을 누르거나, '역 이름으로 찾기'에서 역 이름을 입력합니다.
 2. 경로는 **아래에서 위로** 읽습니다. 출발역이 맨 아래, 도착역이 맨 위입니다.
 3. 칸마다 '탈 때 / 짱박 자리 / 내릴 때'가 나옵니다. 짱박 자리 쪽 문 앞에 서면 중간 역에서 덜 밀립니다.
-4. 오른쪽 위 **EN** 단추로 영어 화면으로 바꿀 수 있습니다. 처음 열 때는 휴대폰·브라우저 언어가 한국어가 아니면 영어로 열립니다.
+4. 오른쪽 위 **EN** 단추를 누르면 영어 페이지(`/en/`)로 갑니다. 한 번 영어를 고르면 그 뒤로는 한국어 주소로 열어도 영어 페이지로 갑니다(영어 페이지의 '한국어' 단추로 되돌림). 휴대폰·브라우저 언어가 한국어가 아니면 한국어 페이지 맨 위에 영어 페이지 링크가 나옵니다.
 
 ## 기능
 
@@ -25,7 +25,7 @@
 
 ## 서버로 보내는 것이 없습니다
 
-- 페이지는 HTML 파일 하나(`index.html`)와 노선별 시간표 파일(`tt/`)뿐입니다. 고른 역이나 고친 값은 브라우저 안에만 저장됩니다.
+- 페이지는 한국어·영어 HTML 파일(`index.html`, `en/index.html`)과 노선별 시간표 파일(`tt/`)뿐입니다. 고른 역이나 고친 값은 브라우저 안에만 저장됩니다.
 - 외부에서 불러오는 것은 글꼴(Google Fonts)뿐입니다.
 
 ## 한계
@@ -42,7 +42,7 @@
 ## English
 
 **Jjangbaki** shows, for a route on the Seoul metropolitan subway, **which side the doors open at every stop**, the **quiet side** (the side whose doors open least on the way, so fewer people push past you), quick-transfer cars and the times of the train you would catch.
-No install, no sign-up: open **https://henmoogi.github.io/jjangbaki/** and tap **EN** at the top right (it opens in English by default when your phone or browser is not set to Korean).
+No install, no sign-up: open **https://henmoogi.github.io/jjangbaki/en/** (the Korean page links to it with **EN** at the top right, and once you pick English the Korean address takes you there too).
 
 - Pick stations on the map or search by name (English or Korean).
 - The route reads **from bottom to top**: your start station is at the bottom.
