@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"짱박이","alternateName":["Jjangbaki","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/","description":"수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
 <script>
-window.JJ_SITE = { lang: 'ko', root: '', v: '75489b385810', tt: '7de87392cd86' };
+window.JJ_SITE = { lang: 'ko', root: '', v: 'da59a35daa5e', tt: '7de87392cd86' };
 (function () {
   var v = null;
   try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
@@ -174,7 +174,10 @@ html[lang="en"] header.top { padding-right: 92px; }
    light, and the names blurred. Gradients are recoloured exactly like backgrounds, so they darken together with the map box. */
 #map .pbm { stop-color: var(--mapbg); }
 #map .pbp { stop-color: var(--panel); }
-#map { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+/* 44판: on a touch screen one finger over the map scrolls the page, two fingers move and zoom the map (map.part.js);
+   on the whole screen ('.big') one finger moves the map */
+#map { width: 100%; height: 100%; display: block; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.mapbox.big #map { touch-action: none; }
 #map.dragging { cursor: grabbing; }
 #map .ml, #map .rc, #map .rl, #map .so, #map .si, #map .io, #map .ii, #map .rso, #map .rsi, #map .rio, #map .rii { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 #map .ml { stroke: var(--c); stroke-width: calc(var(--lw) * 1px); }
@@ -270,7 +273,23 @@ html[lang="en"] header.top { padding-right: 92px; }
 .mappane { background: var(--bar); }
 .mapbox { border: 0; border-radius: 18px 18px 0 0; height: min(56vh, 460px); min-height: 300px; }
 .zoom button { width: 44px; height: 44px; }
-.maphint { font-size: 14px; }
+.maphint { font-size: 14px; bottom: 12px; max-width: calc(100% - 158px); }
+#zfit { font-size: 15px; font-weight: 700; }
+.zbig { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 0; background: var(--bar); color: #fff; font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.twof { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 24px; background: rgba(20, 24, 29, .9); color: #fff; font-size: 17px; font-weight: 700; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.twof.on { opacity: 1; }
+.bigbar, .mapbox.big .zbig, .mapbox.big .maphint, .mapbox:not(.big) .big-go { display: none; }
+/* the map on the whole screen: where the route goes on top, the answer at the foot */
+.mapbox.big { position: fixed; z-index: 8; inset: 0; height: auto; min-height: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--bar); }
+.mapbox.big #map { flex: 1; min-height: 0; background: var(--mapbg); }
+.mapbox.big.flat { position: relative; height: var(--tall, 640px); }
+.mapbox.big .bigbar { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 14px 8px 18px; color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.bigbar span { flex: 1; min-width: 0; }
+.bigbar .pillbtn { background: none; border-color: var(--on-bar); color: #fff; }
+.mapbox.big .zoom { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+.big-go { width: 100%; margin: 0; }
+.big-go[hidden] { display: none; }
+html.mapopen, html.mapopen body { overflow: hidden; }
 .pop-acts button { min-height: 46px; font-size: 16px; }
 .pop-name strong { font-size: 19px; }
 .pop-note { font-size: 14px; }
@@ -685,11 +704,12 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
 
  <div id="pane-map" class="mappane">
       <div class="mapbox" id="mapbox">
+        <div class="bigbar"><span id="big-ends"></span><button type="button" class="pillbtn" id="big-close" data-en="Close">닫기</button></div>
         <svg id="map" role="img" aria-label="수도권 지하철 노선도. 역을 누르면 출발역이나 도착역으로 고를 수 있어요." data-en-aria="Seoul metropolitan subway map. Tap a station to pick it as start or end."></svg>
         <div class="zoom">
           <button type="button" id="zin" aria-label="확대" data-en-aria="Zoom in">+</button>
           <button type="button" id="zout" aria-label="축소" data-en-aria="Zoom out">−</button>
-          <button type="button" id="zfit" aria-label="전체 보기" data-en-aria="Show whole map"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          <button type="button" id="zfit" aria-label="노선 전체 보기" data-en-aria="Show all lines" data-en="All">전체</button>
         </div>
         <div class="pop" id="pop" hidden>
           <div class="pop-name"><strong id="pop-name"></strong><span id="pop-badges" class="badges"></span></div>
@@ -699,7 +719,10 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
           </div>
           <div class="pop-note" id="pop-note" hidden data-en="This station is not in route search yet.">이 역은 아직 경로 검색에 없어요.</div>
         </div>
-        <div class="maphint" id="maphint" data-en="Tap stations, or type names in the doors above · pinch to zoom">역을 누르거나 위 문에 역 이름을 쳐서 고르세요 · 두 손가락으로 확대</div>
+        <div class="maphint" id="maphint" data-en="Tap a station to pick it&lt;br&gt;Two fingers move the map">역을 눌러 고르세요<br>노선도는 두 손가락으로 움직여요</div>
+        <button type="button" class="zbig" id="zbig"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-en="Full screen">크게 보기</span></button>
+        <div class="twof" id="twof" role="status"></div>
+        <button type="button" class="go big-go" id="big-go" hidden></button>
       </div>
  </div>
  <div class="mapbar"><button type="button" id="map-fold" aria-expanded="true" aria-controls="pane-map"></button><button type="button" class="reset" id="reset" data-en="Clear">초기화</button></div>
@@ -2153,7 +2176,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     show();
     if (tripFlat) setTimeout(show, 300);   // the frame around the page grows back a moment later
   }
-  window.addEventListener('popstate', () => { if (trip && trip.big) bigScreen(false, true); });
+  window.addEventListener('popstate', () => { if (mapBig) bigMap(false, true); else if (trip && trip.big) bigScreen(false, true); });
 
   // look at the clock: start the trip when the train shown has left, move it on, end it after the last stop.
   // force: draw again though nothing moved
@@ -2377,6 +2400,56 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   $('map-fold').addEventListener('click', () => foldMap(!$('pane-map').hidden));
 
+  // One finger over the map scrolls the page (map.part.js). Say so when a finger tries to pull the map sideways, and the
+  // first few times when it goes up or down, which is mostly a rider scrolling by.
+  let toldNow = false, twoTimer = 0;
+  function tellTwo(sideways) {
+    if (!sideways) {
+      const n = +store.get('eonumun.two') || 0;
+      if (toldNow || n >= 3) return;
+      toldNow = true; store.set('eonumun.two', String(n + 1));
+    }
+    const e = $('twof');
+    e.textContent = tr('노선도는 두 손가락으로 움직여요', 'Use two fingers to move the map');
+    e.classList.add('on');
+    clearTimeout(twoTimer); twoTimer = setTimeout(() => e.classList.remove('on'), 1600);
+  }
+
+  // the map on the whole screen, where one finger moves it
+  let mapBig = false, stilled = [];
+  function syncBig() {
+    if (!mapBig) return;
+    const f = resolveName($('from').value), t = resolveName($('to').value), go = $('big-go');
+    $('big-ends').textContent = $('msg').textContent || (f || t ? `${f ? nameOf(f) : tr('출발', 'From')} → ${t ? nameOf(t) : tr('도착', 'To')}` : tr('역을 눌러 출발과 도착을 고르세요', 'Tap stations to pick start and end'));
+    go.hidden = $('go').disabled || !f || !t;
+    go.replaceChildren(...[...$('go').childNodes].map(n => { const c = n.cloneNode(true); if (c.removeAttribute) c.removeAttribute('id'); return c; }));
+  }
+  function bigMap(on, fromBack) {
+    if (mapBig === on || !mapApi) return;
+    mapBig = on; $('twof').classList.remove('on');
+    const box = $('mapbox'), flat = on && document.scrollingElement.scrollHeight <= window.innerHeight + 1;
+    if (ownHistory) {   // the phone's back button closes it, as with the on-board full screen
+      const there = history.state && history.state.jjMap;
+      history.scrollRestoration = 'manual';
+      if (on && !there) history.pushState({ jjMap: 1 }, '');
+      else if (!on && there && !fromBack) history.back();
+    }
+    if (flat) box.style.setProperty('--tall', Math.round(Math.min(760, Math.max(520, window.screen.height * 0.8))) + 'px');
+    mapApi.keepCentre(() => { box.classList.toggle('big', on); box.classList.toggle('flat', flat); syncBig(); });
+    document.documentElement.classList.toggle('mapopen', on && !flat);
+    // what lies under the map takes no focus meanwhile
+    for (const e of stilled) e.inert = false;
+    stilled = [];
+    if (on && !flat) for (let e = box; e !== document.body; e = e.parentElement) for (const s of e.parentElement.children) if (s !== e && !s.inert && !/^(SCRIPT|STYLE)$/.test(s.tagName)) { s.inert = true; stilled.push(s); }
+    $(on ? 'big-close' : 'zbig').focus({ preventScroll: true, focusVisible: false });
+    if (flat) box.scrollIntoView({ block: 'start' });
+  }
+  $('zbig').addEventListener('click', () => bigMap(true));
+  $('big-close').addEventListener('click', () => bigMap(false));
+  $('big-go').addEventListener('click', () => { bigMap(false); $('go').click(); });
+  $('mapbox').addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && mapBig && $('pop').hidden) bigMap(false); });
+  for (const id of ['go', 'msg']) new MutationObserver(syncBig).observe($(id), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+
   // which end the next map tap fills
   let pickTarget = 'from';
   function syncPicks() {
@@ -2392,6 +2465,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     $('pick-from').classList.toggle('active', pickTarget === 'from');
     $('pick-to').classList.toggle('active', pickTarget === 'to');
     if (mapApi) mapApi.showEnds(f, t);
+    syncBig();
   }
   const startPick = (which) => { pickTarget = which; syncPicks(); if (mapApi) mapApi.setPicking(true); };
   // a station chosen for one end, by a tap on the map or typed into its window: the next tap fills the other end,
@@ -2406,7 +2480,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       run();
       // after choosing the destination, bring the answer into view; after choosing the start, stay on the map
       const res = $('result');
-      if (which === 'to' && res.getBoundingClientRect().top > window.innerHeight * 0.85) bring(res, 'start');
+      if (!mapBig && which === 'to' && res.getBoundingClientRect().top > window.innerHeight * 0.85) bring(res, 'start');
     }
   }
   // the start and end boxes, the windows of the two doors: tap one to say which end the map fills next, or type a name in it
@@ -2911,6 +2985,22 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
     const stopMotion = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; settle(0); } interacted = true; };
 
+    // One finger belongs to the page (44판): a map as wide as the screen that took every touch held the page still whenever a
+    // scroll began on it. Two fingers move and zoom the map; on the whole screen, and with a mouse, one is enough.
+    const big = () => box.classList.contains('big'), shared = (e) => e.pointerType !== 'mouse' && !big();
+    let one = null;
+    svg.addEventListener('touchstart', (e) => {
+      if (big()) return;
+      if (e.touches.length > 1) { e.preventDefault(); one = null; } else one = [e.touches[0].clientX, e.touches[0].clientY];
+    }, { passive: false });
+    svg.addEventListener('touchmove', (e) => {
+      if (big()) return;
+      if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); return; }
+      if (!one) return;
+      const dx = Math.abs(e.touches[0].clientX - one[0]), dy = Math.abs(e.touches[0].clientY - one[1]);
+      if (Math.hypot(dx, dy) > 24) { one = null; tellTwo(dx > dy); }
+    }, { passive: false });
+
     const pointers = new Map();
     let moved = 0, start = null, pinch = null;
     svg.addEventListener('pointerdown', (e) => {
@@ -2931,9 +3021,10 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
       const r = rect();
       if (pointers.size === 1) {
+        moved = Math.max(moved, Math.hypot(e.clientX - start[0], e.clientY - start[1]));
+        if (shared(e)) return;
         vb.x -= (e.clientX - prev[0]) / r.width * vb.w;
         vb.y -= (e.clientY - prev[1]) / r.height * vb.h;
-        moved = Math.max(moved, Math.hypot(e.clientX - start[0], e.clientY - start[1]));
         if (moved >= 6 && popFor) closePop();
         apply();
       } else if (pointers.size === 2 && pinch) {
@@ -3002,7 +3093,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const mr = SZ ? markerR(s) * (sr.width / vb.w) / K + (s.by1 - s.by0) / 2 * sr.width / vb.w : 6;
       const pw = pop.offsetWidth, ph = pop.offsetHeight;
       let left = clamp(sx - pw / 2, 6, r.width - pw - 6), top = sy - mr - 10 - ph;
-      if (top < 6) { top = Math.min(r.height - ph - 6, sy + mr + 10); pop.classList.add('below'); }
+      if (top < sr.top - r.top + 6) { top = Math.min(r.height - ph - 6, sy + mr + 10); pop.classList.add('below'); }
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
       pop.style.setProperty('--cx', clamp(sx - left, 16, pw - 16) + 'px');
       $('maphint').hidden = true;   // they found the tap; give the map its corner back
@@ -3113,6 +3204,16 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       $('maphint').hidden = false;
       if (rect().width) flyTo(HOME, true); else vb = { ...HOME, h: 0 };
     }
+    // change the size of the box and keep the same place in the middle, at the same scale
+    function keepCentre(change) {
+      stopMotion(); closePop();
+      const k = rect().width / vb.w, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+      change();
+      const r = rect();
+      if (!r.width || !isFinite(k) || !k) return;
+      vb.w = clamp(r.width / k, ...wBounds()); vb.h = vb.w * r.height / r.width; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2;
+      apply();
+    }
     function resize() {
       if (pendingFit && rect().width) { const b = pendingFit; pendingFit = null; flyTo(viewFor(b, 6.5), false); return; }
       apply();
@@ -3121,7 +3222,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     apply();
     relabel();
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => resize()).observe(svg);
-    return { showEnds, showRoute, resize, routeAsked, setPicking, reset };
+    return { showEnds, showRoute, resize, routeAsked, setPicking, reset, keepCentre };
   }
 
   mapApi = buildMap();
