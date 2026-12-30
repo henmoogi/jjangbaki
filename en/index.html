@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14181D">
 <meta name="description" content="See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.">
 <link rel="canonical" href="https://henmoogi.github.io/jjangbaki/en/">
 <link rel="alternate" hreflang="ko" href="https://henmoogi.github.io/jjangbaki/">
@@ -22,130 +23,140 @@
 <meta property="og:image:alt" content="Jjangbaki showing a Seoul subway route with the side the doors open at each stop">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jjangbaki","alternateName":["짱박이","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/en/","description":"See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
-<script>window.JJ_SITE = { lang: 'en', root: '../', v: '0118b967c535', tt: '7de87392cd86' };</script>
-<style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}.lang-hint{margin:0;font-size:14px}.lang-hint a{color:var(--focus);font-weight:500}</style>
+<script>window.JJ_SITE = { lang: 'en', root: '../', v: '75489b385810', tt: '7de87392cd86' };</script>
+<style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}</style>
 <title>Seoul Subway Door Side Guide: which side opens at every stop | Jjangbaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* Layout: one narrow column like a phone held in the carriage; each ride is a strip with a left-door lane, the line rail, and a right-door lane. */
+/* 43판 '노란 문': the screen is the train seen from above. Its left edge is the left wall and its right edge the right wall;
+   an open door is a yellow slab on that wall. Colours, sizes and what goes where: 시안/2026-12-30_디자인/DESIGN_NOTES.md */
 :root {
-  --ground: #E9EDF0;
+  --ground: #E3E7EB;
   --panel: #FFFFFF;
-  --ink: #15202A;
-  --muted: #5A6772;
-  --rule: #D3DAE0;
-  --door: #F2A900;
-  --door-ink: #2A1E00;
-  --door-soft: #FFF2CC;
+  --ink: #14181D;
+  --muted: #4D5660;
+  --rule: #DDE1E5;
+  --bar: #14181D;
+  --bar2: #2A323B;
+  --on-bar: #AEB7C0;
+  --wall: #14181D;
+  --door: #FFB800;
+  --door-ink: #14181D;
+  --door-soft: #FFF1C7;
+  --door-gone: #FFE5A3; --gone-ink: #8A7B4E;
   --focus: #1B6FD1;
-  --warn: #B4361E;
+  --warn: #C22F17;
+  --alarm: #B4361E;
   --mapbg: #FBFCFD;
+  --dw: 96px;       /* width of an open door in the list */
+  --wl: 12px;       /* width of the wall */
   --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --font-mark: "Black Han Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #0E151B; --panel: #16212A; --ink: #E6ECF0; --muted: #96A3AD; --rule: #2A3742;
-    --door: #F5B82E; --door-ink: #231800; --door-soft: #3A2E10; --focus: #6AA8F0; --warn: #F08A6E; --mapbg: #111A21;
+    --ground: #05070A; --panel: #1B2128; --ink: #F0F3F6; --muted: #B4BDC6; --rule: #343E48; --bar: #0B0E12; --bar2: #232B33; --wall: #3D4853;
+    --door-soft: #3B2F0B; --door-gone: #5E4C18; --gone-ink: #B3A06A; --focus: #7DB4F5; --warn: #FF9A80; --mapbg: #111A21;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #0E151B; --panel: #16212A; --ink: #E6ECF0; --muted: #96A3AD; --rule: #2A3742;
-  --door: #F5B82E; --door-ink: #231800; --door-soft: #3A2E10; --focus: #6AA8F0; --warn: #F08A6E; --mapbg: #111A21;
+  --ground: #05070A; --panel: #1B2128; --ink: #F0F3F6; --muted: #B4BDC6; --rule: #343E48; --bar: #0B0E12; --bar2: #232B33; --wall: #3D4853;
+  --door-soft: #3B2F0B; --door-gone: #5E4C18; --gone-ink: #B3A06A; --focus: #7DB4F5; --warn: #FF9A80; --mapbg: #111A21;
   color-scheme: dark;
 }
+@media (min-width: 560px) { :root { --dw: 124px; } }
+@media (max-width: 359px) { :root { --dw: 82px; } .steps .w { display: none; } }
+@media (max-width: 559px) { html[lang="en"] .steps .from { display: none; } }
 * { box-sizing: border-box; }
-body {
-  background: var(--ground); color: var(--ink); font-family: var(--font-body);
-  font-size: 15px; line-height: 1.5;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 40px;
-}
-.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-header.top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.mark { font-family: var(--font-mark); font-size: 32px; letter-spacing: 0.02em; line-height: 1; }
-.mark b { color: var(--door); font-weight: 400; }
-.tag { color: var(--muted); font-size: 14px; word-break: keep-all; text-wrap: balance; }
-/* language switch: top right, out of the way of the brand line */
-header.top { position: relative; padding-right: 60px; }
-html[lang="en"] header.top { padding-right: 80px; }
-.lang { position: absolute; right: 0; top: 2px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 500; }
-.lang:hover { background: var(--ground); }
-/* English names run longer than the Korean ones the stop column was sized for: a size smaller, broken with a hyphen */
-html[lang="en"] .stop .name strong { font-size: 13.5px; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
-html[lang="en"] .stop .name small { line-height: 1.2; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word;
+  padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-
-/* routes kept on this device (42판): one row that scrolls sideways */
-.saved { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
-.saved[hidden] { display: none; }
-.saved::-webkit-scrollbar { display: none; }
-.saved button { flex: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 7px 13px; font-size: 14px; white-space: nowrap; }
-.saved button:hover { border-color: var(--muted); }
-.saved button[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.saved .st { color: var(--door); font-size: 13px; line-height: 1; }
-.saved small { color: var(--muted); font-size: 11.5px; }
-.saved .wipe { border-color: transparent; background: none; color: var(--muted); font-size: 13px; padding-inline: 8px; }
-.title { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; }
-.star { flex: none; border: 1px solid var(--rule); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 3px 11px; font-size: 13px; line-height: 20px; white-space: nowrap; }
-.star:hover { color: var(--ink); }
-.star[aria-pressed="true"] { color: var(--ink); border-color: var(--door); background: var(--door-soft); }
-
-/* search */
-.search { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
-.fields { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; }
-.field { position: relative; min-width: 0; }
-.field label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; pointer-events: none; }
-.field input { width: 100%; height: 46px; border: 1px solid var(--rule); border-radius: 10px; background: var(--ground); padding: 0 12px 0 48px; font-size: 16px; font-weight: 500; }
-.field input:focus { border-color: var(--focus); outline: none; background: var(--panel); }
-.swap { grid-column: 2; grid-row: 1 / span 2; width: 40px; height: 100px; border-radius: 10px; border: 1px solid var(--rule); background: var(--panel); font-size: 18px; color: var(--muted); }
-.swap:hover { color: var(--ink); }
-.suggest { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); max-height: 280px; overflow-y: auto; padding: 4px; }
-.suggest button { width: 100%; display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 9px 10px; border: 0; background: none; border-radius: 8px; text-align: left; }
-.suggest button:hover, .suggest button[aria-selected="true"] { background: var(--ground); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: 560px; margin: 0 auto; background: var(--panel); }
+.ico { display: block; flex: none; }
+.lb { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .badges { display: inline-flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
-.lb { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 18px; }
-.row-opts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; background: var(--ground); }
-.seg button { border: 0; background: none; padding: 5px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.go { border: 0; background: var(--ink); color: var(--panel); padding: 9px 20px; border-radius: 999px; font-weight: 700; }
-.go:disabled { opacity: .35; cursor: default; }
-#route-start { scroll-margin-bottom: 16px; }
-.row-acts { display: flex; gap: 6px; align-items: center; margin-left: auto; }
-.reset { border: 1px solid var(--rule); background: var(--panel); color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-.reset:hover { color: var(--ink); }
-.row-when { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-.row-when .k { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
-.row-when input[type="time"] { height: 34px; border: 1px solid var(--rule); border-radius: 10px; background: var(--ground); padding: 0 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
-.row-when input[type="time"]:focus { border-color: var(--focus); outline: none; background: var(--panel); }
-.row-when .now { border: 1px solid var(--rule); background: var(--panel); color: var(--muted); padding: 5px 12px; border-radius: 999px; font-size: 13px; }
-.row-when .now[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 500; }
-.msg { color: var(--warn); font-size: 14px; min-height: 0; }
+.pillbtn { border: 1.5px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 22px; min-height: 44px; padding: 0 15px; font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pillbtn:hover { background: var(--door-soft); }
+
+/* the front of the train: name, the two doors, options, kept routes */
+.cab { background: var(--bar); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+header.top { position: relative; padding: 14px 76px 12px 18px; }
+html[lang="en"] header.top { padding-right: 92px; }
+.mark { font-family: var(--font-mark); font-size: 36px; letter-spacing: 0.01em; line-height: 1; }
+.mark b { color: var(--door); font-weight: 400; }
+.tag { color: var(--on-bar); font-size: 14.5px; line-height: 1.4; margin-top: 7px; text-wrap: balance; }
+.lang { position: absolute; right: 8px; top: 10px; min-width: 52px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #fff; padding: 0 10px; font-size: 16px; font-weight: 700; border-radius: 10px; }
+.lang:hover { background: var(--bar2); }
+.lang-hint { margin: 0; padding: 10px 18px 0; background: var(--bar); font-size: 15px; }
+.lang-hint a { color: var(--door); font-weight: 700; }
+.cab :focus-visible { outline-color: #fff; }
+
+/* two door leaves; the windows are the start and end boxes. The one the map fills next is white */
+.search { position: relative; }
+.picks { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 0 12px; }
+.pick { position: relative; display: block; cursor: text; background: var(--door); color: var(--door-ink); height: 166px; padding: 13px 9px 0 13px; border-radius: 14px 0 0 0; }
+.pick + .swap-s + .pick, #pick-to { padding: 13px 13px 0 9px; border-radius: 0 14px 0 0; }
+.pick .win { display: block; height: 94px; padding: 11px 12px 0; border: 3px solid var(--door-ink); border-radius: 16px; background: #FFE9A8; }
+.pick.active .win { background: #fff; }
+.pick:focus-within .win { background: #fff; box-shadow: 0 0 0 3px #fff; }
+.pick .k { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.pick input.v { display: block; width: 100%; min-width: 0; height: 48px; border: 0; padding: 0; background: none; color: var(--door-ink); outline: none; font-size: 25px; font-weight: 700; text-overflow: ellipsis; }
+.pick input.v::placeholder { color: #55503F; opacity: 1; font-weight: 700; }
+.pick input.v:focus { font-size: 20px !important; }   /* under 16px iPhones zoom the page in */
+.pick::after { content: ""; position: absolute; bottom: 16px; right: 34px; width: 8px; height: 30px; border-radius: 4px; background: var(--door-ink); }
+#pick-to::after { right: auto; left: 34px; }
+.swap-s { position: absolute; z-index: 1; left: 50%; bottom: 7px; width: 48px; height: 48px; margin-left: -24px; border: 3px solid var(--door-ink); border-radius: 50%; background: #fff; color: #14181D; display: grid; place-items: center; padding: 0; }
+.swap-s:hover { background: #FFE9A8; }
+.suggest { position: absolute; z-index: 8; left: 12px; right: 12px; top: 116px; background: var(--panel); color: var(--ink); border: 2px solid var(--door-ink); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); max-height: 320px; overflow-y: auto; padding: 4px; }
+.suggest button { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 6px 12px; border: 0; background: none; border-radius: 8px; text-align: left; font-size: 18px; font-weight: 700; }
+.suggest button:hover, .suggest button[aria-selected="true"] { background: var(--door-soft); }
+.suggest small { font-weight: 500; font-size: 14.5px; }
+
+/* the answer, right under the doors */
+.go { display: flex; align-items: center; gap: 9px; width: calc(100% - 24px); margin: 0 12px; min-height: 66px; padding: 8px 14px; border: 0; background: var(--panel); color: var(--ink); text-align: left; }
+.go:disabled { display: none; }
+.go .g-side { font-family: var(--font-mark); font-size: 25px; line-height: 1.15; font-weight: 400; min-width: 0; }
+.go .g-ans { display: grid; gap: 1px; min-width: 0; }
+.go .g-line { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.go .g-more { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.go:hover .g-more { text-decoration: underline; text-underline-offset: 3px; }
+
+.optbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+.opill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--on-bar); background: none; color: #fff; font-size: 15.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opill:hover, .opill[aria-expanded="true"] { background: var(--bar2); }
+.opts { display: grid; gap: 12px; margin: 0 12px 14px; padding: 14px; border-radius: 14px; background: var(--panel); color: var(--ink); }
+.opts[hidden] { display: none; }
+.orow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.orow .k { flex: 0 0 74px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.orow input[type="time"] { height: 46px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--panel); padding: 0 10px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.now, .seg button { min-height: 46px; padding: 0 15px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--panel); color: var(--ink); font-size: 16px; font-weight: 700; }
+.seg { display: inline-flex; gap: 6px; }
+.now[aria-pressed="true"], .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
+.msg { margin: 0 16px; padding-bottom: 12px; color: #FFB9A6; font-size: 15.5px; font-weight: 700; }
 .msg:empty { display: none; }
 
-/* input tabs */
-.tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); margin: -4px -4px 0; }
-.tabs button { border: 0; background: none; padding: 8px 4px 10px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
-.mappane { display: grid; gap: 8px; }
-.picks { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: stretch; }
-/* the start and end boxes take typing too (25판): the list opens across both boxes, the map stays the other way to pick */
-.pick { cursor: text; }
-.pick input.v { flex: 1; min-width: 0; width: 100%; border: 0; padding: 0; background: none; color: var(--ink); outline: none; }
-.pick input.v::placeholder { color: var(--muted); font-weight: 500; }
-.pick:focus-within { border-color: var(--focus); background: var(--panel); outline: 2px solid var(--focus); outline-offset: 1px; }
-.pick { border: 1px solid var(--rule); background: var(--ground); border-radius: 10px; padding: 6px 10px; display: flex; align-items: baseline; gap: 8px; text-align: left; min-width: 0; }
-.pick .k { font-size: 12px; color: var(--muted); flex: none; }
-.pick .v { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pick.active { border-color: var(--focus); background: var(--panel); }
-.swap-s { border: 1px solid var(--rule); background: var(--panel); border-radius: 10px; width: 38px; color: var(--muted); }
+/* routes kept on this device */
+.saved { border-top: 1px solid var(--bar2); }
+.saved[hidden] { display: none; }
+.srow { display: flex; align-items: center; }
+.srow + .srow { border-top: 1px solid var(--bar2); }
+.srow button { border: 0; background: none; color: #fff; min-height: 50px; }
+.srow button:hover { background: var(--bar2); }
+.srow .open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; text-align: left; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.srow .open .ico:last-child { margin-left: auto; margin-right: 12px; color: var(--on-bar); }
+.srow .open[aria-current="true"] { background: var(--bar2); }
+.srow .st { color: var(--door); }
+.srow .rc { color: var(--on-bar); }
+.srow small { color: var(--on-bar); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.srow .del { width: 52px; display: grid; place-items: center; color: var(--on-bar); padding: 0; }
+.srow .all { flex: 1; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--on-bar); }
+
 /* route map: sizes come from CSS variables in map units that the script sets for each zoom step */
 .mapbox { position: relative; height: min(64vh, 520px); min-height: 320px; border-radius: 12px; overflow: hidden; background: var(--mapbg); border: 1px solid var(--rule); isolation: isolate; }
 /* Ground-coloured paints in the SVG (label halos, marker insides, the veil, pin faces) are one-colour gradients, not flat colours.
@@ -246,249 +257,324 @@ button { cursor: pointer; }
   @keyframes pop-in { from { opacity: 0; transform: translateY(3px) scale(.97); } }
 }
 
-.flowhint { font-size: 13px; color: var(--muted); }
+.lead { background: var(--bar); }
+.mappane { background: var(--bar); }
+.mapbox { border: 0; border-radius: 18px 18px 0 0; height: min(56vh, 460px); min-height: 300px; }
+.zoom button { width: 44px; height: 44px; }
+.maphint { font-size: 14px; }
+.pop-acts button { min-height: 46px; font-size: 16px; }
+.pop-name strong { font-size: 19px; }
+.pop-note { font-size: 14px; }
+.mapbar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.mapbar button { min-height: 44px; border: 0; background: none; color: var(--ink); padding: 0 8px; margin-left: -8px; font-size: 15.5px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.mapbar button:hover { text-decoration-color: var(--ink); }
+.mapbar .reset { margin: 0 -8px 0 auto; }
 
-/* summary */
-.summary { display: grid; gap: 8px; }
-.summary h2 { margin: 0; font-size: 20px; line-height: 1.3; text-wrap: balance; }
-.facts { color: var(--muted); font-size: 14px; display: flex; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
-.clock { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; }
-.clock strong { font-size: 18px; }
-.clock .s { color: var(--muted); font-size: 13px; }
+/* the route: its name and times on black, then the train */
+#result { scroll-margin-top: 0; font-variant-numeric: tabular-nums; }
+.rtop { background: var(--bar); color: #fff; padding: 10px 6px 14px; }
+.title { display: flex; align-items: center; }
+.title button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 0; background: none; color: #fff; border-radius: 12px; padding: 0; }
+.title button:hover { background: var(--bar2); }
+.title h2 { flex: 1; min-width: 0; margin: 0; font-family: var(--font-mark); font-weight: 400; font-size: 29px; line-height: 1.2; }
+.star[aria-pressed="true"] { color: var(--door); }
+.rtop :focus-visible { outline-color: #fff; }
+.clock { display: flex; gap: 2px 10px; flex-wrap: wrap; align-items: baseline; padding: 2px 12px 0; }
+.clock strong { font-size: 19px; font-weight: 700; }
+.clock .s { color: #D7DCE1; font-size: 16px; }
+.facts { color: var(--on-bar); font-size: 15px; display: flex; gap: 2px 12px; flex-wrap: wrap; padding: 4px 12px 0; }
+
+/* the train from above: a yellow notch in the wall for every stop, the first stop at the foot */
+.hero { position: relative; height: var(--h, 340px); overflow: hidden; }
+.hero::before, .hero::after, .lanes::before, .lanes::after, .stops::before, .stops::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: var(--wl); background: var(--wall); }
+.hero::before, .lanes::before, .stops::before { left: 0; }
+.hero::after, .lanes::after, .stops::after { right: 0; }
+.lanes::before, .lanes::after { bottom: -1px; }   /* over its own line too */
+.notch { position: absolute; z-index: 2; width: 40px; background: var(--door); box-shadow: 0 0 0 2px var(--panel); }
+.notch.l { left: 0; border-radius: 0 5px 5px 0; }
+.notch.r { right: 0; border-radius: 5px 0 0 5px; }
+.notch.e { width: 58px; }
+.notch.q { width: 26px; background: var(--muted); }
+.nlab { position: absolute; font-size: 15.5px; font-weight: 700; line-height: 22px; white-space: nowrap; }
+.nlab.l { left: 68px; }
+.nlab.r { right: 68px; }
+.hmid { position: absolute; left: 50px; right: 50px; top: calc(50% + 12px); transform: translateY(-50%); text-align: center; }
+.hmid .k { font-size: 17px; font-weight: 700; }
+.hmid .v { font-family: var(--font-mark); font-size: 58px; line-height: 1.12; margin-top: 3px; white-space: nowrap; }
+.hmid .s { font-size: 17px; font-weight: 700; line-height: 1.4; margin: 9px auto 0; max-width: 17em; text-wrap: balance; }
+.hmid .s2 { font-size: 15px; color: var(--muted); }
+.here { display: flex; margin-top: 13px; }   /* on the side to stand by */
+.here.r { justify-content: flex-end; }
+.here span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px 0 8px; border-radius: 17px; background: var(--bar); color: #fff; font-size: 15.5px; font-weight: 700; }
+.here .ico { color: var(--door); }
+.hdir { position: absolute; left: 0; right: 0; top: 9px; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 15.5px; line-height: 22px; color: var(--muted); }
+.title h2, .hmid .v, .tripbar .n, .car0 .n { overflow-wrap: normal; }   /* names are made smaller, never broken (fit) */
+.tripbar .k, .tripbar .m, .car0 .k, .car0 .m, .car0 .s, .car0 .h { text-wrap: balance; }
+html[lang="en"] .title h2, html[lang="en"] .hmid .v, html[lang="en"] .go .g-side, html[lang="en"] .tripbar .n, html[lang="en"] .car0 .n { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; }
+html[lang="en"] .title h2 { font-size: 24px; }
+html[lang="en"] .go .g-side { font-size: 21px; }
+/* a route with changes: where to stand on each train, in the order they are taken */
+.steps { list-style: none; margin: 0; padding: 4px 16px; }
+.steps li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 3px 9px; padding: 11px 0; }
+.no { font-size: 17px; font-weight: 700; margin-right: -2px; }
+.steps li + li { border-top: 1px solid var(--rule); }
+.steps .lb { height: 26px; border-radius: 6px; padding: 0 9px; font-size: 14.5px; }
+.steps .w { font-size: 15.5px; color: var(--muted); min-width: 0; }
+.steps .v { grid-column: 4; justify-self: end; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mark); font-size: 21px; line-height: 1.2; white-space: nowrap; }
+html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; font-size: 18px; }
+
 /* trains from the first station (22판): pick a later one and the whole route below follows it */
-/* --cols chips a row (set by the script from the width), then a narrow column for the 'later trains' button */
-.tchips { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)) 30px; gap: 12px 6px; padding-top: 6px; font-variant-numeric: tabular-nums; }
-.tchip { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; border: 1px solid var(--rule); background: var(--panel); border-radius: 10px; padding: 5px 2px; min-width: 0; }
-.tchip b { font-size: 15px; font-weight: 500; }
-.tchip small { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-/* express or local, on a line where both run (9호선 etc.) */
-.tchip .kind { font-size: 10.5px; line-height: 13px; padding: 0 5px; margin-top: 2px; border-radius: 6px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
-.tchip .kind.express { color: var(--warn); border-color: currentColor; font-weight: 600; }
-.tchip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.tchip[aria-pressed="true"] b { font-weight: 700; }
-.tchip .flag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 10.5px; line-height: 14px; padding: 0 5px; border-radius: 6px; background: var(--ground); border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.under { padding: 16px; border-top: 3px solid var(--wall); display: grid; gap: 14px; }
+.under:empty { display: none; }
+.tchips { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)) 34px; gap: 13px 7px; padding-top: 5px; }
+.tchip { position: relative; display: grid; justify-items: center; align-content: center; gap: 0; min-height: 76px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 12px; padding: 5px 1px; min-width: 0; line-height: 1.35; }
+.tchip b { font-size: 19px; font-weight: 700; }
+.tchip small { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.tchip .kind { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.tchip .kind.express { color: var(--warn); }
+.tchip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
+.tchip[aria-pressed="true"] small { color: var(--panel); opacity: .86; }
+.tchip[aria-pressed="true"] .kind { color: inherit; }
+.tchip .flag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 700; line-height: 18px; padding: 0 7px; border-radius: 9px; background: var(--panel); border: 1.5px solid var(--rule); color: var(--muted); white-space: nowrap; }
 .tchip .flag.warn { color: var(--warn); border-color: currentColor; }
-.tchip.more { color: var(--muted); font-size: 18px; padding: 5px 0; }
-.ride-when { padding: 8px 14px; border-bottom: 1px solid var(--rule); font-size: 13.5px; display: flex; gap: 4px 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
-.ride-when strong { font-size: 15px; }
+.tchip.more { font-size: 24px; padding: 0; }
+.aboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; font-size: 16px; font-weight: 700; color: var(--muted); }
+.aboard > span { grid-column: 1 / -1; }
+.aboard .pillbtn { padding: 0 4px; }
+.aboard .kind { font-size: 14px; color: var(--muted); }
+.flowhint { font-size: 15px; color: var(--muted); }
+.acts4 { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+.acts4 .pillbtn { padding: 0 12px; }
+.acts4 .t { flex: 1 1 100%; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.acts4 .end { margin-left: auto; }
+
+/* one train of the route */
+.ride-head { position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 16px; background: var(--bar); color: #fff; flex-wrap: wrap; }
+.ride-head .lb { height: 30px; border-radius: 6px; padding: 0 10px; font-size: 16px; }
+.ride-head .dir { font-size: 20px; font-weight: 700; }
+.ride-head .n { margin-left: auto; color: #D7DCE1; font-size: 16px; }
+.ride-when { padding: 11px 16px; border-bottom: 1px solid var(--rule); font-size: 15.5px; display: flex; gap: 2px 12px; flex-wrap: wrap; align-items: baseline; }
+.ride-when strong { font-size: 18px; }
 .ride-when .s { color: var(--muted); }
-.ride-when.warn { color: var(--warn); }
+.ride-when.warn { color: var(--warn); font-weight: 700; }
+.lanes { position: sticky; top: 0; z-index: 4; background: var(--panel); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 46px; padding: 4px 22px; font-size: 16px; font-weight: 700; }
+.lanes span { display: inline-flex; align-items: center; gap: 5px; }
+.lanes .c { color: var(--muted); font-weight: 500; }
 
-/* ride */
-.ride { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
-.ride-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
-.ride-head .lb { font-size: 13px; line-height: 22px; padding: 0 9px; }
-.ride-head .dir { font-weight: 700; }
-.ride-head .n { color: var(--muted); font-size: 13px; margin-left: auto; font-variant-numeric: tabular-nums; }
-.advice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
-.advice > div { padding: 10px 12px; display: grid; gap: 2px; align-content: start; min-width: 0; }
-.advice > div + div { border-left: 1px solid var(--rule); }
-.advice .k { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
-.advice .v { font-weight: 700; font-size: 16px; }
-.advice .s { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-.advice .stand { background: var(--door-soft); }
-.runs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
-.run { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--rule); border-radius: 6px; padding: 1px 7px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.run.q { color: var(--muted); border-style: dashed; }
+/* a stop: the open door on its side of the screen, the name in the middle */
+.stops { position: relative; list-style: none; margin: 0; padding: 0; }
+.stop { display: grid; grid-template-columns: var(--dw) minmax(0, 1fr) var(--dw); grid-template-rows: auto auto; align-content: center; min-height: 66px; border-top: 1px solid var(--rule); position: relative; scroll-margin: 80px; }
+.stop:last-child { border-bottom: 1px solid var(--rule); }
+.cell { position: relative; z-index: 2; grid-row: 1 / 3; }
+.cell.cl { grid-column: 1; }
+.cell.cr { grid-column: 3; }
+.stop .name { grid-column: 2; grid-row: 1; align-self: end; text-align: center; min-width: 0; }
+.stop .info { grid-column: 2; grid-row: 2; align-self: start; }
+button.name { border: 0; background: none; color: inherit; padding: 7px 2px 0; line-height: 1.2; border-radius: 8px; }
+button.name strong { font-size: 21px; font-weight: 700; }
+button.name::after { content: ""; position: absolute; inset: 0 var(--dw); }   /* the whole middle of the row can be tapped */
+button.name[aria-expanded="true"]::after { bottom: auto; height: 66px; }
+button.name.has-origin strong { text-decoration: underline dotted var(--muted); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+button.name:hover strong, button.name[aria-expanded="true"] strong { text-decoration-color: var(--ink); }
+.stop .info { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 7px; padding: 3px 0 8px; font-size: 16px; font-weight: 500; color: var(--muted); line-height: 1.35; text-align: center; }
+.stop .info .clk { color: var(--ink); }
+.stop .info .where:empty { display: none; }
+.stop .xf { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.stop .car { font-weight: 700; font-size: 15px; }
+.stop .car.here0 { color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 5px; }
+.stop .hold, .stop .fast { flex: 1 1 100%; font-size: 14.5px; line-height: 1.3; }
+.stop .fast { color: var(--ink); font-weight: 700; }
+.stop.passed { min-height: 44px; }
+.stop.passed .name strong { font-size: 16px; font-weight: 500; color: var(--muted); }
+.stop.passed .info { font-size: 14.5px; padding-bottom: 6px; }
+.stop.passed .name { padding-top: 5px; }
+.doorbtn { display: flex; width: 100%; height: 100%; padding: 4px 0; border: 0; background: none; border-radius: 0; }
+.doorbtn:focus-visible { outline-offset: -3px; }
+.pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--door); color: var(--door-ink); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.cl .pill { border-radius: 0 10px 10px 0; }
+.cr .pill { border-radius: 10px 0 0 10px; }
+.pill.fix { box-shadow: inset 0 0 0 3px var(--focus); }
+.unk { margin: auto; width: 46px; height: 40px; display: grid; place-items: center; font-size: 19px; font-weight: 700; color: var(--muted); border: 2px dashed var(--muted); border-radius: 10px; }
+.stop.gone .name, .stop.gone .info, .stop.gone .unk { opacity: .36; }
+.stop.gone .pill { background: var(--door-gone); color: var(--gone-ink); }   /* solid: the wall must not show through */
+.stop.next { background: var(--door-soft); min-height: 86px; }
+.stop.next button.name strong, html[lang="en"] .stop.next button.name strong { font-size: 28px; }
+.stop.next .info { color: var(--ink); }
+.stop.mine .info .where { color: var(--warn); font-weight: 700; }
+.nowrow { position: relative; z-index: 2; height: 36px; display: grid; place-items: center; }
+.nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--bar); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
+html[lang="en"] button.name strong { font-size: 18px; hyphens: auto; -webkit-hyphens: auto; }
+html[lang="en"] .stop.passed .name strong { font-size: 15.5px; }
 
-/* stop rows: name | left door | rail | right door | brief info — the rail sits in the middle */
-.lanes, .stop, .nowrow { display: grid; grid-template-columns: minmax(0, 1fr) 64px 28px 64px minmax(0, 1fr); }
-.lanes { align-items: end; padding: 10px 6px 4px; font-size: 12px; color: var(--muted); }
-.lanes .c-name { text-align: right; padding-right: 8px; }
-.lanes .l, .lanes .r { text-align: center; line-height: 1.3; }
-.lanes .l { grid-column: 2; }
-.lanes .r { grid-column: 4; }
-.lanes .c-info { grid-column: 5; padding-left: 8px; }
-.lanes em { font-style: normal; display: block; font-size: 11px; color: var(--ink); font-weight: 700; }
-.stops { list-style: none; margin: 0; padding: 0 6px 8px; }
-.stop { align-items: center; min-height: 46px; position: relative; }
-.stop .rail { align-self: stretch; position: relative; }
-.stop .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--line); }
-.stop:first-child .rail::before { top: 50%; }
-.stop:last-child .rail::before { bottom: 50%; }
-.stop .rail::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--panel); border: 3px solid var(--line); }
-.stop.end .rail::after { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--line); }
-.stop .name { padding-right: 8px; display: grid; justify-items: end; text-align: right; min-width: 0; line-height: 1.25; }
-.stop .name strong { font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
-button.name { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding-block: 4px; border-radius: 8px; }
-button.name:hover { background: var(--ground); }
-button.name.has-origin strong { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-button.name[aria-expanded="true"] strong { text-decoration-color: var(--ink); }
-.origin { grid-column: 1 / -1; margin: 2px 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--ground); border-left: 3px solid var(--line); display: grid; gap: 6px; font-size: 13.5px; }
-.origin .o-title { font-weight: 700; }
+.origin, .editor { grid-column: 1 / -1; margin: 2px 22px 12px; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--ink); background: var(--panel); display: grid; gap: 8px; font-size: 16px; font-weight: 500; }
+.origin { grid-row: 3; }
+.editor { grid-row: 4; }
+.origin .o-title { font-weight: 700; font-size: 17px; }
 .origin .o-text { margin: 0; line-height: 1.6; max-width: 65ch; }
 .origin .o-text.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.origin .o-more { justify-self: start; border: 0; background: none; padding: 0; color: var(--focus); font-size: 13px; }
-.origin .o-src { font-size: 11.5px; color: var(--muted); }
-.stop.end .name strong { font-weight: 700; }
-.stop .name small { font-size: 11px; color: var(--muted); }
-.stop .info { padding-left: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; min-width: 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.3; }
-.stop .info .t { min-width: 2.6em; }
-.stop .info .t.clk { color: var(--ink); font-weight: 500; }
-.stop .info .t.pass { font-style: italic; }
-.stop.passed .name strong { color: var(--muted); }
-.stop .info .fast { color: var(--ink); font-weight: 700; border: 1px solid var(--rule); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
-.stop .info .hold { flex: 1 1 100%; color: var(--ink); font-size: 11.5px; line-height: 1.25; word-break: keep-all; white-space: pre-line; }
-.stop .info .lb { font-size: 10.5px; line-height: 16px; min-width: 18px; padding: 0 5px; }
-.stop .info .xf { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-.stop .info .car { color: var(--ink); font-weight: 500; font-size: 11.5px; }
-.stop .info .car.here { font-weight: 700; border: 1px solid var(--ink); border-radius: 5px; padding: 0 4px; }
-.cell { display: flex; }
-.cell.cl { justify-content: flex-end; }
-.cell.cr { justify-content: flex-start; }
-.doorbtn { border: 0; background: none; padding: 4px 3px; border-radius: 8px; width: 100%; min-height: 38px; display: flex; align-items: center; justify-content: inherit; }
-.cell.cl .doorbtn { justify-content: flex-end; }
-.cell.cr .doorbtn { justify-content: flex-start; }
-.doorbtn:hover { background: var(--ground); }
-.pill { display: inline-flex; align-items: center; gap: 3px; background: var(--door); color: var(--door-ink); font-weight: 700; font-size: 12.5px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-.pill.fix { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--focus); }
-.unk { font-size: 13px; font-weight: 700; color: var(--muted); border: 1px dashed var(--muted); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
-.ghost { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); margin: 0 10px; }
+.origin .o-more { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; color: var(--ink); font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.origin .o-src, .editor .src { font-size: 14px; color: var(--muted); }
+.editor .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.editor button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; border: 1.5px solid var(--ink); background: var(--panel); border-radius: 12px; padding: 0 15px; font-size: 16.5px; font-weight: 700; }
+.editor button.on { background: var(--door); color: var(--door-ink); border-color: var(--door-ink); }
 
-.editor { grid-column: 1 / -1; margin: 4px 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--ground); display: grid; gap: 8px; font-size: 13.5px; }
-.editor .acts { display: flex; gap: 6px; flex-wrap: wrap; }
-.editor button { border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; }
-.editor button.on { border-color: var(--door); background: var(--door); color: var(--door-ink); font-weight: 700; }
-.editor .src { color: var(--muted); font-size: 12.5px; }
+/* between two trains: the platform */
+.xfer { padding: 16px; background: var(--ground); font-size: 16px; line-height: 1.45; text-align: center; }
+.xfer b { display: block; font-size: 18px; }
 
-.xfer { display: flex; align-items: center; gap: 10px; padding: 2px 6px; color: var(--muted); font-size: 14px; }
-.xfer::before { content: ""; width: 4px; height: 26px; border-left: 4px dotted var(--rule); margin-left: 10px; }
-
-.notes { font-size: 13px; color: var(--muted); display: grid; gap: 6px; border-top: 1px solid var(--rule); padding-top: 14px; }
-.notes h3 { margin: 0; font-size: 13px; color: var(--ink); letter-spacing: 0.04em; }
-.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-.notes li, .notes dd, .notes p { word-break: keep-all; overflow-wrap: anywhere; }
-.notes a { color: inherit; }
-.notes details { border: 1px solid var(--rule); border-radius: 10px; padding: 0 12px; }
-.notes summary { cursor: pointer; padding: 9px 0; color: var(--ink); font-weight: 500; }
-.notes details[open] { padding-bottom: 12px; }
-.notes details p { margin: 0 0 8px; }
-.notes dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
-.notes dt { grid-column: 1; color: var(--ink); font-weight: 500; }
-.notes dd { grid-column: 2; margin: 0; }
-.fixcount { color: var(--ink); font-weight: 500; }
-
-/* on board (41판): the list with the train on it, the bar at the foot of the screen, and the full screen it opens into */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.pillbtn { border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pillbtn:hover { border-color: var(--muted); }
-.aboard { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.aboard .kind { font-size: 11px; color: var(--muted); }
-.tripline { display: grid; gap: 8px; border: 1px solid var(--rule); background: var(--panel); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; }
-.acts4 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.acts4 .t { flex: 1 1 100%; color: var(--muted); font-size: 12.5px; line-height: 1.4; word-break: keep-all; }
-.acts4 .end { margin-left: auto; }
-.nowrow { align-items: center; height: 34px; }
-.nowrow .rail { grid-column: 3; align-self: stretch; position: relative; }
-.nowrow .rail::before, .nowrow .rail::after { content: ""; position: absolute; left: 50%; width: 4px; margin-left: -2px; }
-.nowrow .rail::before { top: 0; height: 50%; background: var(--line); }
-.nowrow .rail::after { top: 50%; bottom: 0; background: var(--rule); }
-.nowrow .tr { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 8px; background: var(--ink); color: var(--panel); display: grid; place-items: center; font-size: 12px; line-height: 1; z-index: 1; }
-.nowrow .lab { grid-column: 5; padding-left: 8px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.stop.gone > :not(.editor):not(.origin):not(.rail) { opacity: .45; }
-.stop.gone .rail::before { background: var(--rule); }
-.stop.gone .rail::after { border-color: var(--rule); background: var(--panel); }
-.stop.next { background: var(--door-soft); border-radius: 12px; min-height: 66px; }
-.stop.next .name strong, html[lang="en"] .stop.next .name strong { font-size: 20px; font-weight: 700; line-height: 1.2; }
-html[lang="en"] .stop.next .name strong { font-size: 16px; }
-.stop.next .name small { font-size: 12px; color: var(--ink); }
-.stop.next.mine .name small { color: var(--warn); font-weight: 700; }
-.stop.next .info .t { font-weight: 700; }
-.stop.next button.name:hover, .stop.next .doorbtn:hover { background: none; }
-
-.side { border-radius: 12px; border: 1.5px dashed var(--rule); color: var(--muted); display: grid; place-content: center; justify-items: center; text-align: center; font-size: 13px; line-height: 1.35; min-height: 96px; }
-.side b { display: none; font-size: 22px; line-height: 1.1; }
-.side i { display: none; font-style: normal; margin-top: 5px; font-size: 11px; font-weight: 700; line-height: 1.5; padding: 1px 7px; border-radius: 999px; background: var(--ink); color: var(--panel); white-space: nowrap; }
-.side.mine i { display: block; }
-.side.on { background: var(--door); color: var(--door-ink); border: 0; font-weight: 700; font-size: 14px; }
-.side.on b { display: block; }
-.side.on i { background: var(--door-ink); color: var(--door); }
-.tripbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--rule); box-shadow: 0 -8px 24px rgba(20, 32, 42, .13);
-  padding: 0 max(10px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(10px, env(safe-area-inset-left, 0px)); }
+/* on board (41판): a bar at the foot of the screen, and the full screen it opens into */
+.tripbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--bar); color: #fff; box-shadow: 0 -10px 28px rgba(0, 0, 0, .3);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); font-variant-numeric: tabular-nums; }
 .tripbar .in { position: relative; max-width: 560px; margin: 0 auto; }
-.tripbar .main { position: relative; width: 100%; border: 0; background: none; padding: 14px 0 12px; display: grid; grid-template-columns: 74px minmax(0, 1fr) 74px; gap: 10px; align-items: stretch; }
-.tripbar .main::before { content: ""; position: absolute; left: 50%; top: 5px; width: 34px; height: 4px; margin-left: -17px; border-radius: 4px; background: var(--rule); }
-.tripbar .mid { min-width: 0; align-self: center; display: grid; line-height: 1.45; }
-.tripbar .k { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tripbar .n { font-size: 28px; font-weight: 700; line-height: 1.2; word-break: keep-all; }
-.tripbar .m { font-size: 14px; word-break: keep-all; }
-.warnword { color: var(--warn); font-weight: 700; }
-.tripbar .x { position: absolute; right: 0; top: -15px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--panel); color: var(--muted); display: grid; place-items: center; font-size: 17px; line-height: 1; padding: 0; }
-.tripbar .x::after { content: ""; position: absolute; inset: -8px; }
+.tripbar .main { width: 100%; min-height: 142px; border: 0; background: none; color: inherit; padding: 14px 0 12px; display: grid; grid-template-columns: 66px minmax(0, 1fr) 66px; align-items: stretch; }
+.tripbar .main.L { grid-template-columns: 112px minmax(0, 1fr) 62px; }
+.tripbar .main.R { grid-template-columns: 62px minmax(0, 1fr) 112px; }
+.tripbar .main::before { content: ""; position: absolute; left: 50%; top: 6px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: #5B6570; }
+.tripbar .main:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.tripbar .mid { min-width: 0; align-self: center; display: grid; line-height: 1.4; padding: 0 6px; }
+.tripbar .k { font-size: 15.5px; color: #D7DCE1; }
+.tripbar .n { font-family: var(--font-mark); font-size: 46px; font-weight: 400; line-height: 1.14; }
+.tripbar .m { font-size: 16.5px; font-weight: 700; }
+.tripbar .m.warnword { color: var(--door); }
+.tripbar.warn { background: var(--alarm); }
+.tripbar.warn .k, .tripbar.warn .m.warnword { color: #fff; }
+.tripbar.warn .main::before { background: rgba(255, 255, 255, .6); }
+.tripbar.warn .side:not(.on)::before { background: #E9B9AE; }
+.side { position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; text-align: center; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.side::before { content: ""; position: absolute; top: 0; bottom: 0; width: 12px; background: #5B6570; }
+.side.l::before { left: 0; border-radius: 0 6px 6px 0; }
+.side.r::before { right: 0; border-radius: 6px 0 0 6px; }
+.side .ico.tri { display: none; }
+.side .w { display: none; }
+.side.q .w { display: block; }
+.side.on { background: var(--door); color: var(--door-ink); }
+.side.on.l { border-radius: 0 16px 16px 0; }
+.side.on.r { border-radius: 16px 0 0 16px; }
+.side.on::before { display: none; }
+.side.on .ico.tri, .side.on .w { display: block; }
+.side i { display: none; font-style: normal; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.side.mine i { display: grid; justify-items: center; gap: 2px; }
+.side.l:not(.on) { padding-left: 12px; }
+.side.r:not(.on) { padding-right: 12px; }
+.side:not(.on) i .ico { color: var(--door); }
+.side.on i .ico { display: none; }
+.tripbar .x { position: absolute; right: 8px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #5B6570; background: var(--bar); color: #fff; display: grid; place-items: center; padding: 0; }
+.tripbar .x::after { content: ""; position: absolute; inset: -4px; }
 /* where the frame is as tall as the page (the phone app) nothing can stick to the screen: the bar sits above the route */
-.tripbar.flat { position: relative; border: 1px solid var(--rule); border-radius: 14px; box-shadow: none; padding: 0 10px; }
-.newver { position: fixed; z-index: 7; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--panel); border-radius: 14px; padding: 10px 8px 10px 16px; font-size: 14.5px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
-.newver[hidden] { display: none; }
-.newver span { flex: 1; }
-.newver .pillbtn { padding: 8px 14px; font-size: 14px; font-weight: 700; }
-.newver .nx0 { border: 0; background: none; color: inherit; width: 38px; height: 38px; font-size: 20px; line-height: 1; opacity: .8; }
-body.riding .newver { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); }
-body.riding { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
-body.riding #route-start { scroll-margin-bottom: 160px; }
+.tripbar.flat { position: relative; box-shadow: none; padding: 0; margin-top: 24px; }
+body.riding { padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
+body.riding #route-start { scroll-margin-bottom: 172px; }
+#route-start { scroll-margin-bottom: 12px; }
 
-.tripfull { position: fixed; z-index: 9; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--ground);
-  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.tripfull .in { max-width: 560px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.tripfull { position: fixed; z-index: 9; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--panel); color: var(--ink); font-variant-numeric: tabular-nums;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .tripfull:focus { outline: none; }
+.tripfull .in { position: relative; max-width: 560px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+.tripfull .in::before, .tripfull .in::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: var(--wl); background: var(--wall); }
+.tripfull .in::before { left: 0; }
+.tripfull .in::after { right: 0; }
 .tripfull.flat { position: static; overflow: visible; padding: 0; scroll-margin-top: 16px; }
 .tripfull.flat .in { min-height: var(--tall, 640px); }
 html.locked, html.locked body { overflow: hidden; }
-.fh { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
-.fh .lb { font-size: 13px; line-height: 22px; padding: 0 9px; flex: none; }
-.fh .c { font-weight: 700; font-variant-numeric: tabular-nums; }
-.fh .pillbtn { margin-left: auto; font-size: 13.5px; }
-.dirn { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: -6px; }
-.car0 { flex: 1; min-height: 300px; position: relative; margin: 0 20px; background: var(--panel); border: 3px solid var(--ink); border-radius: 26px; display: grid; align-content: center; text-align: center; padding: 20px 46px; }
-.car0 .k { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
-.car0 .n { font-size: 46px; font-weight: 700; line-height: 1.15; word-break: keep-all; }
-.car0 .m { font-size: 17px; margin-top: 10px; line-height: 1.4; word-break: keep-all; }
-.car0 .s { font-size: 17px; line-height: 1.4; word-break: keep-all; }
-.car0 .h { font-size: 14px; line-height: 1.4; margin-top: 8px; color: var(--muted); word-break: keep-all; }
-.car0 .h:empty { display: none; }
-.dr { position: absolute; top: calc(50% - min(88px, 29%)); height: min(176px, 58%); width: 16px; background: var(--rule); border: 3px solid var(--ink); display: grid; place-content: center; text-align: center; line-height: 1.3; font-weight: 700; font-size: 15px; }
-.dr b, .dr span { display: none; }
-.dr.l { left: -11px; }
-.dr.r { right: -11px; }
-.dr.on { width: 62px; background: var(--door); border: 0; color: var(--door-ink); }
-.dr.on b, .dr.on span { display: block; }
-.dr.on b { font-size: 30px; line-height: 1; }
-.dr.l.on { left: -23px; border-radius: 12px 6px 6px 12px; }
-.dr.r.on { right: -23px; border-radius: 6px 12px 12px 6px; }
-.dr.q { width: 34px; background: var(--ground); border-style: dashed; border-color: var(--muted); color: var(--muted); }
-.dr.q span { display: block; }
-.dr.l.q { left: -18px; }
-.dr.r.q { right: -18px; }
-.pme { position: absolute; top: calc(50% + min(88px, 29%) + 12px); font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--muted); background: none; color: var(--muted); }
-.pme::after { content: ""; position: absolute; inset: -9px; }
-.pme.l { left: 12px; }
-.pme.r { right: 12px; }
-.pme[aria-pressed="true"] { border: 1px solid var(--ink); background: var(--ink); color: var(--panel); font-weight: 700; }
-.nx { list-style: none; margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 4px 14px; }
+.fh { display: flex; align-items: center; gap: 9px; min-height: 64px; padding: 6px 24px 0 26px; font-size: 18px; min-width: 0; }
+.fh .lb { height: 30px; border-radius: 6px; padding: 0 10px; font-size: 16px; }
+.fh b { min-width: 0; line-height: 1.25; }
+.fh .pillbtn { margin-left: auto; }
+.dirn { position: relative; display: grid; justify-items: center; color: var(--muted); font-size: 15.5px; line-height: 1.3; }
+.dirn .c { position: absolute; left: 26px; bottom: 0; color: var(--ink); font-weight: 700; }
+.car0 { flex: 1; min-height: 300px; display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center; }
+.car0.L { grid-template-columns: 134px minmax(0, 1fr) 34px; }
+.car0.R { grid-template-columns: 34px minmax(0, 1fr) 134px; }
+.car0 .txt { text-align: center; min-width: 0; padding: 0 8px; }
+.car0 .k { white-space: pre-line; font-size: 19px; color: var(--muted); line-height: 1.35; }
+.car0 .n { font-family: var(--font-mark); font-size: 84px; line-height: 1.12; }
+.car0 .m { font-size: 22px; font-weight: 700; margin-top: 10px; line-height: 1.35; }
+.car0 .s { font-size: 22px; font-weight: 700; line-height: 1.35; }
+.car0 .h { font-size: 16px; line-height: 1.4; margin-top: 10px; }
+.car0 .h:empty, .car0 .s:empty { display: none; }
+.dr { position: relative; z-index: 2; height: min(340px, 82%); width: 26px; border: 4px solid var(--wall); background: var(--on-bar); display: grid; place-content: center; justify-items: center; gap: 10px; font-size: 25px; font-weight: 700; }
+.dr.l { justify-self: start; border-left: 0; border-radius: 0 10px 10px 0; }
+.dr.r { justify-self: end; border-right: 0; border-radius: 10px 0 0 10px; }
+.dr .ico, .dr span { display: none; }
+.dr.on { width: 100%; background: var(--door); color: var(--door-ink); }
+.dr.on.l { border-radius: 0 22px 22px 0; }
+.dr.on.r { border-radius: 22px 0 0 22px; }
+.dr.on .ico, .dr.on span, .dr.q span { display: block; }
+.dr.q { width: 34px; background: var(--panel); color: var(--muted); border-style: dashed; border-color: var(--muted); }
+.seats { display: flex; justify-content: space-between; gap: 8px; padding: 12px 22px; }
+.pme { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 15px; border-radius: 22px; border: 1.5px solid currentColor; background: none; color: inherit; font-size: 16.5px; font-weight: 700; }
+.pme .ico { display: none; }
+.pme[aria-pressed="true"] { border-color: var(--bar); background: var(--bar); color: #fff; padding-left: 11px; }
+.pme[aria-pressed="true"] .ico { display: block; color: var(--door); }
+.nx { position: relative; list-style: none; margin: 0; padding: 0; }
 .nx:empty { display: none; }
-.nx li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 8px 0; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.nx li + li { border-top: 1px solid var(--rule); }
-.nx .t, .nx .d { color: var(--muted); font-size: 13.5px; }
-.nx .d { white-space: nowrap; }
-.nx .d.w { color: var(--door-ink); background: var(--door); border-radius: 999px; padding: 1px 9px; font-weight: 700; }
-.nx .d.e { color: var(--ink); font-weight: 700; }
-@media (max-height: 560px) and (min-width: 600px) {
-  /* a phone held sideways: the carriage on the left, what comes next on the right */
-  .tripfull:not(.flat) .in { max-width: 900px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 8px 16px; }
-  .tripfull:not(.flat) .fh { grid-column: 1 / -1; }
-  .tripfull:not(.flat) .dirn { grid-column: 1; margin: 0; }
-  .tripfull:not(.flat) .car0 { grid-column: 1; grid-row: 3 / span 2; min-height: 220px; padding-block: 10px; }
-  .tripfull:not(.flat) .nx { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
-  .tripfull:not(.flat) .acts4 { grid-column: 2; grid-row: 4; }
+.nx li { position: relative; display: flex; align-items: center; gap: 13px; min-height: 54px; padding: 6px 26px; border-top: 1px solid var(--rule); font-size: 19px; line-height: 1.25; }
+.nx li.dl { padding-left: 82px; }
+.nx li.dr1 { padding-right: 82px; }
+.nx .t { color: var(--muted); font-size: 18px; }
+.nx .d { margin-left: auto; color: var(--muted); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.nx .d.e { color: var(--ink); }
+.nx .sl { position: absolute; z-index: 2; top: 5px; bottom: 5px; width: 64px; background: var(--door); color: var(--door-ink); display: grid; place-items: center; }
+.nx .dl .sl { left: 0; border-radius: 0 10px 10px 0; }
+.nx .dr1 .sl { right: 0; border-radius: 10px 0 0 10px; }
+.tripfull .acts4 { padding: 12px 26px 18px; border-top: 1px solid var(--rule); }
+/* the rider's own side opens next: the whole screen says so */
+.tripfull.warn { background: var(--alarm); color: #fff; }
+.tripfull.warn .k, .tripfull.warn .dirn, .tripfull.warn .dirn .c, .tripfull.warn .nx .t, .tripfull.warn .nx .d, .tripfull.warn .acts4 .t { color: #fff; }
+.tripfull.warn .nx li, .tripfull.warn .acts4 { border-color: rgba(255, 255, 255, .45); }
+.tripfull.warn .pillbtn { background: none; border-color: #fff; color: #fff; }
+.tripfull.warn .dr:not(.on) { background: #E9B9AE; }
+.tripfull.warn :focus-visible { outline-color: #fff; }
+
+.newver { position: fixed; z-index: 7; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 8px; background: var(--panel); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 6px 8px 16px; font-size: 16.5px; font-weight: 700; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+.newver[hidden] { display: none; }
+.newver span { flex: 1; }
+.newver .pillbtn { background: var(--ink); color: var(--panel); }
+.newver .nx0 { border: 0; background: none; color: inherit; width: 44px; height: 44px; font-size: 24px; line-height: 1; }
+body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
+
+.notes { padding: 26px 18px 40px; font-size: 15.5px; color: var(--muted); display: grid; gap: 9px; border-top: 3px solid var(--wall); }
+.notes h3 { margin: 6px 0 0; font-size: 18px; color: var(--ink); }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.notes li, .notes dd, .notes p { overflow-wrap: anywhere; }
+.notes a { color: inherit; }
+.notes details { border: 1.5px solid var(--rule); border-radius: 12px; padding: 0 14px; }
+.notes summary { cursor: pointer; padding: 12px 0; color: var(--ink); font-size: 16px; font-weight: 700; }
+.notes details[open] { padding-bottom: 14px; }
+.notes details p { margin: 0 0 10px; }
+.notes dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; }
+.notes dt { grid-column: 1; color: var(--ink); font-weight: 700; }
+.notes dd { grid-column: 2; margin: 0; }
+.fixcount { color: var(--ink); font-weight: 700; }
+
+/* a tablet or a computer: looking up on the left, the answer on the right */
+@media (min-width: 1000px) {
+  .wrap { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; background: none; padding: 24px 0; }
+  .lang-hint { grid-column: 1 / -1; border-radius: 12px; padding: 12px 18px; margin-bottom: 12px; }
+  .lead { grid-column: 1; grid-row: 2; border-radius: 18px; overflow: hidden; }
+  .lead .mapbox { height: 460px; }
+  .right { grid-column: 2; grid-row: 2; }
+  #result { border-radius: 18px; overflow: hidden; overflow: clip; background: var(--panel); }
+  .title .refind { display: none; }
+  .title { padding-left: 12px; }
+  .notes { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; border-radius: 18px; border-top: 0; background: var(--panel); padding-inline: 28px; }
 }
-@media (max-width: 420px) {
-  .lanes, .stop, .nowrow { grid-template-columns: minmax(0, 1fr) 58px 26px 58px minmax(0, 1fr); }
-  .pill { font-size: 12px; padding: 3px 7px; }
-  .advice .v { font-size: 15px; }
-  .mark { font-size: 28px; }
+@media (max-height: 560px) and (min-width: 600px) {
+  /* a phone held sideways: the doors and the name, without the stops after */
+  .tripfull:not(.flat) .nx { display: none; }
+  .tripfull:not(.flat) .dirn { display: flex; justify-content: center; align-items: center; gap: 5px; }
+  .tripfull:not(.flat) .fh { min-height: 54px; }
+  .tripfull:not(.flat) .car0 { min-height: 170px; }
+  .tripfull:not(.flat) .car0 .n { line-height: 1.05; }
+  .tripfull:not(.flat) .dr { height: 88%; }
+  .tripfull:not(.flat) .seats { padding-block: 6px; }
+  .tripfull:not(.flat) .acts4 { padding-block: 8px 10px; }
+  .tripfull:not(.flat) .acts4 .t { flex: 0 1 auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ride { animation: rise .25s ease-out both; }
-  @keyframes rise { from { transform: translateY(4px); } to { transform: none; } }
+  .notch { animation: slide .28s ease-out both; }
+  .notch.r { --from: 100%; }
+  @keyframes slide { from { transform: translateX(var(--from, -100%)); } to { transform: none; } }
 }
 </style>
 <script>
@@ -525,27 +611,58 @@ html.locked, html.locked body { overflow: hidden; }
 </head>
 <body>
 <div class="wrap">
+<div class="lead">
+ <div class="cab">
   <header class="top">
     <div class="mark" data-en="Jjangbak<b>i</b>">Jjangbak<b>i</b></div>
     <div class="tag" data-en="See which doors open at every stop, and ride on the side that opens least">See which doors open at every stop, and ride on the side that opens least</div>
     <a class="lang" id="lang" href="../" hreflang="ko" lang="ko" aria-label="한국어로 보기" data-en="한국어" data-en-aria="한국어로 보기">한국어</a>
   </header>
 
-  <nav class="saved" id="saved" aria-label="Saved and recent routes" data-en-aria="Saved and recent routes" hidden></nav>
-
   <form class="search" id="form" autocomplete="off">
-    <div class="tabs" role="tablist" aria-label="How to pick stations" data-en-aria="How to pick stations">
-      <button type="button" role="tab" id="tab-map" aria-selected="true" aria-controls="pane-map" data-en="Pick on map">Pick on map</button>
-      <button type="button" role="tab" id="tab-name" aria-selected="false" aria-controls="pane-name" data-en="Search by name">Search by name</button>
+    <div class="picks">
+      <label class="pick" id="pick-from"><span class="win"><span class="k" data-en="From">From</span><input class="v" id="pick-from-v" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-pick-from-v" autocomplete="off" enterkeyhint="search"></span></label>
+      <button type="button" class="swap-s" id="swap2" aria-label="Swap start and end" data-en-aria="Swap start and end"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15M15.500 4.500 19 8l-3.500 3.500M20 16H5M8.500 12.500 5 16l3.500 3.500"/></svg></button>
+      <label class="pick" id="pick-to"><span class="win"><span class="k" data-en="To">To</span><input class="v" id="pick-to-v" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-pick-to-v" autocomplete="off" enterkeyhint="search"></span></label>
+      <div class="suggest" id="sug-pick-from-v" role="listbox" hidden></div>
+      <div class="suggest" id="sug-pick-to-v" role="listbox" hidden></div>
     </div>
-    <div id="pane-map" role="tabpanel" aria-labelledby="tab-map" class="mappane">
-      <div class="picks">
-        <label class="pick" id="pick-from"><span class="k" data-en="From">From</span><input class="v" id="pick-from-v" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-pick-from-v" autocomplete="off" enterkeyhint="search"></label>
-        <button type="button" class="swap-s" id="swap2" aria-label="Swap start and end" data-en-aria="Swap start and end">⇄</button>
-        <label class="pick" id="pick-to"><span class="k" data-en="To">To</span><input class="v" id="pick-to-v" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-pick-to-v" autocomplete="off" enterkeyhint="search"></label>
-        <div class="suggest" id="sug-pick-from-v" role="listbox" hidden></div>
-        <div class="suggest" id="sug-pick-to-v" role="listbox" hidden></div>
+    <input id="from" name="from" value="Bomun" type="hidden">
+    <input id="to" name="to" value="Dolgoji" type="hidden">
+    <button type="button" class="go" id="go" disabled><span class="g-ans" id="go-ans"></span><span class="g-more"><span data-en="Route details">Route details</span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="optbar" role="group" aria-label="Departure time and route options" data-en-aria="Departure time and route options">
+      <button type="button" class="opill" id="op-when" aria-expanded="false" aria-controls="opts"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.500 2"/></svg><span id="op-when-t"></span></button>
+      <button type="button" class="opill" id="op-day" aria-expanded="false" aria-controls="opts"></button>
+      <button type="button" class="opill" id="op-few" aria-expanded="false" aria-controls="opts"></button>
+    </div>
+    <div class="opts" id="opts" hidden>
+      <div class="orow">
+        <span class="k" data-en="Leave at">Leave at</span>
+        <input type="time" id="at" aria-label="Departure time" data-en-aria="Departure time">
+        <button type="button" class="now" id="when-now" aria-pressed="true" data-en="Now">Now</button>
       </div>
+      <div class="orow">
+        <span class="k" data-en="Timetable">Timetable</span>
+        <div class="seg" role="group" aria-label="Timetable day" data-en-aria="Timetable day">
+          <button type="button" id="day-8" aria-pressed="true" data-en="Weekday">Weekday</button>
+          <button type="button" id="day-9" aria-pressed="false" data-en="Sat · holiday">Sat · holiday</button>
+        </div>
+      </div>
+      <div class="orow">
+        <span class="k" data-en="Route">Route</span>
+        <div class="seg" role="group" aria-label="Route preference" data-en-aria="Route preference">
+          <button type="button" id="opt-fast" aria-pressed="true" data-en="Fastest">Fastest</button>
+          <button type="button" id="opt-few" aria-pressed="false" data-en="Fewer changes">Fewer changes</button>
+        </div>
+      </div>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <nav class="saved" id="saved" aria-label="Saved and recent routes" data-en-aria="Saved and recent routes" hidden></nav>
+ </div>
+
+ <div id="pane-map" class="mappane">
       <div class="mapbox" id="mapbox">
         <svg id="map" role="img" aria-label="Seoul metropolitan subway map. Tap a station to pick it as start or end." data-en-aria="Seoul metropolitan subway map. Tap a station to pick it as start or end."></svg>
         <div class="zoom">
@@ -561,65 +678,32 @@ html.locked, html.locked body { overflow: hidden; }
           </div>
           <div class="pop-note" id="pop-note" hidden data-en="This station is not in route search yet.">This station is not in route search yet.</div>
         </div>
-        <div class="maphint" id="maphint" data-en="Tap stations, or type names in the boxes above · pinch to zoom">Tap stations, or type names in the boxes above · pinch to zoom</div>
+        <div class="maphint" id="maphint" data-en="Tap stations, or type names in the doors above · pinch to zoom">Tap stations, or type names in the doors above · pinch to zoom</div>
       </div>
-    </div>
-    <div id="pane-name" role="tabpanel" aria-labelledby="tab-name" hidden>
-    <div class="fields">
-      <div class="field">
-        <label for="from" data-en="From">From</label>
-        <input id="from" name="from" value="Bomun" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-from">
-        <div class="suggest" id="sug-from" role="listbox" hidden></div>
-      </div>
-      <button type="button" class="swap" id="swap" aria-label="Swap start and end" data-en-aria="Swap start and end">⇅</button>
-      <div class="field">
-        <label for="to" data-en="To">To</label>
-        <input id="to" name="to" value="Dolgoji" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-to">
-        <div class="suggest" id="sug-to" role="listbox" hidden></div>
-      </div>
-    </div>
-    </div>
-    <div class="row-opts">
-      <div class="seg" role="group" aria-label="Route preference" data-en-aria="Route preference">
-        <button type="button" id="opt-fast" aria-pressed="true" data-en="Fastest">Fastest</button>
-        <button type="button" id="opt-few" aria-pressed="false" data-en="Fewer changes">Fewer changes</button>
-      </div>
-      <div class="row-acts">
-        <button type="button" class="reset" id="reset" data-en="Clear">Clear</button>
-        <button type="button" class="go" id="go" disabled data-en="Route details">Route details</button>
-      </div>
-    </div>
-    <div class="row-when">
-      <span class="k" data-en="Leave at">Leave at</span>
-      <input type="time" id="at" aria-label="Departure time" data-en-aria="Departure time">
-      <button type="button" class="now" id="when-now" aria-pressed="true" data-en="Now">Now</button>
-      <div class="seg" role="group" aria-label="Timetable day" data-en-aria="Timetable day">
-        <button type="button" id="day-8" aria-pressed="true" data-en="Weekday">Weekday</button>
-        <button type="button" id="day-9" aria-pressed="false" data-en="Sat · holiday">Sat · holiday</button>
-      </div>
-    </div>
-    <div class="msg" id="msg" role="status"></div>
-  </form>
-
+ </div>
+ <div class="mapbar"><button type="button" id="map-fold" aria-expanded="true" aria-controls="pane-map"></button><button type="button" class="reset" id="reset" data-en="Clear">Clear</button></div>
+</div>
+<div class="right">
   <div class="tripbar" id="tripbar" hidden></div>
   <section id="result" aria-live="polite"></section>
+</div>
 
   <footer class="notes" id="notes">
     <h3 data-en="How to read it">How to read it</h3>
     <ul>
-      <li data-en="The route reads from bottom to top. Hold your phone facing the way the train goes: the top of the screen points ahead, and the left lane is the doors on your left.">The route reads from bottom to top. Hold your phone facing the way the train goes: the top of the screen points ahead, and the left lane is the doors on your left.</li>
+      <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.</li>
       <li data-en="The &#x27;quiet side&#x27; is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.">The 'quiet side' is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.</li>
       <li data-en="The time buttons are the next trains from your start station. Tap one to see the trip on that train. &#x27;Same arrival&#x27; means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.">The time buttons are the next trains from your start station. Tap one to see the trip on that train. 'Same arrival' means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.</li>
       <li data-en="Looking up a train for now? When it leaves, a bar at the foot of the screen shows the next stop and its doors. Tap it for a full screen. Already on board? Pick your train there. If the train runs behind, tap &#x27;1 min late&#x27;.">Looking up a train for now? When it leaves, a bar at the foot of the screen shows the next stop and its doors. Tap it for a full screen. Already on board? Pick your train there. If the train runs behind, tap '1 min late'.</li>
       <li data-en="&#x27;Waits ~5 min for an express&#x27; means the train stands at that station while a faster one goes by.">'Waits ~5 min for an express' means the train stands at that station while a faster one goes by.</li>
       <li data-en="&#x27;3-2&#x27; next to a line badge is the car and door to get off at for the quickest change to that line (car 3, door 2). When it depends on direction both are shown. The change you make on this route is outlined.">'3-2' next to a line badge is the car and door to get off at for the quickest change to that line (car 3, door 2). When it depends on direction both are shown. The change you make on this route is outlined.</li>
-      <li data-en="Tap &#x27;☆ Save&#x27; next to a route to open it from the top of the page. Saved and recent routes stay on this device.">Tap '☆ Save' next to a route to open it from the top of the page. Saved and recent routes stay on this device.</li>
-      <li data-en="Tap a door marker to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Other devices and other riders do not see it.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">Tap a door marker to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. <span id="fix-note">Other devices and other riders do not see it.</span> <span class="fixcount" id="fixcount"></span></li>
+      <li data-en="Tap the star next to a route to save it. Saved and recent routes open from the top of the page and stay on this device.">Tap the star next to a route to save it. Saved and recent routes open from the top of the page and stay on this device.</li>
+      <li data-en="Tap a yellow door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Other devices and other riders do not see it.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">Tap a yellow door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. <span id="fix-note">Other devices and other riders do not see it.</span> <span class="fixcount" id="fixcount"></span></li>
       <li data-en="Tap a station name (dotted underline) to see where the name comes from.">Tap a station name (dotted underline) to see where the name comes from.</li>
     </ul>
     <h3 data-en="Data and limits">Data and limits</h3>
     <ul>
-      <li data-en="Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the marker to fix it.">Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the marker to fix it.</li>
+      <li data-en="Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the yellow door in the list to fix it.">Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the yellow door in the list to fix it.</li>
       <li data-en="Times follow the timetable. Delays and extra trains are not reflected.">Times follow the timetable. Delays and extra trains are not reflected.</li>
     </ul>
     <details>
@@ -1096,6 +1180,21 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   const byKey = new Map();
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const ICON = {   // a leading '*' is a filled shape, the rest are lines
+    L: '*M18.5 3.5v17L4 12z', R: '*M5.5 3.5v17L20 12z', U: '*M3.500 18.500h17L12 4z',
+    star: '*M12 2.8l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.4l-5.75 3.1 1.150-6.4L2.7 9.600l6.450-.9z', star0: 'M12 2.8l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.4l-5.75 3.1 1.150-6.4L2.7 9.600l6.450-.9z',
+    person: 'M12 9.700a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM5.500 20.500c.3-5 2.800-8 6.500-8s6.200 3 6.500 8z', clock: 'M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 7v5.300l3.500 2',
+    find: 'M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.700 15.700 20.500 20.500', go: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6 6 18',
+  };
+  function icon(name, size) {
+    const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), d = ICON[name], fill = d[0] === '*';
+    for (const [k, x] of [['viewBox', '0 0 24 24'], ['width', size], ['height', size], ['class', 'ico' + (/^[LRU]$/.test(name) ? ' tri' : '')], ['aria-hidden', 'true'], ['focusable', 'false']]) v.setAttribute(k, x);
+    p.setAttribute('d', fill ? d.slice(1) : d);
+    if (fill) p.setAttribute('fill', 'currentColor');
+    else for (const [k, x] of [['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2.2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']]) p.setAttribute(k, x);
+    v.append(p);
+    return v;
+  }
   // ---- language: Korean unless chosen otherwise, or the browser is set to another language ----
   // the choice is kept in local storage and, where that is blocked, in window.name for this tab.
   // The GitHub Pages copy has one page per language (build_site.py sets window.JJ_SITE): there the address decides.
@@ -1132,7 +1231,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // light line colours (9호선, 수인분당선 …) need dark lettering
   const inkOn = (hexColor) => {
     const n = parseInt(hexColor.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2] > 0.36 ? '#15202A' : '#FFFFFF';
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2] > 0.24 ? '#14181D' : '#FFFFFF';
   };
   const paintBadge = (b, L) => { b.style.background = LINE[L].color; b.style.color = inkOn(LINE[L].color); };
 
@@ -1150,7 +1249,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   let chipRows = 1;        // rows of time chips shown
   const unpin = () => { pinDep = null; chipRows = 1; };
   // time chips a row: as many as fit with room for '약 09:02 도착' (about 70px each)
-  const chipCols = () => { const w = $('result').clientWidth; return w >= 500 ? 6 : w >= 340 ? 4 : 3; };
+  const chipCols = () => { const w = $('result').clientWidth; return w >= 532 ? 6 : w >= 372 ? 4 : 3; };
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -1179,7 +1278,19 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     $('when-now').setAttribute('aria-pressed', String(when.now));
     $('day-8').setAttribute('aria-pressed', String(when.day === '8'));
     $('day-9').setAttribute('aria-pressed', String(when.day === '9'));
+    syncOpts();
   }
+  // the three buttons say what is chosen; each opens the panel where it is changed
+  function syncOpts() {
+    $('op-when-t').textContent = when.now ? tr('지금 출발', 'Leave now') : tr(`${hm(when.T)} 출발`, `Leave ${hm(when.T)}`);
+    $('op-day').textContent = when.day === '9' ? tr('토·휴일', 'Sat · holiday') : tr('평일', 'Weekday');
+    $('op-few').textContent = few ? tr('환승 적게', 'Fewer changes') : tr('빠른 길', 'Fastest');
+  }
+  for (const id of ['op-when', 'op-day', 'op-few']) $(id).addEventListener('click', () => {
+    const on = $('opts').hidden;
+    $('opts').hidden = !on;
+    for (const x of ['op-when', 'op-day', 'op-few']) $(x).setAttribute('aria-expanded', String(on));
+  });
   const TT = {};   // `${line}_${day}` -> timetable, null (none for that day) or 'loading'
   function timetable(L, day) {
     const k = `${L}_${day}`;
@@ -1202,13 +1313,12 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
     return wrap;
   }
-  // id: the text box; onPick(station): what choosing from the list does (name tab: fill the box and search when both ends
-  // are known; the boxes above the map, 25판: pickEnd); onEnter(): Enter with no list open
+  // id: the text box; onPick(station): what choosing from the list does (pickEnd); onEnter(): Enter with no list open
   function setupInput(id, onPick, onEnter) {
     const input = $(id), box = $('sug-' + id);
     let items = [], sel = -1;
     const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; };
-    const choose = onPick ? (name) => { close(); onPick(name); } : (name) => { input.value = nameOf(name); close(); autoRun(); };
+    const choose = (name) => { close(); onPick(name); };
     const render = () => {
       const q = input.value.trim();
       box.textContent = '';
@@ -1234,22 +1344,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     input.addEventListener('input', () => { sel = -1; render(); });
     input.addEventListener('focus', () => { if (input.value.trim() && !resolveExact(input.value.trim())) render(); });
     input.addEventListener('blur', () => setTimeout(close, 120));
-    if (!onPick) input.addEventListener('change', autoRun);
     input.addEventListener('keydown', (e) => {
       // there is no submit button, so Enter on a typed name runs the search itself
-      if (box.hidden) { if (e.key === 'Enter') { e.preventDefault(); (onEnter || run)(); } return; }
+      if (box.hidden) { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } return; }
       if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); render(); e.preventDefault(); }
       else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
       else if (e.key === 'Enter') { choose(items[Math.max(sel, 0)]); e.preventDefault(); }
       else if (e.key === 'Escape') close();
     });
   }
-  setupInput('from'); setupInput('to');
-
   const swapEnds = () => { const a = $('from').value; $('from').value = $('to').value; $('to').value = a; syncPicks(); if (current) run(); };
-  $('swap').addEventListener('click', swapEnds);
   $('swap2').addEventListener('click', swapEnds);
-  const setFew = (v) => { few = v; $('opt-fast').setAttribute('aria-pressed', String(!v)); $('opt-few').setAttribute('aria-pressed', String(v)); };
+  const setFew = (v) => { few = v; $('opt-fast').setAttribute('aria-pressed', String(!v)); $('opt-few').setAttribute('aria-pressed', String(v)); syncOpts(); };
   $('opt-fast').addEventListener('click', () => { setFew(false); if (current) run(); });
   $('opt-few').addEventListener('click', () => { setFew(true); if (current) run(); });
   $('form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
@@ -1269,12 +1375,6 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const before = when.T; syncWhen(); if (when.T !== before) render();
   });
   syncWhen();
-
-  // both ends filled in on the name tab: search at once, as the map tab does
-  function autoRun() {
-    const f = resolveName($('from').value), t = resolveName($('to').value);
-    if (f && t && f !== t && !(current && current.from === f && current.to === t)) run();
-  }
 
   // '세부 경로' jumps to the boarding station at the foot of the route, where reading starts
   $('go').addEventListener('click', () => {
@@ -1351,22 +1451,24 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   function starButton() {
     const b = el('button', 'star'), i = () => routes.star.findIndex(x => sameRoute(x, nowRoute()));
-    const show = () => { const on = i() >= 0; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? tr('★ 저장됨', '★ Saved') : tr('☆ 저장', '☆ Save'); };
+    const show = () => { const on = i() >= 0; b.setAttribute('aria-pressed', String(on)); b.textContent = ''; b.append(icon(on ? 'star' : 'star0', 26)); };
     b.type = 'button'; b.setAttribute('aria-label', tr('자주 가는 길로 저장', 'Save this route'));
     b.addEventListener('click', () => { const k = i(); if (k >= 0) { routes.star.splice(k, 1); addRecent(nowRoute()); } else routes.star.push(nowRoute()); keepRoutes(); show(); });
     show();
     return b;
   }
+  const SHOWN = 2;
+  let savedAll = false;
   function drawSaved() {
     const box = $('saved'), at = current && nowRoute();
     const recent = routes.recent.filter(x => !routes.star.some(y => sameRoute(x, y)) && !(at && sameRoute(x, at))).slice(0, RECENT);
+    const all = [...routes.star.map(x => [x, true]), ...recent.map(x => [x, false])];
     box.textContent = '';
-    box.hidden = !routes.star.length && !recent.length;
-    const chip = (x, star) => {
-      const b = el('button'), name = `${nameOf(x[0])} → ${nameOf(x[1])}`;
-      b.type = 'button';
-      if (star) { const m = el('span', 'st', '★'); m.setAttribute('aria-hidden', 'true'); b.append(m); }
-      b.append(el('span', null, name));
+    box.hidden = !all.length;
+    for (const [x, star] of savedAll ? all : all.slice(0, SHOWN)) {
+      const row = el('div', 'srow'), b = el('button', 'open'), m = icon(star ? 'star' : 'clock', 20), name = `${nameOf(x[0])} → ${nameOf(x[1])}`;
+      b.type = 'button'; m.classList.add(star ? 'st' : 'rc');
+      b.append(m, el('span', null, name));
       if (x[2]) b.append(el('small', null, tr('환승 적게', 'fewer changes')));
       if (at && sameRoute(x, at)) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', () => {
@@ -1374,14 +1476,21 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         when.now = true; when.dayAuto = true; syncWhen();
         run(); bring($('result'), 'start');
       });
-      return b;
-    };
-    for (const x of routes.star) box.append(chip(x, true));
-    for (const x of recent) box.append(chip(x, false));
-    if (recent.length) {
-      const b = el('button', 'wipe', tr('최근 지우기', 'Clear recent'));
-      b.type = 'button'; b.addEventListener('click', () => { routes.recent = []; lookAt = null; keepRoutes(); });
-      box.append(b);
+      row.append(b);
+      if (star) b.append(icon('go', 20));
+      else {
+        const del = el('button', 'del'); del.type = 'button'; del.append(icon('x', 18));
+        del.setAttribute('aria-label', tr(`최근에 찾은 ${name} 지우기`, `Remove recent route ${name}`));
+        del.addEventListener('click', () => { routes.recent = routes.recent.filter(y => !sameRoute(x, y)); lookAt = null; keepRoutes(); });
+        row.append(del);
+      }
+      box.append(row);
+    }
+    if (all.length > SHOWN) {
+      const row = el('div', 'srow'), b = el('button', 'all', savedAll ? tr('접기', 'Show less') : tr(`${all.length - SHOWN}개 더 보기`, `${all.length - SHOWN} more`));
+      b.type = 'button'; b.setAttribute('aria-expanded', String(savedAll));
+      b.addEventListener('click', () => { savedAll = !savedAll; drawSaved(); });
+      row.append(b); box.append(row);
     }
   }
   // Bring something into view. In a frame stretched to the page's full height (the phone app) the page itself does not
@@ -1393,7 +1502,59 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
 
   // ---- result ----
-  const relWord = (side, board) => !side || !board ? '' : side === board ? tr('탄 쪽', 'same side') : tr('반대쪽', 'other side');
+  // where to stand on a ride: v in a few words, s why, side the wall to stand by (null: no difference, or nothing in between)
+  function standText(d) {
+    const times = (n) => n === 1 ? 'once' : `${n} times`, n = d.midCount;
+    const unknown = d.count.unknown ? tr(`문을 모르는 역 ${d.count.unknown}곳`, `${d.count.unknown} unknown`) : '';
+    if (!n) return { v: tr('바로 내려요', 'Get off next'), s: tr('중간 역이 없어요', 'No stops in between'), s2: unknown, side: null };
+    if (d.stand === 'even') return { v: tr('양쪽 비슷', 'Both alike'), s: tr(`중간 ${n}역에서 양쪽 각 ${d.count.L}번 열려요`, `Each side opens ${times(d.count.L)} on the way`), s2: unknown, side: null };
+    if (d.stand !== 'L' && d.stand !== 'R') return { v: tr('문을 몰라요', 'Unknown'), s: unknown, s2: '', side: null };
+    const o = d.stand === 'L' ? 'R' : 'L', c = d.count[d.stand], where = d.stops.slice(1, -1).filter(x => !x.pass && x.side === d.stand).map(x => nameOf(x.name));
+    const other = tr(`${SIDE[o]}은 ${d.count[o]}번 열려요`, `${SIDE[o]}: ${times(d.count[o])}`);
+    return { v: tr(`${SIDE[d.stand]} 문 앞`, `${SIDE[d.stand]} doors`), side: d.stand, s2: [other, unknown].filter(Boolean).join(' · '),
+      s: !c ? tr(`중간 ${n}역에서 한 번도 안 열려요`, `Never open at the ${n} stop${n === 1 ? '' : 's'} on the way`)
+        : c <= 2 ? tr(`중간 ${n}역 가운데 ${where.join(', ')}에서만 열려요`, `Open only at ${where.join(' and ')}, of ${n} stops`)
+        : tr(`중간 ${n}역에서 ${c}번만 열려요`, `Open ${times(c)} at ${n} stops`) };
+  }
+  // the train from above: every stop is a yellow notch in the wall on the side that opens, the first stop at the foot
+  function carHero(d, ri) {
+    const box = el('div', 'hero'), n = d.stops.length, H = n < 3 ? 250 : Math.max(350, Math.min(584, 84 + (n - 1) * 29)), step = (H - 84) / Math.max(1, n - 1), h = Math.max(4, Math.min(22, Math.round(step) - 5)), t = standText(d);
+    box.style.setProperty('--h', H + 'px'); box.dataset.ride = ri;
+    const ahead = el('div', 'hdir'); ahead.append(icon('U', 13), tr('가는 쪽', 'Ahead')); box.append(ahead);
+    d.stops.forEach((s, j) => {
+      const end = !j || j === n - 1, y = H - 30 - j * step;
+      if (s.pass) return;
+      for (const S of s.side ? [s.side] : ['L', 'R']) {
+        const m = el('div', 'notch ' + S.toLowerCase() + (end ? ' e' : '') + (s.side ? '' : ' q'));
+        m.style.cssText = `top:${Math.round(y - h / 2)}px;height:${h}px`;
+        box.append(m);
+      }
+      if (end && s.side) { const l = el('div', 'nlab ' + s.side.toLowerCase(), j ? tr(`내릴 때 ${SIDE[s.side]}`, `Get off: ${SIDE[s.side].toLowerCase()} side`) : tr(`탈 때 ${SIDE[s.side]}`, `Board: ${SIDE[s.side].toLowerCase()} side`)); l.style.top = Math.round(y - 11) + 'px'; box.append(l); }
+    });
+    const mid = el('div', 'hmid');
+    if (t.side || d.stand === 'even' && d.midCount) mid.append(el('div', 'k', tr('짱박 자리', 'Quiet side')));
+    mid.append(el('div', 'v', t.v), el('div', 's', t.s));
+    if (t.s2) mid.append(el('div', 's s2', t.s2));
+    if (t.side) { const m = el('div', 'here ' + t.side.toLowerCase()), b = el('span'); b.append(icon('person', 19), tr('내 자리', 'You')); m.append(b); mid.append(m); }
+    box.append(mid);
+    box.append(el('div', 'sr', tr('열리는 순서: ', 'Doors in order: ') + d.runs.map(r => `${r.side === '?' ? tr('모름', 'unknown') : SIDE[r.side]} ${r.n}`).join(', ')));
+    return box;
+  }
+  // a route with changes: where to stand on each train, in the order they are taken
+  function stepsOf(rides) {
+    const ol = el('ol', 'steps');
+    for (const d of rides) {
+      const li = el('li'), lb = el('span', 'lb', LINE[d.line].name), t = standText(d), v = el('span', 'v');
+      paintBadge(lb, d.line);
+      const w = el('span', 'w'), from = nameOf(d.stops[0].name), k = d.stops.length - 1;
+      w.append(el('span', 'from', tr(`${from}에서 `, `${from}, `)), tr(`${k}개\u00a0역`, `${k}\u00a0stop${k > 1 ? 's' : ''}`));
+      if (t.side) v.append(icon('person', 19));
+      v.append(t.v);
+      li.append(el('span', 'no', `${ol.children.length + 1}.`), lb, w, v);
+      ol.append(li);
+    }
+    return ol;
+  }
 
   // the rides of a route, with minutes from the start at every stop and the fast-transfer car at each change
   function ridesOf(route) {
@@ -1502,57 +1663,71 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       putTrains(route, rides, plan.legs, tts);
     }
 
-    const sum = el('div', 'summary');
-    const title = el('div', 'title');
-    title.append(el('h2', null, `${nameOf(current.from)} → ${nameOf(current.to)}`), starButton());
-    sum.append(title);
+    const sum = el('div', 'summary'), top = el('div', 'rtop'), title = el('div', 'title'), back = el('button');
+    back.type = 'button'; back.className = 'refind'; back.append(icon('find', 24)); back.setAttribute('aria-label', tr('다른 길 찾기', 'Find another route'));
+    back.addEventListener('click', () => bring($('form'), 'start'));
+    const h2 = el('h2', null, `${nameOf(current.from)} → ${nameOf(current.to)}`);
+    title.append(back, h2, starButton());
     const facts = el('div', 'facts');
     facts.append(el('span', null, rides.map(d => LINE[d.line].name).join(' → ')));
-    facts.append(el('span', null, tr(`${stops}개 역 이동`, `${stops} stops`)));
+    facts.append(el('span', null, tr(`${stops}개 역`, `${stops} stops`)));
     facts.append(el('span', null, rides.length > 1 ? tr(`환승 ${rides.length - 1}회`, rides.length > 2 ? `${rides.length - 1} changes` : '1 change') : tr('환승 없음', 'no changes')));
     if (!plan || !plan.done || plan.legs[0].none) facts.append(el('span', null, tr(`약 ${route.minutes}분`, `about ${route.minutes} min`)));
-    sum.append(facts);
     const clock = el('div', 'clock');
     const dayWord = when.day === '9' ? tr('토·휴일', 'Sat · holiday') : tr('평일', 'weekday');
     if (loading) clock.append(el('span', 's', tr('시간표를 불러오는 중이에요', 'Loading the timetable')));
     else if (plan.done) {
       const g0 = plan.legs[0], dep = g0.best ? g0.best.dep : when.T, about = plan.est || !g0.best ? tr('약 ', 'about ') : '';
       clock.append(el('strong', null, tr(`${hm(dep)} 출발`, `Leave ${hm(dep)}`)), el('span', 's', '→'), el('strong', null, tr(`${about}${hm(plan.arrive)} 도착`, `arrive ${about}${hm(plan.arrive)}`)));
-      // without a timetable for the first ride the length is already in the facts above
+      // without a timetable for the first ride the length is already in the facts
       // minutes between the two clock times shown (times are kept to 30 seconds, the screen shows whole minutes)
       const span = Math.floor(plan.arrive / 2) - Math.floor(dep / 2);
-      const len = g0.best ? tr(`${about}${span}분 · `, `${about}${span} min · `) : '';
-      clock.append(el('span', 's', tr(`${len}${dayWord} 시간표${plan.est ? ' · 시간표 없는 구간은 어림' : ''}`, `${len}${dayWord} timetable${plan.est ? ' · estimated where there is no timetable' : ''}`)));
+      if (g0.best) clock.append(el('span', 's', tr(`${about}${span}분`, `${about}${span} min`)));
+      facts.append(el('span', null, tr(`${dayWord} 시간표${plan.est ? ', 시간표 없는 구간은 어림' : ''}`, `${dayWord} timetable${plan.est ? ', estimated where there is none' : ''}`)));
     } else {
-      clock.append(el('strong', null, tr('오늘 열차가 끊긴 구간이 있어요', 'No more trains today on part of this route')), el('span', 's', tr(`${hm(pick ? depOf(plan) : when.T)} 출발 기준 · ${dayWord} 시간표`, `leaving ${hm(pick ? depOf(plan) : when.T)} · ${dayWord} timetable`)));
+      clock.append(el('strong', null, tr('오늘 열차가 끊긴 구간이 있어요', 'No more trains today on part of this route')), el('span', 's', tr(`${hm(pick ? depOf(plan) : when.T)} 출발 기준`, `leaving ${hm(pick ? depOf(plan) : when.T)}`)));
+      facts.append(el('span', null, tr(`${dayWord} 시간표`, `${dayWord} timetable`)));
     }
-    sum.append(clock);
-    if (mine) { tripLine = tripActs(); const box = el('div', 'tripline'); box.append(tripLine.box); sum.append(box); }
-    if (trains.length && trains.some(p => p.done)) sum.append(trainChips(trains, pick, best, nameOf(rides[0].stops[0].name), rides[0].line));
-    if (left.length) sum.append(leftTrains(left, rides[0].line));
-    if (!mine) sum.append(el('div', 'flowhint', rides.length > 1
-      ? tr('↑ 맨 아래 출발역에서 위로 올라가며 읽어요. 처음 탈 열차가 맨 아래 칸이에요.', '↑ Read upward from your start station at the bottom. Your first train is the bottom card.')
-      : tr('↑ 맨 아래 출발역에서 위로 올라가며 읽어요.', '↑ Read upward from your start station at the bottom.')));
+    top.append(title, clock, facts);
+    sum.append(top, rides.length > 1 ? stepsOf(rides) : carHero(rides[0], 0));
+    const under = el('div', 'under');
+    if (mine) { tripLine = tripActs(); under.append(tripLine.box); }
+    if (trains.length && trains.some(p => p.done)) under.append(trainChips(trains, pick, best, nameOf(rides[0].stops[0].name), rides[0].line));
+    if (left.length) under.append(leftTrains(left, rides[0].line));
+    if (!mine && rides.length > 1) under.append(el('div', 'flowhint', tr('맨 아래 출발역에서 위로 올라가며 읽어요. 처음 탈 열차가 맨 아래예요.', 'Read upward from your start station at the bottom. Your first train is the lowest one.')));
+    sum.append(under);
     out.append(sum);
+    // the answer in one line, right under the doors
+    const ans = $('go-ans'), t0 = standText(rides[0]);
+    ans.textContent = '';
+    const one = rides.length < 2, said = t0.side ? tr(`${one ? '' : LINE[rides[0].line].name + ' '}짱박 자리`, one ? 'Stand by' : 'First train: stand by') : one ? '' : LINE[rides[0].line].name;
+    if (said) ans.append(el('span', 'g-line', said), ' ');
+    const side = el('span', 'g-side', t0.v);
+    ans.append(side);
+    $('go').querySelectorAll('.g-tri').forEach(x => x.remove());
+    if (t0.side) { const m = icon('person', 24); m.classList.add('g-tri'); $('go').prepend(m); }
 
     // the journey runs upward: last ride on top, first ride at the bottom
     for (let i = rides.length - 1; i >= 0; i--) {
       const d = rides[i];
-      out.append(rideCard(d, i));
+      out.append(rideCard(d, i, rides.length > 1));
       if (i > 0) {
         const prev = rides[i - 1];
         const x = el('div', 'xfer');
         const same = prev.line === d.line;
         const T0 = nameOf(d.stops[0].name), walkMin = prev.fastOut ? Math.max(1, Math.round(prev.fastOut.secs / 60)) : 0;
-        let text = same
-          ? tr(`↑ ${T0}에서 ${d.heading ? d.heading + ' 방면' : '다른'} 열차로 갈아타기`, `↑ At ${T0}, change to a train ${d.heading ? 'towards ' + headOf(d.heading) : 'on the other branch'}`)
-          : tr(`↑ ${T0}에서 ${toward(LINE[d.line].name)} 갈아타기`, `↑ At ${T0}, change to ${LINE[d.line].name}`);
-        if (prev.fastOut) text += tr(` · ${prev.fastOut.car}에서 내리면 빨라요 (걸어서 약 ${walkMin}분)`, ` · quickest from car-door ${prev.fastOut.car} (about ${walkMin} min walk)`);
-        if (d.leg && d.leg.best && !d.leg.est) text += tr(` · ${hm(d.leg.best.dep)} 열차`, ` · ${hm(d.leg.best.dep)} train`);
-        x.append(el('span', null, text));
+        x.append(el('b', null, same
+          ? tr(`${T0}에서 ${d.heading ? d.heading + ' 방면' : '다른'} 열차로 갈아타기`, `At ${T0}, change to a train ${d.heading ? 'towards ' + headOf(d.heading) : 'on the other branch'}`)
+          : tr(`${T0}에서 ${toward(LINE[d.line].name)} 갈아타기`, `At ${T0}, change to ${LINE[d.line].name}`)));
+        const more = [];
+        if (prev.fastOut) more.push(tr(`${prev.fastOut.car} 문에서 내리면 빨라요, 걸어서 ${walkMin}분쯤`, `quickest from car-door ${prev.fastOut.car}, about ${walkMin} min walk`));
+        if (d.leg && d.leg.best && !d.leg.est) more.push(tr(`${hm(d.leg.best.dep)} 열차`, `${hm(d.leg.best.dep)} train`));
+        if (more.length) x.append(more.join(' · '));
         out.append(x);
       }
     }
+    fit(h2, EN ? [24, 21, 19, 17] : [29, 26, 23, 20, 18]);
+    for (const v of out.querySelectorAll('.hmid .v')) fit(v, EN ? [44, 38, 33, 28] : [58, 50, 44, 38, 32]);
     if (mapApi) mapApi.showRoute(rides);
     if (refocus) { const b = out.querySelector(refocus); refocus = null; if (b) b.focus({ preventScroll: true }); }
   }
@@ -1618,7 +1793,6 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     return box;
   }
 
-  function sideText(s) { return s ? SIDE[s] : tr('정보 없음', 'Unknown'); }
 
   // the train picked for one ride: when it leaves, how long to wait, the next one, the last one
   function rideWhen(d, g) {
@@ -1665,54 +1839,33 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // 5호선으로, 공항철도로, 의정부경전철로
   const toward = (w) => { const c = w.charCodeAt(w.length - 1) - 0xAC00, e = c >= 0 && c <= 11171 ? c % 28 : 0; return w + (e && e !== 8 ? '으로' : '로'); };
 
-  function rideCard(d, ri0) {
+  // a stop on the way where the doors open on the rider's own side, and the word beside the time
+  const opensOwn = (d, i, seat) => !!seat && i > 0 && i < d.stops.length - 1 && !d.stops[i].pass && d.stops[i].side === seat;
+  const whereWord = (d, i, seat) => !i ? tr('타는 역', 'board') : i === d.stops.length - 1 ? tr('내리는 역', 'get off') : opensOwn(d, i, seat) ? tr('내 자리 쪽', 'your side') : '';
+  function fillLanes(lanes, seat) {
+    const lane = (S) => { const c = el('span'); if (seat === S) c.append(icon('person', 19)); c.append(SIDE[S] + (seat === S ? tr(', 내 자리', ' · you') : '')); return c; };
+    const way = el('span', 'c'); way.append(icon('U', 13), tr('가는 쪽', 'Ahead'));
+    lanes.dataset.seat = seat || '';
+    lanes.replaceChildren(lane('L'), way, lane('R'));
+  }
+  function rideCard(d, ri0, hero) {
     const line = LINE[d.line], isFirstRide = ri0 === 0;
     const card = el('article', 'ride');
-    card.style.setProperty('--line', line.color);
 
     const head = el('div', 'ride-head');
     const lb = el('span', 'lb', line.name); paintBadge(lb, d.line);
     const g = d.leg;
-    head.append(lb, el('span', 'dir', `↑ ${dirText(d)}`));
+    if (hero) head.append(el('span', 'no', `${ri0 + 1}.`));
+    head.append(lb, el('span', 'dir', dirText(d)));
     head.append(el('span', 'n', tr(`${d.stops.length - 1}개 역`, d.stops.length > 2 ? `${d.stops.length - 1} stops` : '1 stop')));
     card.append(head);
     if (g) card.append(rideWhen(d, g));
+    if (hero) card.append(carHero(d, ri0));
 
-    const adv = el('div', 'advice');
-    const cellA = (k, v, s, cls) => { const c = el('div', cls || null); c.append(el('span', 'k', k), el('span', 'v', v)); if (s) c.append(el('span', 's', s)); return c; };
-    adv.append(cellA(tr('탈 때', 'Board'), sideText(d.board), d.board ? tr('이 문으로 타요', 'get on this side') : null));
-    let standV, standS;
-    const times = (n) => n === 1 ? 'once' : `${n} times`, stopsIn = `${d.midCount} stop${d.midCount === 1 ? '' : 's'} on the way`;
-    if (!d.midCount) { standV = tr('바로 내려요', 'Next stop'); standS = tr('중간 역이 없어요', 'no stops in between'); }
-    else if (d.stand === 'even') { standV = tr('양쪽 비슷', 'Both alike'); standS = tr(`중간 ${d.midCount}역에서 양쪽 각 ${d.count.L}번 열려요`, `each side opens ${times(d.count.L)} in ${stopsIn}`); }
-    else {
-      const other = d.stand === 'L' ? 'R' : 'L';
-      standV = tr(`${SIDE[d.stand]} 문 앞`, `${SIDE[d.stand]} doors`);
-      standS = d.count[d.stand] === 0
-        ? tr(`중간 ${d.midCount}역에서 한 번도 안 열려요`, `never open in ${stopsIn}`)
-        : tr(`중간 ${d.midCount}역에서 ${d.count[d.stand]}번만 열려요 (${SIDE[other]} ${d.count[other]}번)`, `open only ${times(d.count[d.stand])} in ${stopsIn} (${SIDE[other].toLowerCase()} ${times(d.count[other])})`);
-    }
-    if (d.count.unknown) standS += tr(` · 정보 없는 역 ${d.count.unknown}곳`, ` · ${d.count.unknown} unknown`);
-    adv.append(cellA(tr('짱박 자리', 'Quiet side'), standV, standS, d.stand === 'L' || d.stand === 'R' ? 'stand' : null));
-    adv.append(cellA(tr('내릴 때', 'Get off'), sideText(d.alight), d.alight && d.board ? (d.alight === d.board ? tr('탄 쪽과 같은 쪽', 'same side you boarded') : tr('탄 쪽 반대편', 'opposite side')) : null));
-    card.append(adv);
-
-    if (d.runs.length > 1 || d.stops.length > 2) {
-      const runs = el('div', 'runs');
-      runs.append(el('span', null, tr('열리는 순서', 'Door order')));
-      d.runs.forEach((r, i) => {
-        if (i) runs.append(el('span', null, '→'));
-        const t = r.side === '?' ? `? ${r.n}` : `${r.side === 'L' ? tr('◀ 왼', '◀ L') : tr('오 ▶', 'R ▶')} ${r.n}`;
-        runs.append(el('span', r.side === '?' ? 'run q' : 'run', t));
-      });
-      card.append(runs);
-    }
-
-    const lanes = el('div', 'lanes');
-    const ll = el('div', 'l', tr('◀ 왼쪽', '◀ Left')), lr = el('div', 'r', tr('오른쪽 ▶', 'Right ▶'));
-    if (d.board === 'L') ll.append(el('em', null, tr('탄 쪽', 'boarded')));
-    if (d.board === 'R') lr.append(el('em', null, tr('탄 쪽', 'boarded')));
-    lanes.append(el('div', 'c-name', tr('역', 'Station')), ll, lr, el('div', 'c-info', g && g.best ? tr('시각 · 환승', 'Time · change') : tr('출발 후 · 환승', 'Min · change')));
+    // the two walls: which is which, and where the rider stands
+    const lanes = el('div', 'lanes'), seat = d.stand === 'L' || d.stand === 'R' ? d.stand : null;
+    lanes.dataset.ride = ri0;
+    fillLanes(lanes, seat);
     card.append(lanes);
 
     const ol = el('ol', 'stops');
@@ -1725,19 +1878,20 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       if (first && isFirstRide) li.id = 'route-start';
       li.dataset.at = `${ri0}-${i}`;
       const key = `${d.line}|${s.name}|${s.from}`;
+      // each side of the row is that wall of the train; tapping it corrects the door
       const mkCell = (side) => {
         const c = el('div', side === 'L' ? 'cell cl' : 'cell cr');
         const b = el('button', 'doorbtn');
         b.type = 'button';
         b.setAttribute('aria-label', tr(`${s.name} 문 방향 고치기`, `Fix the door side at ${nameOf(s.name)}`));
         if (s.side === side && !s.pass) {
-          const p = el('span', 'pill' + (s.src === 'fix' ? ' fix' : ''), side === 'L' ? tr('◀ 열림', '◀ Open') : tr('열림 ▶', 'Open ▶'));
+          const p = el('span', 'pill' + (s.src === 'fix' ? ' fix' : ''));
+          if (side === 'L') p.append(icon('L', 18), tr('열림', 'Open')); else p.append(tr('열림', 'Open'), icon('R', 18));
           b.append(p);
-        } else if (!s.side && !s.pass && side === 'L') {
+          b.setAttribute('aria-label', tr(`${s.name}, ${SIDE[side]} 문 열림, 고치기`, `${nameOf(s.name)}, ${SIDE[side].toLowerCase()} doors open, correct it`));
+        } else if (!s.side && !s.pass) {
           b.append(el('span', 'unk', '?'));
           b.setAttribute('aria-label', tr(`${s.name} 문 방향 정보 없음, 눌러서 입력`, `Door side at ${nameOf(s.name)} unknown, tap to enter`));
-        } else {
-          b.append(el('span', 'ghost'));
         }
         b.addEventListener('click', () => { openEditor = openEditor === key ? null : key; render(); });
         c.append(b);
@@ -1750,17 +1904,16 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       name.setAttribute('aria-label', tr(`${s.name} 역명 유래 보기`, `Where the name ${nameOf(s.name)} comes from`));
       name.addEventListener('click', () => { openOrigin = openOrigin === s.name ? null : s.name; originMore = false; render(); });
       name.append(el('strong', null, nameOf(s.name)));
-      const tag = first ? tr('타는 역', 'board') : last ? tr('내리는 역', 'get off') : s.pass ? tr('통과', 'passes') : relWord(s.side, d.board);
-      if (tag) name.append(el('small', null, tag));
-      const rail = el('div', 'rail');
-      // brief info: minutes from the start, other lines here, fast-transfer car
+      // brief info: the time (or minutes from the start), other lines here, fast-transfer car
       const info = el('div', 'info');
       if (s.pass) info.append(el('span', 't pass', tr('통과', 'passes')));
       else if (s.clock != null) info.append(el('span', 't clk', hm(s.clock)));
       else if (!(g && g.best)) info.append(el('span', 't', first && isFirstRide ? tr('출발', 'start') : tr(`${Math.round(s.t)}분`, `${Math.round(s.t)} min`)));
+      info.append(el('span', 'where', whereWord(d, i, seat)));
+      if (opensOwn(d, i, seat)) li.classList.add('mine');
       const others = (R.stationLines.get(s.name) || []).filter(L => L !== d.line).slice(0, 4);
       const prevName = i > 0 ? d.stops[i - 1].name : null;
-      for (const L of others) {
+      if (!s.pass) for (const L of others) {
         const xf = el('span', 'xf');
         const b = el('span', 'lb', LINE[L].short); paintBadge(b, L); b.title = LINE[L].name;
         xf.append(b);
@@ -1768,15 +1921,15 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         const isOurs = last && d.fastOut && L === d.nextLine;
         const cars = isOurs ? [d.fastOut.car] : prevName ? fastCars(d.line, prevName, s.name, L) : [];
         if (cars.length) {
-          const c = el('span', 'car' + (isOurs ? ' here' : ''), cars.slice(0, 2).join('·'));
+          const c = el('span', 'car' + (isOurs ? ' here0' : ''), cars.slice(0, 2).join('·'));
           c.title = tr(`${LINE[L].name} 빠른 환승: ${cars.join(', ')} (칸-문)`, `Quick change to ${LINE[L].name}: ${cars.join(', ')} (car-door)`);
           xf.append(c);
         }
         info.append(xf);
       }
-      if (s.hold) info.append(el('span', 'hold', tr(`${s.hold.by} 먼저 보냄\n${s.hold.min}분쯤 서요`, `waits ~${s.hold.min} min for ${BY_EN[s.hold.by]}`)));
+      if (s.hold) info.append(el('span', 'hold', tr(`${s.hold.by} 먼저 보냄, ${s.hold.min}분쯤 서요`, `waits ~${s.hold.min} min for ${BY_EN[s.hold.by]}`)));
       if (first && d.fastIn) info.append(el('span', 'fast', tr(`타는 곳 ${d.fastIn.car}`, `board at ${d.fastIn.car}`)));
-      li.append(name, mkCell('L'), rail, mkCell('R'), info);
+      li.append(name, mkCell('L'), mkCell('R'), info);
       if (openOrigin === s.name) li.append(originPanel(s.name));
       if (openEditor === key) li.append(editor(s, key, d.line));
       ol.append(li);
@@ -1920,36 +2073,43 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   function buildTripUi() {
     const btn = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', on); return b; };
     const you = tr('내 자리', 'You'), u = {};
-    // the bar: left doors, the next stop, right doors
-    const side = (mark) => { const c = el('span', 'side'), w = el('span'); c.append(el('b', null, mark), w, el('i', null, you)); return { c, w }; };
-    u.bl = side('◀'); u.br = side('▶');
+    // the bar: the next stop between the two walls; the one that opens is a yellow slab
+    const side = (S) => { const c = el('span'), w = el('span', 'w'), me = el('i'); me.append(icon('person', 20), you); c.append(icon(S, 40), w, me); return { c, w, S }; };
+    u.bl = side('L'); u.br = side('R');
     const mid = el('span', 'mid');
     u.bk = el('span', 'k'); u.bn = el('span', 'n'); u.bm = el('span', 'm'); u.bs = el('span', 'm');
     mid.append(u.bk, u.bn, u.bm, u.bs);
     u.main = btn('main', null, () => bigScreen(true));
     u.main.setAttribute('aria-haspopup', 'dialog');
     u.main.append(u.bl.c, mid, u.br.c);
-    const x = btn('x', '×', endTrip); x.setAttribute('aria-label', tr('타는 중 보기 끝내기', 'Stop following this trip'));
+    const x = btn('x', null, endTrip); x.append(icon('x', 20)); x.setAttribute('aria-label', tr('타는 중 보기 끝내기', 'Stop following this trip'));
     const bin = el('div', 'in'); bin.append(u.main, x); $('tripbar').append(bin);
-    // the full screen: the carriage from above
-    const fin = el('div', 'in'), fh = el('div', 'fh');
+    // the full screen: the rider's own carriage
+    const fin = el('div', 'in'), fh = el('div', 'fh'), way = el('div', 'dirn');
     u.lb = el('span', 'lb'); u.dir = el('b'); u.clock = el('span', 'c');
-    u.close = btn('pillbtn', tr('목록으로', 'Back to list'), () => bigScreen(false));
-    fh.append(u.lb, u.dir, u.clock, u.close);
-    const car = el('div', 'car0'), door = (cls, mark) => { const c = el('div', cls), w = el('span'); c.append(el('b', null, mark), w); return { c, w, cls }; };
-    u.dl = door('dr l', '◀'); u.dr = door('dr r', '▶');
-    const seat = (which) => btn('pme ' + which.toLowerCase(), '', () => { if (u.seat === which) return; trip.seat[u.i] = which; saveTrip(); tick(true); });
-    u.sl = seat('L'); u.sr = seat('R');
+    u.close = btn('pillbtn', tr('목록으로', 'List'), () => bigScreen(false));
+    fh.append(u.lb, u.dir, u.close);
+    way.append(u.clock, icon('U', 17), tr('가는 쪽', 'Ahead'));
+    u.car = el('div', 'car0');
+    const door = (S) => { const c = el('div'), w = el('span'); c.append(icon(S, 72), w); return { c, w, S }; };
+    u.dl = door('L'); u.dr = door('R');
+    const txt = el('div', 'txt');
     u.k = el('div', 'k'); u.n = el('div', 'n'); u.m = el('div', 'm'); u.s = el('div', 's'); u.h = el('div', 'h');
-    car.append(u.dl.c, u.dr.c, u.k, u.n, u.m, u.s, u.h, u.sl, u.sr);
+    txt.append(u.k, u.n, u.m, u.s, u.h);
+    u.car.append(u.dl.c, txt, u.dr.c);
+    const seat = (S) => { const b = btn('pme', null, () => { if (u.seat === S) return; trip.seat[u.i] = S; saveTrip(); tick(true); }), w = el('span'); b.append(icon('person', 20), w); return { b, w, S }; };
+    u.sl = seat('L'); u.sr = seat('R');
+    const seats = el('div', 'seats'); seats.append(u.sl.b, u.sr.b);
     u.nx = el('ol', 'nx'); u.acts = tripActs();
-    fin.append(fh, el('div', 'dirn', tr('▲ 가는 쪽', '▲ Direction of travel')), car, u.nx, u.acts.box);
+    fin.append(fh, way, u.car, seats, u.nx, u.acts.box);
     $('tripfull').append(fin);
     $('tripfull').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') bigScreen(false); });
     return u;
   }
   // text as large as it fits its box (two lines at most)
   function fit(e, sizes) {
+    // words stay whole: "Jongno 5(o)-ga" must not break at its hyphen
+    if (!e.firstElementChild) e.replaceChildren(...e.textContent.split(' ').flatMap((w, i) => { const s = el('span', '', w); s.style.whiteSpace = 'nowrap'; return i ? [' ', s] : [s]; }));
     for (const px of sizes) { e.style.fontSize = px + 'px'; if (e.scrollWidth <= e.clientWidth + 1 && e.offsetHeight <= px * 2.7) return; }
   }
   // On the phone the back button closes the full screen (GitHub Pages only: in claude.ai the page is inside another).
@@ -2007,31 +2167,37 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     bar.hidden = trip.big && !tripFlat; full.hidden = !trip.big;
     tripFrame(true, trip.big);
 
-    const open = tr('열림', 'Open'), shut = tr('닫힘', 'Closed');
-    for (const [x, S] of [[u.bl, 'L'], [u.br, 'R']]) {
-      x.c.className = 'side' + (s.side === S ? ' on' : '') + (seat === S ? ' mine' : '');
-      x.w.textContent = !s.side ? '?' : s.side === S ? open : shut;
+    const open = tr('열림', 'Open'), way = s.side || '';
+    for (const x of [u.bl, u.br]) {
+      x.c.className = `side ${x.S.toLowerCase()}${s.side === x.S ? ' on' : ''}${seat === x.S ? ' mine' : ''}${s.side ? '' : ' q'}`;
+      x.w.textContent = s.side ? open : '?';
     }
+    u.main.className = 'main ' + way;
     u.bk.textContent = w.k; u.bn.textContent = w.n; u.bm.textContent = w.m; u.bs.textContent = w.both ? w.s : w.h || '';
-    for (const x of [u.bm, u.bs, u.m, u.s]) x.classList.toggle('warnword', !!w.warn);
+    for (const x of [u.bm, u.bs]) x.classList.toggle('warnword', !!w.warn);
     u.main.setAttribute('aria-label', `${w.k}, ${w.n}. ${w.m}${w.s ? '. ' + w.s : ''}${w.h ? '. ' + w.h : ''}. ` + tr('크게 보기', 'Open full screen'));
-    if (!bar.hidden) fit(u.bn, EN ? [22, 19, 17, 15] : [28, 24, 21, 18, 16]);
+    if (!bar.hidden) fit(u.bn, EN ? [27, 23, 20, 17, 15] : [46, 40, 34, 28, 24, 20, 17]);
 
+    bar.classList.toggle('warn', !!w.warn); full.classList.toggle('warn', !!w.warn);   // the rider's own side opens: the whole screen changes colour
     if (trip.big) {
       u.i = e.i; u.seat = seat;
-      u.lb.textContent = LINE[d.line].name; paintBadge(u.lb, d.line); u.dir.textContent = dirText(d); u.clock.textContent = hm(now);
-      for (const [x, S] of [[u.dl, 'L'], [u.dr, 'R']]) { x.c.className = x.cls + (!s.side ? ' q' : s.side === S ? ' on' : ''); x.w.textContent = s.side ? open : '?'; }
-      for (const [b, S] of [[u.sl, 'L'], [u.sr, 'R']]) { b.setAttribute('aria-pressed', String(seat === S)); b.textContent = seat === S ? tr('내 자리', 'You') : tr('자리 옮기기', 'Move here'); }
-      u.k.textContent = w.k; u.n.textContent = w.n; u.m.textContent = w.m; u.s.textContent = w.s; u.h.textContent = w.h || '';
-      fit(u.n, EN ? [36, 31, 27, 23, 20, 17] : [46, 40, 34, 29, 25, 22]);
-      // the stops after this one, and the train to change to
+      u.lb.textContent = LINE[d.line].name; paintBadge(u.lb, d.line); u.dir.textContent = dirText(d); u.clock.textContent = tr(`지금 ${hm(now)}`, `now ${hm(now)}`);
+      u.car.className = 'car0 ' + way;
+      for (const x of [u.dl, u.dr]) { x.c.className = `dr ${x.S.toLowerCase()}${!s.side ? ' q' : s.side === x.S ? ' on' : ''}`; x.w.textContent = s.side ? open : '?'; }
+      for (const x of [u.sl, u.sr]) { x.b.setAttribute('aria-pressed', String(seat === x.S)); x.w.textContent = seat === x.S ? tr('내 자리', 'You') : tr('여기로 옮기기', 'Move here'); }
+      u.k.textContent = w.k; if (u.k.offsetHeight > 36) u.k.textContent = w.k.replace(' · ', '\n');   // two lines: no dot at the end of the first
+      u.n.textContent = w.n; u.m.textContent = w.m; u.s.textContent = w.s; u.h.textContent = w.h || '';
+      fit(u.n, EN ? [40, 34, 29, 25, 21, 18] : [84, 72, 60, 50, 42, 34, 28, 23]);
+      // the stops after this one, each with its door on its side, and the train to change to
       u.nx.textContent = '';
       const k = e.over ? v.seq.length : v.seq.findIndex(x => x.i === e.i && x.j === e.j) + 1;
       for (const x of v.seq.slice(k, k + 3)) {
         if (x.i > e.i && !x.board) break;
-        const st = seatOf(x.d, x.i), li = el('li'), word = x.board ? tr('갈아탈 열차', 'change') : x.last ? tr('내려요', 'get off') : !x.s.side ? '?' : x.s.side === st ? tr('내 자리 쪽', 'your side') : tr('반대쪽', 'other side');
-        const mark = x.board || !x.s.side ? word : x.s.side === 'L' ? `◀ ${word}` : `${word} ▶`;
-        li.append(el('span', 't', hm(x.t)), el('b', null, x.board ? lineWord(x.d) : nameOf(x.s.name)), el('span', 'd' + (!x.board && !x.last && x.s.side && x.s.side === st ? ' w' : x.last ? ' e' : ''), mark));
+        const st = seatOf(x.d, x.i), S = x.board ? null : x.s.side, li = el('li', S === 'L' ? 'dl' : S === 'R' ? 'dr1' : null);
+        li.append(el('span', 't', hm(x.t)), el('b', null, x.board ? lineWord(x.d) : nameOf(x.s.name)));
+        const word = x.board ? tr('갈아탈 열차', 'change') : x.last ? tr('내려요', 'get off') : !S ? tr('문 모름', 'unknown') : S === st ? tr('내 자리 쪽', 'your side') : '';
+        if (word) li.append(el('span', 'd e', word));
+        if (S) { const sl = el('span', 'sl'); sl.append(icon(S, 20), el('span', 'sr', tr(`${SIDE[S]} 문`, `${SIDE[S].toLowerCase()} doors`))); li.append(sl); }
         u.nx.append(li);
         if (x.board) break;
       }
@@ -2045,7 +2211,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   // the train in the list: stops behind it faded, the next one large
   function markStops(v, e, now) {
-    const out = $('result'), stops = e.d.stops, seat = seatOf(e.d, e.i);
+    const out = $('result'), stops = e.d.stops;
     for (const x of out.querySelectorAll('.nowrow')) x.remove();
     // the first station not reached yet: on an express that may be one it passes, by the share of the time between two stops
     let front = e.j;
@@ -2053,20 +2219,22 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const p = v.seq[v.seq.findIndex(x => x.i === e.i && x.j === e.j) - 1], a = stops[p.j], b = stops[e.j];
       for (front = p.j + 1; front < e.j; front++) if (p.t + (e.t - p.t) * (stops[front].t - a.t) / (b.t - a.t) > now) break;
     }
+    // the rider may have moved to the other side: every train still says where the rider stands
+    const byRide = new Map(v.seq.map(x => [x.i, x.d])), seatIn = (i) => byRide.has(i) ? seatOf(byRide.get(i), i) : null;
+    for (const x of out.querySelectorAll('.lanes')) { const st = seatIn(+x.dataset.ride); if (st && st !== x.dataset.seat) fillLanes(x, st); }
+    for (const x of out.querySelectorAll('.hero')) { const st = seatIn(+x.dataset.ride), h = x.querySelector('.here'); if (st && h) h.className = 'here ' + st.toLowerCase(); }
     for (const li of out.querySelectorAll('li.stop')) {
-      const [i, j] = li.dataset.at.split('-').map(Number), next = i === e.i && j === e.j, tag = li.querySelector('.name small');
+      const [i, j] = li.dataset.at.split('-').map(Number), next = i === e.i && j === e.j, tag = li.querySelector('.info .where');
       li.classList.toggle('next', next);
       li.classList.toggle('gone', i < e.i || i === e.i && j < front);
-      const mine = next && !e.board && !e.last && !!stops[j].side && stops[j].side === seat;
-      li.classList.toggle('mine', mine);
-      if (tag) {
-        if (tag.dataset.was == null) tag.dataset.was = tag.textContent;
-        tag.textContent = next && !e.board && !e.last && stops[j].side && seat ? mine ? tr('내 자리 쪽!', 'your side!') : tr('반대쪽', 'other side') : tag.dataset.was;
+      if (byRide.has(i)) {
+        li.classList.toggle('mine', opensOwn(byRide.get(i), j, seatIn(i)));
+        if (tag) tag.textContent = whereWord(byRide.get(i), j, seatIn(i));
       }
       if (i === e.i && j === front && !e.board && !e.over) {
-        const row = el('li', 'nowrow'), rail = el('div', 'rail');
+        const row = el('li', 'nowrow'), lab = el('span', 'lab');
         row.setAttribute('aria-hidden', 'true');
-        rail.append(el('span', 'tr', '▲')); row.append(rail, el('span', 'lab', tr(`지금 ${hm(now)}`, `now ${hm(now)}`)));
+        lab.append(icon('U', 12), tr(`지금 ${hm(now)}`, `now ${hm(now)}`)); row.append(lab);
         li.after(row);
       }
     }
@@ -2131,7 +2299,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       b.addEventListener('click', () => saveFix(key, { line: L, station: s.name, from: s.from }, side));
       return b;
     };
-    acts.append(mk(tr('◀ 왼쪽', '◀ Left'), 'L'), mk(tr('오른쪽 ▶', 'Right ▶'), 'R'));
+    const bL = mk('', 'L'), bR = mk('', 'R');
+    bL.append(icon('L', 16), SIDE.L); bR.append(SIDE.R, icon('R', 16));
+    acts.append(bL, bR);
     if (s.src === 'fix') acts.append(mk(tr('원래 자료로', 'Back to the data'), null));
     box.append(acts);
     const srcEn = { official: 'Shown now: computed from the Ministry platform type', layout: 'Shown now: computed from published platform layouts', kric: 'Shown now: computed from Rail Data Portal platform data', kind: "Shown now: this train's side (expresses and locals stop at different tracks here)", next: 'Shown now: the side for where this train goes next (the line splits here)', train: 'Shown now: the side for this train (trains stop at different tracks here)', wait: 'Shown now: this train waits here for another train to pass, on the other track', base: 'Shown now: community data', api: "Shown now: sample from Seoul's real-time arrival data", ridden: 'Shown now: checked by riding and merged', fix: 'Shown now: your fix (this device only)', none: 'No data for this station' }[s.src];
@@ -2176,18 +2346,15 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
   }
 
-  // ---- input tabs ----
-  function showTab(name) {
-    const map = name === 'map';
-    $('tab-map').setAttribute('aria-selected', String(map));
-    $('tab-name').setAttribute('aria-selected', String(!map));
-    $('pane-map').hidden = !map;
-    $('pane-name').hidden = map;
-    store.set('eonumun.tab', name);
-    if (map && mapApi) mapApi.resize();
+  // ---- the map can be folded away ('name' in the store: the tab without a map, until 42판) ----
+  function foldMap(fold) {
+    $('pane-map').hidden = fold;
+    $('map-fold').setAttribute('aria-expanded', String(!fold));
+    $('map-fold').textContent = fold ? tr('노선도 펴기', 'Show the map') : tr('노선도 접기', 'Hide the map');
+    store.set('eonumun.tab', fold ? 'name' : 'map');
+    if (!fold && mapApi) mapApi.resize();
   }
-  $('tab-map').addEventListener('click', () => showTab('map'));
-  $('tab-name').addEventListener('click', () => showTab('name'));
+  $('map-fold').addEventListener('click', () => foldMap(!$('pane-map').hidden));
 
   // which end the next map tap fills
   let pickTarget = 'from';
@@ -2197,13 +2364,16 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     for (const [which, n] of [['from', f], ['to', t]]) {
       const box = $(`pick-${which}-v`);
       if (document.activeElement !== box) box.value = nameOf(n) || '';
+      // as large as the window takes: a Korean letter is about 1em wide, a Latin one a little over half
+      const w = [...box.value].reduce((a, c) => a + (c > '\u2000' ? 0.94 : 0.66), 0);
+      box.style.fontSize = Math.max(15, Math.min(25, Math.floor((box.clientWidth || 128) / Math.max(1, w)))) + 'px';
     }
     $('pick-from').classList.toggle('active', pickTarget === 'from');
     $('pick-to').classList.toggle('active', pickTarget === 'to');
     if (mapApi) mapApi.showEnds(f, t);
   }
   const startPick = (which) => { pickTarget = which; syncPicks(); if (mapApi) mapApi.setPicking(true); };
-  // a station chosen for one end, by a tap on the map or typed into the box above it: the next tap fills the other end,
+  // a station chosen for one end, by a tap on the map or typed into its window: the next tap fills the other end,
   // and with both ends known the route is found
   function pickEnd(which, name) {
     $(which).value = nameOf(name);
@@ -2218,7 +2388,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       if (which === 'to' && res.getBoundingClientRect().top > window.innerHeight * 0.85) bring(res, 'start');
     }
   }
-  // the start and end boxes above the map (25판): tap one to say which end the map fills next, or type a name in it
+  // the start and end boxes, the windows of the two doors: tap one to say which end the map fills next, or type a name in it
   for (const which of ['from', 'to']) {
     const id = `pick-${which}-v`, box = $(id);
     box.placeholder = tr('역 이름', 'Station');
@@ -2952,7 +3122,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   updateFixCount();
   $('origin-count').textContent = tr(`${allStations.length}개 역 중 ${Object.keys(ORIGIN).length}개 역에 있어요.`,
     `Notes for ${Object.keys(ORIGIN).length} of ${allStations.length} stations, ${Object.keys(EN_ALL.origin).length} of them in English.`);
-  showTab(store.get('eonumun.tab') === 'name' ? 'name' : 'map');
+  foldMap(store.get('eonumun.tab') === 'name');
   if (cleared) { syncPicks(); drawSaved(); } else run();
   booted = true;
   setInterval(() => { if (!document.hidden) tick(); }, 5000);

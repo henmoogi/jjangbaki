@@ -9,9 +9,9 @@
 
 **https://henmoogi.github.io/jjangbaki/** (영어 English: **https://henmoogi.github.io/jjangbaki/en/**)
 
-1. 노선도에서 출발역과 도착역을 누르거나, '역 이름으로 찾기'에서 역 이름을 입력합니다.
+1. 노란 문 두 짝의 창문(출발·도착)에 역 이름을 치거나, 노선도에서 역을 누릅니다.
 2. 경로는 **아래에서 위로** 읽습니다. 출발역이 맨 아래, 도착역이 맨 위입니다.
-3. 칸마다 '탈 때 / 짱박 자리 / 내릴 때'가 나옵니다. 짱박 자리 쪽 문 앞에 서면 중간 역에서 덜 밀립니다.
+3. **화면이 곧 열차입니다.** 화면 왼쪽 끝이 왼쪽 문, 오른쪽 끝이 오른쪽 문이고, 노란 쪽이 열립니다. '짱박 자리' 쪽 문 앞에 서면 중간 역에서 덜 밀립니다.
 4. 오른쪽 위 **EN** 단추를 누르면 영어 페이지(`/en/`)로 갑니다. 한 번 영어를 고르면 그 뒤로는 한국어 주소로 열어도 영어 페이지로 갑니다(영어 페이지의 '한국어' 단추로 되돌림). 휴대폰·브라우저 언어가 한국어가 아니면 한국어 페이지 맨 위에 영어 페이지 링크가 나옵니다.
 
 ## 기능
@@ -30,7 +30,7 @@
 
 ## 한계
 
-- 문 방향은 공식 승강장 자료와 노선의 통행 방향으로 계산했지만, 일부 역(130곳)은 아직 커뮤니티 정리 자료입니다. 타 보고 다르면 고쳐 쓰세요.
+- 문 방향은 공식 승강장 자료와 노선의 통행 방향으로 계산했지만, 자료끼리 어긋나는 일부 역(14곳)은 아직 커뮤니티 정리 자료입니다. 타 보고 다르면 고쳐 쓰세요.
 - 시간표는 평일과 토·휴일 두 가지입니다. 2호선 토·휴일과 2호선 성수·신정 지선은 시간표가 없어 어림으로 보여 줍니다. 급행과 공항철도 직통열차도 들어 있고, 지나치는 역은 '통과'로 보여 줍니다. 지연이나 임시 열차는 반영하지 않습니다.
 - 경로는 역 사이 거리로 고르고, 그 경로에 맞는 열차를 시간표에서 찾아 붙입니다.
 - 철도 운영기관의 공식 서비스가 아닙니다. 개인이 만든 도구입니다.
@@ -46,7 +46,7 @@ No install, no sign-up: open **https://henmoogi.github.io/jjangbaki/en/** (the K
 
 - Pick stations on the map or search by name (English or Korean).
 - The route reads **from bottom to top**: your start station is at the bottom.
-- Each ride shows Board / Quiet side / Get off, the door order, and train times from the timetable.
+- The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Each ride shows the quiet side and the train times from the timetable.
 - Tap a station name to see where the name comes from. Notes from Seoul Metro and our own short notes are translated; for other stations only the operator's Korean text is available.
 - Nothing is sent to a server. Door fixes you make are stored on your device only.
 - This is a personal project, not an official service of any rail operator. Data sources and terms: [DATA_SOURCES.md](DATA_SOURCES.md).
