@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#14181D">
+<meta name="theme-color" content="#14181D" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="description" content="See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.">
 <link rel="canonical" href="https://henmoogi.github.io/jjangbaki/en/">
 <link rel="alternate" hreflang="ko" href="https://henmoogi.github.io/jjangbaki/">
@@ -23,7 +24,7 @@
 <meta property="og:image:alt" content="Jjangbaki showing a Seoul subway route with the side the doors open at each stop">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jjangbaki","alternateName":["짱박이","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/en/","description":"See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
-<script>window.JJ_SITE = { lang: 'en', root: '../', v: 'da59a35daa5e', tt: '7de87392cd86' };</script>
+<script>window.JJ_SITE = { lang: 'en', root: '../', v: 'd44dbd828e13', tt: '7de87392cd86' };</script>
 <style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}</style>
 <title>Seoul Subway Door Side Guide: which side opens at every stop | Jjangbaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +51,13 @@
   --warn: #C22F17;
   --alarm: #B4361E;
   --mapbg: #FBFCFD;
+  /* parts that are drawn another way in the dark: filled yellow by day, lit edges and yellow letters by night (45판) */
+  --leaf: var(--door); --leaf-ink: var(--door-ink); --leaf-line: transparent; --knob: var(--door-ink);
+  --win: #FFE9A8; --win-on: #FFFFFF; --win-ink: var(--door-ink); --win-ph: #55503F; --win-line: var(--door-ink); --win-line-on: var(--door-ink);
+  --swap: #FFFFFF; --swap-ink: #14181D; --swap-line: var(--door-ink);
+  --pill: var(--door); --pill-ink: var(--door-ink); --pill-edge: 0px; --gone-edge: var(--door-gone);
+  --go: var(--panel); --me: var(--bar); --chip-on: var(--ink); --chip-on-ink: var(--panel); --turn-on: #FFFFFF; --turn-on-ink: #14181D;
+  --cta: var(--bar); --cta-ink: #FFFFFF; --cta-line: transparent; --float: var(--panel); --float-line: var(--rule); --btn-line: var(--ink); --opt-line: var(--on-bar);
   --dw: 96px;       /* width of an open door in the list */
   --wl: 12px;       /* width of the wall */
   --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
@@ -57,14 +65,26 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #05070A; --panel: #1B2128; --ink: #F0F3F6; --muted: #B4BDC6; --rule: #343E48; --bar: #0B0E12; --bar2: #232B33; --wall: #3D4853;
-    --door-soft: #3B2F0B; --door-gone: #5E4C18; --gone-ink: #B3A06A; --focus: #7DB4F5; --warn: #FF9A80; --mapbg: #111A21;
+    --ground: #000000; --panel: #0D0E10; --ink: #F4F2EC; --muted: #ACADAB; --rule: #26292D; --bar: #000000; --bar2: #1B1C1E; --on-bar: #A3A6A9; --wall: #272A2E;
+    --door-soft: #1D190D; --door-gone: #131311; --gone-ink: #7F7A67; --focus: #7DB4F5; --warn: #FF9A80; --alarm: #9A2B16; --mapbg: #0B0D0F;
+    --leaf: #171204; --leaf-ink: #FFCB45; --leaf-line: #FFB800; --knob: #FFB800;
+    --win: #000000; --win-on: #0D0E10; --win-ink: #F4F2EC; --win-ph: #A39E8D; --win-line: #7A5E0E; --win-line-on: #FFB800;
+    --swap: #000000; --swap-ink: #FFCB45; --swap-line: #FFB800;
+    --pill: #251D06; --pill-ink: #FFCB45; --pill-edge: 8px; --gone-edge: #4C400F;
+    --go: #141517; --me: #2A2D31; --chip-on: #33373C; --chip-on-ink: #F4F2EC; --turn-on: #33373C; --turn-on-ink: #F4F2EC;
+    --cta: #0D0E10; --cta-ink: #F4F2EC; --cta-line: #8B8E91; --float: #1E2124; --float-line: #5A5E63; --btn-line: #8B8E91; --opt-line: #5A5E63;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #05070A; --panel: #1B2128; --ink: #F0F3F6; --muted: #B4BDC6; --rule: #343E48; --bar: #0B0E12; --bar2: #232B33; --wall: #3D4853;
-  --door-soft: #3B2F0B; --door-gone: #5E4C18; --gone-ink: #B3A06A; --focus: #7DB4F5; --warn: #FF9A80; --mapbg: #111A21;
+  --ground: #000000; --panel: #0D0E10; --ink: #F4F2EC; --muted: #ACADAB; --rule: #26292D; --bar: #000000; --bar2: #1B1C1E; --on-bar: #A3A6A9; --wall: #272A2E;
+  --door-soft: #1D190D; --door-gone: #131311; --gone-ink: #7F7A67; --focus: #7DB4F5; --warn: #FF9A80; --alarm: #9A2B16; --mapbg: #0B0D0F;
+  --leaf: #171204; --leaf-ink: #FFCB45; --leaf-line: #FFB800; --knob: #FFB800;
+  --win: #000000; --win-on: #0D0E10; --win-ink: #F4F2EC; --win-ph: #A39E8D; --win-line: #7A5E0E; --win-line-on: #FFB800;
+  --swap: #000000; --swap-ink: #FFCB45; --swap-line: #FFB800;
+  --pill: #251D06; --pill-ink: #FFCB45; --pill-edge: 8px; --gone-edge: #4C400F;
+  --go: #141517; --me: #2A2D31; --chip-on: #33373C; --chip-on-ink: #F4F2EC; --turn-on: #33373C; --turn-on-ink: #F4F2EC;
+  --cta: #0D0E10; --cta-ink: #F4F2EC; --cta-line: #8B8E91; --float: #1E2124; --float-line: #5A5E63; --btn-line: #8B8E91; --opt-line: #5A5E63;
   color-scheme: dark;
 }
 @media (min-width: 560px) { :root { --dw: 124px; } }
@@ -81,7 +101,7 @@ button { cursor: pointer; }
 .ico { display: block; flex: none; }
 .lb { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .badges { display: inline-flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
-.pillbtn { border: 1.5px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 22px; min-height: 44px; padding: 0 15px; font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pillbtn { border: 1.5px solid var(--btn-line); background: var(--panel); color: var(--ink); border-radius: 22px; min-height: 44px; padding: 0 15px; font-size: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pillbtn:hover { background: var(--door-soft); }
 
 /* the front of the train: name, the two doors, options, kept routes */
@@ -100,26 +120,26 @@ html[lang="en"] header.top { padding-right: 92px; }
 /* two door leaves; the windows are the start and end boxes. The one the map fills next is white */
 .search { position: relative; }
 .picks { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 0 12px; }
-.pick { position: relative; display: block; cursor: text; background: var(--door); color: var(--door-ink); height: 166px; padding: 13px 9px 0 13px; border-radius: 14px 0 0 0; }
+.pick { position: relative; display: block; cursor: text; background: var(--leaf); color: var(--leaf-ink); box-shadow: inset 0 0 0 2px var(--leaf-line); height: 166px; padding: 13px 9px 0 13px; border-radius: 14px 0 0 0; }
 .pick + .swap-s + .pick, #pick-to { padding: 13px 13px 0 9px; border-radius: 0 14px 0 0; }
-.pick .win { display: block; height: 94px; padding: 11px 12px 0; border: 3px solid var(--door-ink); border-radius: 16px; background: #FFE9A8; }
-.pick.active .win { background: #fff; }
-.pick:focus-within .win { background: #fff; box-shadow: 0 0 0 3px #fff; }
+.pick .win { display: block; height: 94px; padding: 11px 12px 0; border: 3px solid var(--win-line); border-radius: 16px; background: var(--win); }
+.pick.active .win { background: var(--win-on); border-color: var(--win-line-on); }
+.pick:focus-within .win { background: var(--win-on); border-color: var(--win-line-on); box-shadow: 0 0 0 3px var(--win-line-on); }
 .pick .k { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
-.pick input.v { display: block; width: 100%; min-width: 0; height: 48px; border: 0; padding: 0; background: none; color: var(--door-ink); outline: none; font-size: 25px; font-weight: 700; text-overflow: ellipsis; }
-.pick input.v::placeholder { color: #55503F; opacity: 1; font-weight: 700; }
+.pick input.v { display: block; width: 100%; min-width: 0; height: 48px; border: 0; padding: 0; background: none; color: var(--win-ink); outline: none; font-size: 25px; font-weight: 700; text-overflow: ellipsis; }
+.pick input.v::placeholder { color: var(--win-ph); opacity: 1; font-weight: 700; }
 .pick input.v:focus { font-size: 20px !important; }   /* under 16px iPhones zoom the page in */
-.pick::after { content: ""; position: absolute; bottom: 16px; right: 34px; width: 8px; height: 30px; border-radius: 4px; background: var(--door-ink); }
+.pick::after { content: ""; position: absolute; bottom: 16px; right: 34px; width: 8px; height: 30px; border-radius: 4px; background: var(--knob); }
 #pick-to::after { right: auto; left: 34px; }
-.swap-s { position: absolute; z-index: 1; left: 50%; bottom: 7px; width: 48px; height: 48px; margin-left: -24px; border: 3px solid var(--door-ink); border-radius: 50%; background: #fff; color: #14181D; display: grid; place-items: center; padding: 0; }
-.swap-s:hover { background: #FFE9A8; }
+.swap-s { position: absolute; z-index: 1; left: 50%; bottom: 7px; width: 48px; height: 48px; margin-left: -24px; border: 3px solid var(--swap-line); border-radius: 50%; background: var(--swap); color: var(--swap-ink); display: grid; place-items: center; padding: 0; }
+.swap-s:hover { background: var(--win); }
 .suggest { position: absolute; z-index: 8; left: 12px; right: 12px; top: 116px; background: var(--panel); color: var(--ink); border: 2px solid var(--door-ink); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); max-height: 320px; overflow-y: auto; padding: 4px; }
 .suggest button { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 6px 12px; border: 0; background: none; border-radius: 8px; text-align: left; font-size: 18px; font-weight: 700; }
 .suggest button:hover, .suggest button[aria-selected="true"] { background: var(--door-soft); }
 .suggest small { font-weight: 500; font-size: 14.5px; }
 
 /* the answer, right under the doors */
-.go { display: flex; align-items: center; gap: 9px; width: calc(100% - 24px); margin: 0 12px; min-height: 66px; padding: 8px 14px; border: 0; background: var(--panel); color: var(--ink); text-align: left; }
+.go { display: flex; align-items: center; gap: 9px; width: calc(100% - 24px); margin: 0 12px; min-height: 66px; padding: 8px 14px; border: 0; background: var(--go); color: var(--ink); text-align: left; }
 .go:disabled { display: none; }
 .go .g-side { font-family: var(--font-mark); font-size: 25px; line-height: 1.15; font-weight: 400; min-width: 0; }
 .go .g-ans { display: grid; gap: 1px; min-width: 0; }
@@ -128,7 +148,7 @@ html[lang="en"] header.top { padding-right: 92px; }
 .go:hover .g-more { text-decoration: underline; text-underline-offset: 3px; }
 
 .optbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
-.opill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--on-bar); background: none; color: #fff; font-size: 15.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--opt-line); background: none; color: #fff; font-size: 15.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .opill:hover, .opill[aria-expanded="true"] { background: var(--bar2); }
 .opts { display: grid; gap: 12px; margin: 0 12px 14px; padding: 14px; border-radius: 14px; background: var(--panel); color: var(--ink); }
 .opts[hidden] { display: none; }
@@ -266,7 +286,7 @@ html[lang="en"] header.top { padding-right: 92px; }
 .zoom button { width: 44px; height: 44px; }
 .maphint { font-size: 14px; bottom: 12px; max-width: calc(100% - 158px); }
 #zfit { font-size: 15px; font-weight: 700; }
-.zbig { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 0; background: var(--bar); color: #fff; font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.zbig { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 1.5px solid var(--cta-line); background: var(--cta); color: var(--cta-ink); font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
 .twof { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 24px; background: rgba(20, 24, 29, .9); color: #fff; font-size: 17px; font-weight: 700; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .twof.on { opacity: 1; }
 .bigbar, .mapbox.big .zbig, .mapbox.big .maphint, .mapbox:not(.big) .big-go { display: none; }
@@ -324,7 +344,7 @@ html.mapopen, html.mapopen body { overflow: hidden; }
 .hmid .s2 { font-size: 15px; color: var(--muted); }
 .here { display: flex; margin-top: 13px; }   /* on the side to stand by */
 .here.r { justify-content: flex-end; }
-.here span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px 0 8px; border-radius: 17px; background: var(--bar); color: #fff; font-size: 15.5px; font-weight: 700; }
+.here span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px 0 8px; border-radius: 17px; background: var(--me); color: #fff; font-size: 15.5px; font-weight: 700; }
 .here .ico { color: var(--door); }
 .hdir { position: absolute; left: 0; right: 0; top: 9px; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 15.5px; line-height: 22px; color: var(--muted); }
 .title h2, .hmid .v, .tripbar .n, .car0 .n { overflow-wrap: normal; }   /* names are made smaller, never broken (fit) */
@@ -351,8 +371,8 @@ html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; fon
 .tchip small { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .tchip .kind { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .tchip .kind.express { color: var(--warn); }
-.tchip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
-.tchip[aria-pressed="true"] small { color: var(--panel); opacity: .86; }
+.tchip[aria-pressed="true"] { border-color: var(--ink); background: var(--chip-on); color: var(--chip-on-ink); }
+.tchip[aria-pressed="true"] small { color: var(--chip-on-ink); opacity: .86; }
 .tchip[aria-pressed="true"] .kind { color: inherit; }
 .tchip .flag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 700; line-height: 18px; padding: 0 7px; border-radius: 9px; background: var(--panel); border: 1.5px solid var(--rule); color: var(--muted); white-space: nowrap; }
 .tchip .flag.warn { color: var(--warn); border-color: currentColor; }
@@ -409,19 +429,20 @@ button.name:hover strong, button.name[aria-expanded="true"] strong { text-decora
 .stop.passed .name { padding-top: 5px; }
 .doorbtn { display: flex; width: 100%; height: 100%; padding: 4px 0; border: 0; background: none; border-radius: 0; }
 .doorbtn:focus-visible { outline-offset: -3px; }
-.pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--door); color: var(--door-ink); font-size: 17px; font-weight: 700; white-space: nowrap; }
-.cl .pill { border-radius: 0 10px 10px 0; }
-.cr .pill { border-radius: 10px 0 0 10px; }
+.pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--pill); color: var(--pill-ink); border: 0 solid var(--door); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.cl .pill { border-radius: 0 10px 10px 0; border-left-width: var(--pill-edge); }
+.cr .pill { border-radius: 10px 0 0 10px; border-right-width: var(--pill-edge); }
 .pill.fix { box-shadow: inset 0 0 0 3px var(--focus); }
 .unk { margin: auto; width: 46px; height: 40px; display: grid; place-items: center; font-size: 19px; font-weight: 700; color: var(--muted); border: 2px dashed var(--muted); border-radius: 10px; }
 .stop.gone .name, .stop.gone .info, .stop.gone .unk { opacity: .36; }
-.stop.gone .pill { background: var(--door-gone); color: var(--gone-ink); }   /* solid: the wall must not show through */
+.stop.gone .pill { background: var(--door-gone); color: var(--gone-ink); border-color: var(--gone-edge); }   /* solid: the wall must not show through */
 .stop.next { background: var(--door-soft); min-height: 86px; }
 .stop.next button.name strong, html[lang="en"] .stop.next button.name strong { font-size: 28px; }
 .stop.next .info { color: var(--ink); }
+.stop.next .pill { background: var(--door); color: var(--door-ink); }
 .stop.mine .info .where { color: var(--warn); font-weight: 700; }
 .nowrow { position: relative; z-index: 2; height: 36px; display: grid; place-items: center; }
-.nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--bar); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
+.nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--me); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
 html[lang="en"] button.name strong { font-size: 18px; hyphens: auto; -webkit-hyphens: auto; }
 html[lang="en"] .stop.passed .name strong { font-size: 15.5px; }
 
@@ -523,7 +544,7 @@ html.locked, html.locked body { overflow: hidden; }
 .seats { display: flex; justify-content: space-between; gap: 8px; padding: 12px 22px; }
 .pme { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 15px; border-radius: 22px; border: 1.5px solid currentColor; background: none; color: inherit; font-size: 16.5px; font-weight: 700; }
 .pme .ico { display: none; }
-.pme[aria-pressed="true"] { border-color: var(--bar); background: var(--bar); color: #fff; padding-left: 11px; }
+.pme[aria-pressed="true"] { border-color: var(--me); background: var(--me); color: #fff; padding-left: 11px; }
 .pme[aria-pressed="true"] .ico { display: block; color: var(--door); }
 .nx { position: relative; list-style: none; margin: 0; padding: 0; }
 .nx:empty { display: none; }
@@ -566,6 +587,114 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
 .notes dd { grid-column: 2; margin: 0; }
 .fixcount { color: var(--ink); font-weight: 700; }
 
+/* one thing on a screen (45판): on a phone the page turns between look-up, the route found, each train's doors, and help */
+.pagetop, .pback, .turns, .pfoot, .helpb { display: none; }
+@media (max-width: 999.98px) {
+  .pback { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; border-radius: 12px; }
+  .wrap { min-height: var(--vh, 100dvh); display: flex; flex-direction: column; overflow-x: clip; }   /* a screen sliding in must not widen the page: phones would zoom out */
+  .lead { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .right { display: flex; flex-direction: column; }
+  body[data-page="route"] .right, body[data-page="doors"] .right { flex: 1; }
+  body[data-page]:not([data-page="find"]) .lang-hint { display: none; }
+  body[data-page] .lead, body[data-page] #result, body[data-page] .notes { display: none; }
+  body[data-page="find"] .lead { display: flex; }
+  body[data-page="route"] #result, body[data-page="doors"] #result { flex: 1; display: flex; flex-direction: column; background: var(--panel); }
+  body[data-page="route"] #result > :not(.summary), body[data-page="doors"] #result > :not(.turn) { display: none; }
+  body[data-page="help"] .notes { display: grid; border-top: 0; padding-top: 0; }
+  body.riding { padding-bottom: 0; }
+  body.riding .wrap { padding-bottom: calc(158px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 1 look-up: the map takes what is left of the screen */
+  .helpb { display: grid; right: 60px; }
+  html[lang="en"] .helpb { right: 86px; }
+  header.top { padding-bottom: 10px; }
+  body.picked header .tag { display: none; }
+  .saved { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 14px; border-top: 0; scrollbar-width: none; flex: none; }
+  .saved::-webkit-scrollbar { display: none; }
+  .saved[hidden] { display: none; }
+  .srow, .srow + .srow { flex: none; border: 1.5px solid var(--bar2); border-radius: 22px; background: var(--bar2); }
+  .srow button { min-height: 42px; }
+  .srow .open { padding: 0 14px 0 11px; gap: 7px; font-size: 16px; white-space: nowrap; border-radius: 22px; }
+  .srow .open .ico:last-child:not(.st):not(.rc) { display: none; }
+  .srow .open[aria-current="true"] { background: none; }
+  .srow:has([aria-current="true"]) { border-color: var(--on-bar); }
+  .srow .del { width: 40px; margin-left: -10px; }
+  #pane-map { flex: 1; display: flex; min-height: 200px; }
+  #pane-map .mapbox:not(.big) { flex: 1; height: auto; min-height: 200px; border-radius: 18px 18px 0 0; }
+  .mapbar { position: absolute; z-index: 3; left: 10px; bottom: 10px; padding: 0; background: none; border: 0; display: none; }
+  body.picked .mapbar { display: block; }
+  body.picked .maphint { display: none; }
+  #map-fold { display: none; }
+  .mapbar .reset { margin: 0; padding: 0 16px; height: 44px; border-radius: 22px; background: var(--float); border: 1.5px solid var(--float-line); text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+  body.mapfree #map { touch-action: none; }
+  body.mapfree .maphint br, body.mapfree .maphint .two { display: none; }
+  #pane-map .mapbox:not(.big) #map { position: absolute; inset: 0; }
+  .go .g-more .ico { transform: rotate(-90deg); }
+
+  /* 2 the route found */
+  body[data-page="route"] .summary { flex: 1; display: flex; flex-direction: column; }
+  .rtop { padding: 6px 6px 14px; }
+  .summary .hero { flex: 1 1 auto; height: auto; min-height: 330px; }
+  .summary .under { margin-top: auto; padding: 14px 16px; }
+  #tripsay { position: fixed; top: 0; left: 0; }   /* at the end of the page it made it a pixel too tall */
+  .flowhint { display: none; }
+  body.riding .summary .hero { min-height: 270px; }
+  body.riding .summary .pfoot { position: static; }
+  .steps { padding: 6px 16px; flex: 1; display: flex; flex-direction: column; }
+  .steps li { padding: 0; flex: 1; max-height: 150px; }
+  .steps li { position: relative; grid-template-columns: auto auto minmax(0, 1fr) auto 20px; min-height: 84px; }
+  .steps .v { font-size: 26px; }
+  html[lang="en"] .steps .v { font-size: 18px; }
+  .steps li { grid-template-rows: 1fr 1fr; }
+  .steps .no, .steps .v, .steps li > .ico { grid-row: 1 / 3; }
+  .steps .lb { grid-column: 2; align-self: end; justify-self: start; }
+  .steps .w { grid-row: 2; grid-column: 2 / 4; align-self: start; white-space: nowrap; }
+  .steps li > .ico { grid-column: 5; }
+  .steps .hit { position: absolute; inset: 0 -16px; border: 0; background: none; }
+  .pfoot { position: sticky; z-index: 5; bottom: 0; display: block; margin-top: auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 1px solid var(--rule); }
+  body.riding .pfoot { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); padding-bottom: 12px; }
+  .pfoot button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid var(--cta-line); border-radius: 14px; background: var(--cta); color: var(--cta-ink); font-size: 18px; font-weight: 700; line-height: 1.3; text-align: left; }
+  .pfoot button small { display: block; font-size: 14.5px; font-weight: 500; color: var(--on-bar); }
+  .pfoot button .ico { margin-left: auto; }
+
+  /* 3 the doors of one train */
+  article.turn { flex: 1; display: flex; flex-direction: column; }
+  article.turn .hero, article.turn .no { display: none; }
+  .ride-head { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; padding: 6px 14px 6px 6px; gap: 8px; min-height: 62px; }
+  .ride-head .dir { min-width: 0; line-height: 1.25; }
+  .ride-head .n { white-space: nowrap; }
+  .lanes { top: 62px; }
+  .turns { display: flex; gap: 8px; padding: 0 14px 10px; background: var(--bar); overflow-x: auto; scrollbar-width: none; }
+  .turns button { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--bar2); background: var(--bar2); color: #fff; font-size: 16px; font-weight: 700; }
+  .turns button[aria-current="true"] { background: var(--turn-on); color: var(--turn-on-ink); border-color: var(--turn-on-ink); }
+  /* few stops: the rows grow until the train fills the screen */
+  article.turn .stops { flex: 1; display: flex; flex-direction: column; }
+  article.turn .stops li.stop { flex: 1 0 auto; max-height: 250px; }
+  article.turn .stops li.stop.passed { min-height: 38px; }
+  article.turn .stops li.stop.passed .info { display: none; }
+  article.turn .stops li.stop.passed .name { padding: 4px 0; }
+  article.turn .stops li.stop.passed .name::after { position: absolute; }
+  article.turn .stops li.stop.passed .name strong::after { content: " 통과"; font-size: 14.5px; font-weight: 500; }
+  html[lang="en"] article.turn .stops li.stop.passed .name strong::after { content: " (passes)"; }
+  article.turn .stops li.stop.passed { flex-grow: .35; }
+  /* the door is as tall as its row, however tall the row grows; the name stays in the middle */
+  article.turn .stops li.stop:not(:has(.origin)):not(:has(.editor)) .cell { position: absolute; top: 0; bottom: 0; width: var(--dw); }
+  article.turn .stops li.stop .cell.cl { left: 0; }
+  article.turn .stops li.stop .cell.cr { right: 0; }
+  article.turn .stops li.nowrow { flex: none; }
+  article.turn .stops li.stop:has(.origin), article.turn .stops li.stop:has(.editor) { max-height: none; flex-grow: 0; }
+  article.turn .stops li:last-child { scroll-margin-bottom: 96px; }
+  body.riding article.turn .stops li:last-child { scroll-margin-bottom: 240px; }
+
+  /* 4 help */
+  .pagetop { display: flex; align-items: center; gap: 4px; margin: 0 -18px 8px; padding: 6px 14px 6px 6px; min-height: 62px; position: sticky; top: 0; z-index: 5; background: var(--bar); color: #fff; font-size: 20px; }
+}
+@supports (overflow-x: clip) { @media (max-width: 999.98px) and (prefers-reduced-motion: no-preference) {
+  .pgin { animation: pgin .2s ease-out; }
+  .pgback { animation: pgback .2s ease-out; }
+  @keyframes pgin { from { opacity: .2; transform: translateX(34px); } }
+  @keyframes pgback { from { opacity: .2; transform: translateX(-34px); } }
+} }
 /* a tablet or a computer: looking up on the left, the answer on the right */
 @media (min-width: 1000px) {
   .wrap { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; background: none; padding: 24px 0; }
@@ -635,6 +764,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   <header class="top">
     <div class="mark" data-en="Jjangbak<b>i</b>">Jjangbak<b>i</b></div>
     <div class="tag" data-en="See which doors open at every stop, and ride on the side that opens least">See which doors open at every stop, and ride on the side that opens least</div>
+    <button type="button" class="lang helpb" id="help-open" data-en="Help">Help</button>
     <a class="lang" id="lang" href="../" hreflang="ko" lang="ko" aria-label="한국어로 보기" data-en="한국어" data-en-aria="한국어로 보기">한국어</a>
   </header>
 
@@ -698,7 +828,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
           </div>
           <div class="pop-note" id="pop-note" hidden data-en="This station is not in route search yet.">This station is not in route search yet.</div>
         </div>
-        <div class="maphint" id="maphint" data-en="Tap a station to pick it&lt;br&gt;Two fingers move the map">Tap a station to pick it<br>Two fingers move the map</div>
+        <div class="maphint" id="maphint" data-en="Tap a station to pick it&lt;br&gt;&lt;span class=&quot;two&quot;&gt;Two fingers move the map&lt;/span&gt;">Tap a station to pick it<br><span class="two">Two fingers move the map</span></div>
         <button type="button" class="zbig" id="zbig"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-en="Full screen">Full screen</span></button>
         <div class="twof" id="twof" role="status"></div>
         <button type="button" class="go big-go" id="big-go" hidden></button>
@@ -712,6 +842,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
 </div>
 
   <footer class="notes" id="notes">
+    <div class="pagetop"><button type="button" class="pback" id="help-back" aria-label="Back" data-en-aria="Back"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><b data-en="Help">Help</b></div>
     <h3 data-en="How to read it">How to read it</h3>
     <ul>
       <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.</li>
@@ -1207,7 +1338,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     L: '*M18.5 3.5v17L4 12z', R: '*M5.5 3.5v17L20 12z', U: '*M3.500 18.500h17L12 4z',
     star: '*M12 2.8l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.4l-5.75 3.1 1.150-6.4L2.7 9.600l6.450-.9z', star0: 'M12 2.8l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.4l-5.75 3.1 1.150-6.4L2.7 9.600l6.450-.9z',
     person: 'M12 9.700a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM5.500 20.500c.3-5 2.800-8 6.500-8s6.200 3 6.500 8z', clock: 'M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 7v5.300l3.500 2',
-    find: 'M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.700 15.700 20.500 20.500', go: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6 6 18',
+    find: 'M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.700 15.700 20.500 20.500', go: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6 6 18', back: 'M15 5l-7 7 7 7',
   };
   function icon(name, size) {
     const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), d = ICON[name], fill = d[0] === '*';
@@ -1266,13 +1397,21 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   let openEditor = null;   // key of the stop being edited
   let openOrigin = null;   // station whose name origin is shown
   let originMore = false;  // long origin text expanded
+  let page = 'find', pageRide = 0, rideSeen = null;   // which screen a phone shows, and which train on it
+  const paged = () => window.matchMedia('(max-width: 999.98px)').matches;
+  // the phone app stretches the frame to the height of the page: nothing sticks to the screen there
+  // (its height goes up and down with the page's, so once seen it holds)
+  let flatSeen = false;
+  const isFlat = () => { let inside = true; try { inside = window.top !== window; } catch (e) {} return flatSeen || (flatSeen = inside && window.innerHeight > window.screen.height - 40); };
+  const tripRide = () => { const v = trip && tripView(), c = clockNow(), e = v && (v.seq.find(x => x.t > c.now) || v.seq[v.seq.length - 1]); return e ? e.i : 0; };
   let mapApi = null;       // route-map controls, once drawn
   let booted = false;      // the first run only restores the last route
   let pinDep = null;       // a later train picked at the first station (when it leaves), or null for the first one
   let chipRows = 1;        // rows of time chips shown
   const unpin = () => { pinDep = null; chipRows = 1; };
   // time chips a row: as many as fit with room for '약 09:02 도착' (about 70px each)
-  const chipCols = () => { const w = $('result').clientWidth; return w >= 532 ? 6 : w >= 372 ? 4 : 3; };
+  const chipCols = () => { const w = $('result').clientWidth || document.querySelector('.wrap').clientWidth;   // not on the screen now (45판): as wide as the page
+    return w >= 532 ? 6 : w >= 372 ? 4 : 3; };
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -1401,6 +1540,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
 
   // '세부 경로' jumps to the boarding station at the foot of the route, where reading starts
   $('go').addEventListener('click', () => {
+    if (paged()) { goPage('route'); return; }
     const start = $('route-start');
     if (!start) return;
     bring(start, 'end');
@@ -1488,7 +1628,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const all = [...routes.star.map(x => [x, true]), ...recent.map(x => [x, false])];
     box.textContent = '';
     box.hidden = !all.length;
-    for (const [x, star] of savedAll ? all : all.slice(0, SHOWN)) {
+    for (const [x, star] of savedAll || paged() ? all : all.slice(0, SHOWN)) {
       const row = el('div', 'srow'), b = el('button', 'open'), m = icon(star ? 'star' : 'clock', 20), name = `${nameOf(x[0])} → ${nameOf(x[1])}`;
       b.type = 'button'; m.classList.add(star ? 'st' : 'rc');
       b.append(m, el('span', null, name));
@@ -1497,7 +1637,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       b.addEventListener('click', () => {
         $('from').value = nameOf(x[0]); $('to').value = nameOf(x[1]); setFew(!!x[2]);
         when.now = true; when.dayAuto = true; syncWhen();
-        run(); bring($('result'), 'start');
+        run(); if (paged()) goPage('route'); else bring($('result'), 'start');
       });
       row.append(b);
       if (star) b.append(icon('go', 20));
@@ -1509,7 +1649,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       }
       box.append(row);
     }
-    if (all.length > SHOWN) {
+    if (all.length > SHOWN && !paged()) {
       const row = el('div', 'srow'), b = el('button', 'all', savedAll ? tr('접기', 'Show less') : tr(`${all.length - SHOWN}개 더 보기`, `${all.length - SHOWN} more`));
       b.type = 'button'; b.setAttribute('aria-expanded', String(savedAll));
       b.addEventListener('click', () => { savedAll = !savedAll; drawSaved(); });
@@ -1520,7 +1660,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // scroll, and a smooth scroll does not reach the scrolling box outside the frame; a plain jump does.
   function bring(e, block) {
     const calmMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ownScroll = document.scrollingElement.scrollHeight > window.innerHeight + 1;
+    const ownScroll = !isFlat();
     e.scrollIntoView({ behavior: calmMotion || !ownScroll ? 'auto' : 'smooth', block });
   }
 
@@ -1541,18 +1681,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   // the train from above: every stop is a yellow notch in the wall on the side that opens, the first stop at the foot
   function carHero(d, ri) {
-    const box = el('div', 'hero'), n = d.stops.length, H = n < 3 ? 250 : Math.max(350, Math.min(584, 84 + (n - 1) * 29)), step = (H - 84) / Math.max(1, n - 1), h = Math.max(4, Math.min(22, Math.round(step) - 5)), t = standText(d);
+    const box = el('div', 'hero'), n = d.stops.length, H = n < 3 ? 250 : Math.max(350, Math.min(584, 84 + (n - 1) * 29)), t = standText(d);
     box.style.setProperty('--h', H + 'px'); box.dataset.ride = ri;
     const ahead = el('div', 'hdir'); ahead.append(icon('U', 13), tr('가는 쪽', 'Ahead')); box.append(ahead);
     d.stops.forEach((s, j) => {
-      const end = !j || j === n - 1, y = H - 30 - j * step;
+      const end = !j || j === n - 1;
       if (s.pass) return;
       for (const S of s.side ? [s.side] : ['L', 'R']) {
         const m = el('div', 'notch ' + S.toLowerCase() + (end ? ' e' : '') + (s.side ? '' : ' q'));
-        m.style.cssText = `top:${Math.round(y - h / 2)}px;height:${h}px`;
+        const hh = `clamp(4px, calc((100% - 84px) / ${Math.max(1, n - 1)} - 5px), 22px)`; m.style.cssText = `top:calc(54px + (100% - 84px) * ${(1 - j / Math.max(1, n - 1)).toFixed(4)} - ${hh} / 2);height:${hh}`;
         box.append(m);
       }
-      if (end && s.side) { const l = el('div', 'nlab ' + s.side.toLowerCase(), j ? tr(`내릴 때 ${SIDE[s.side]}`, `Get off: ${SIDE[s.side].toLowerCase()} side`) : tr(`탈 때 ${SIDE[s.side]}`, `Board: ${SIDE[s.side].toLowerCase()} side`)); l.style.top = Math.round(y - 11) + 'px'; box.append(l); }
+      if (end && s.side) { const l = el('div', 'nlab ' + s.side.toLowerCase(), j ? tr(`내릴 때 ${SIDE[s.side]}`, `Get off: ${SIDE[s.side].toLowerCase()} side`) : tr(`탈 때 ${SIDE[s.side]}`, `Board: ${SIDE[s.side].toLowerCase()} side`)); l.style.top = `calc(54px + (100% - 84px) * ${(1 - j / Math.max(1, n - 1)).toFixed(4)} - 11px)`; box.append(l); }
     });
     const mid = el('div', 'hmid');
     if (t.side || d.stand === 'even' && d.midCount) mid.append(el('div', 'k', tr('짱박 자리', 'Quiet side')));
@@ -1573,7 +1713,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       w.append(el('span', 'from', tr(`${from}에서 `, `${from}, `)), tr(`${k}개\u00a0역`, `${k}\u00a0stop${k > 1 ? 's' : ''}`));
       if (t.side) v.append(icon('person', 19));
       v.append(t.v);
-      li.append(el('span', 'no', `${ol.children.length + 1}.`), lb, w, v);
+      const k0 = ol.children.length, hit = el('button', 'hit'); hit.type = 'button'; hit.setAttribute('aria-label', tr(`${LINE[d.line].name}에서 열리는 문 보기`, `Doors on ${LINE[d.line].name}`)); hit.addEventListener('click', () => { if (paged()) goPage('doors', k0); });
+            li.append(el('span', 'no', `${ol.children.length + 1}.`), lb, w, v);
+      if (paged()) li.append(icon('go', 20), hit);
       ol.append(li);
     }
     return ol;
@@ -1640,6 +1782,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     // keep the page as tall as it was while the result is drawn anew, so the screen does not jump
     out.style.minHeight = out.offsetHeight + 'px';
     try { draw(out); } finally { out.style.minHeight = ''; }
+    markTurn();
     tick(true);
   }
   function draw(out) {
@@ -1687,8 +1830,8 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
 
     const sum = el('div', 'summary'), top = el('div', 'rtop'), title = el('div', 'title'), back = el('button');
-    back.type = 'button'; back.className = 'refind'; back.append(icon('find', 24)); back.setAttribute('aria-label', tr('다른 길 찾기', 'Find another route'));
-    back.addEventListener('click', () => bring($('form'), 'start'));
+    back.type = 'button'; back.className = 'refind'; back.append(icon(paged() ? 'back' : 'find', paged() ? 26 : 24)); back.setAttribute('aria-label', tr('다른 길 찾기', 'Find another route'));
+    back.addEventListener('click', () => { if (paged()) pageBack(); else bring($('form'), 'start'); });
     const h2 = el('h2', null, `${nameOf(current.from)} → ${nameOf(current.to)}`);
     title.append(back, h2, starButton());
     const facts = el('div', 'facts');
@@ -1719,6 +1862,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     if (left.length) under.append(leftTrains(left, rides[0].line));
     if (!mine && rides.length > 1) under.append(el('div', 'flowhint', tr('맨 아래 출발역에서 위로 올라가며 읽어요. 처음 탈 열차가 맨 아래예요.', 'Read upward from your start station at the bottom. Your first train is the lowest one.')));
     sum.append(under);
+    const foot = el('div', 'pfoot'), fb = el('button'); fb.type = 'button';
+    fb.append(tr('역마다 열리는 문 보기', 'Doors at every stop'), icon('go', 22)); fb.addEventListener('click', () => goPage('doors', 0));
+    foot.append(fb); sum.append(foot);
     out.append(sum);
     // the answer in one line, right under the doors
     const ans = $('go-ans'), t0 = standText(rides[0]);
@@ -1730,10 +1876,23 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     $('go').querySelectorAll('.g-tri').forEach(x => x.remove());
     if (t0.side) { const m = icon('person', 24); m.classList.add('g-tri'); $('go').prepend(m); }
 
+    let nextFoot = null;   // a phone: at the foot of a train's screen, the change to the next one
     // the journey runs upward: last ride on top, first ride at the bottom
     for (let i = rides.length - 1; i >= 0; i--) {
       const d = rides[i];
-      out.append(rideCard(d, i, rides.length > 1));
+      const card = rideCard(d, i, rides.length > 1);
+      card.dataset.turn = i;
+      if (paged()) {
+        const back1 = el('button', 'pback'), head = card.querySelector('.ride-head'); back1.type = 'button'; back1.append(icon('back', 26)); back1.setAttribute('aria-label', tr('찾은 길로', 'Back to the route')); back1.addEventListener('click', pageBack);
+        head.prepend(back1);
+        if (rides.length > 1) {
+          const turns = el('div', 'turns');
+          rides.forEach((q, k) => { const b = el('button', null, `${k + 1}. ${LINE[q.line].name}`); b.type = 'button'; if (k === i) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => goPage('doors', k)); turns.append(b); });
+          head.after(turns);
+        }
+        if (nextFoot) { card.append(nextFoot); nextFoot = null; }
+      }
+      out.append(card);
       if (i > 0) {
         const prev = rides[i - 1];
         const x = el('div', 'xfer');
@@ -1746,6 +1905,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         if (prev.fastOut) more.push(tr(`${prev.fastOut.car} 문에서 내리면 빨라요, 걸어서 ${walkMin}분쯤`, `quickest from car-door ${prev.fastOut.car}, about ${walkMin} min walk`));
         if (d.leg && d.leg.best && !d.leg.est) more.push(tr(`${hm(d.leg.best.dep)} 열차`, `${hm(d.leg.best.dep)} train`));
         if (more.length) x.append(more.join(' · '));
+        if (paged()) { nextFoot = el('div', 'pfoot'); const b = el('button'), t = el('span'); b.type = 'button'; t.append(x.querySelector('b').textContent); const more1 = [...x.children].slice(1).map(e => e.textContent).join(' '); if (more1) t.append(el('small', null, more1)); b.append(t, icon('go', 22)); b.addEventListener('click', () => goPage('doors', i)); nextFoot.append(b); }
         out.append(x);
       }
     }
@@ -2081,6 +2241,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   function startTripOn(from, to, dep, big) {
     openTripRoute();
     startTrip(dep);
+    if (paged() && !big) goPage('doors', 0);
     if (big) { trip.big = true; saveTrip(); tick(true); }
   }
   const redrawTrip = () => { if (tripShown()) render(); else { trip.view = null; tick(true); } };
@@ -2145,17 +2306,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       // the list goes to the next stop when the full screen closes: the browser must not put the old scroll place back
       history.scrollRestoration = 'manual';
       if (on && !there) history.pushState({ jjBig: 1 }, '');
-      else if (!on && there && !fromBack) history.back();
+      else if (!on && there && !fromBack && !(paged() && DEPTH[page] < DEPTH.doors)) history.back();
     }
     if (!on) openTripRoute();
     tick(true);
     if (on) { $('tripfull').focus({ preventScroll: true }); if (tripFlat) $('tripfull').scrollIntoView({ block: 'start' }); return; }
     tripUi.main.focus({ preventScroll: true, focusVisible: false });
-    const show = () => { const li = $('result').querySelector('.stop.next'); if (li) li.scrollIntoView({ block: 'center' }); };
+    if (paged() && !fromBack && !turnFrom('jjBig', 'doors', tripRide())) goPage('doors', tripRide());
+    const show = () => { const li = $('result').querySelector('.turn .stop.next') || $('result').querySelector('.stop.next'); if (li) li.scrollIntoView({ block: 'center' }); };
     show();
     if (tripFlat) setTimeout(show, 300);   // the frame around the page grows back a moment later
   }
-  window.addEventListener('popstate', () => { if (mapBig) bigMap(false, true); else if (trip && trip.big) bigScreen(false, true); });
+  window.addEventListener('popstate', () => { if (mapBig) bigMap(false, true); else if (trip && trip.big) bigScreen(false, true); else pagePop(); });
 
   // look at the clock: start the trip when the train shown has left, move it on, end it after the last stop.
   // force: draw again though nothing moved
@@ -2184,7 +2346,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const u = tripUi || (tripUi = buildTripUi()), bar = $('tripbar'), full = $('tripfull'), { d, s } = e, seat = seatOf(d, e.i), w = tripWords(v, e, now);
     // In the phone app the page sits in a frame stretched to its full height, where nothing sticks to the screen (as at
     // $('go')): the bar goes into the page above the route, and the full screen takes the page's place.
-    if (!(tripFlat && trip.big && !full.hidden)) tripFlat = document.scrollingElement.scrollHeight <= window.innerHeight + 1;
+    if (!(tripFlat && trip.big && !full.hidden)) tripFlat = isFlat();
     bar.classList.toggle('flat', tripFlat); full.classList.toggle('flat', tripFlat);
     if (tripFlat) full.style.setProperty('--tall', Math.round(Math.min(760, Math.max(520, window.screen.height * 0.8))) + 'px');
     bar.hidden = trip.big && !tripFlat; full.hidden = !trip.big;
@@ -2228,6 +2390,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
     if (tripLine) tripLine.set(v, e);
     if (tripShown()) markStops(v, e, now);
+    // the train changes: its screen comes up, when the rider was following the one before
+    if (paged() && page === 'doors' && tripShown() && rideSeen !== e.i) { if (rideSeen != null && pageRide === rideSeen) { rideSeen = e.i; goPage('doors', e.i); } }
+    rideSeen = e.i;
     // read out only when there is something new to get ready for
     const said = `${e.i}-${e.j} ${s.side}${seat}`;
     if (said !== tripSaid) { tripSaid = said; $('tripsay').textContent = `${w.k.split(' · ')[0]} ${w.n}. ${w.m}${w.both ? '. ' + w.s : ''}${w.h ? '. ' + w.h : ''}`; }
@@ -2379,6 +2544,63 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   $('map-fold').addEventListener('click', () => foldMap(!$('pane-map').hidden));
 
+  // ---- one thing on a screen (45판) ----
+  // find -> route -> doors (one train each), and help. On a wide screen everything stays in view, as before.
+  const narrow = window.matchMedia('(max-width: 999.98px)'), inFrame = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+  const DEPTH = { find: 1, route: 2, help: 2, doors: 3 };
+  function setVh() {   // inside another page the screen's height is not ours to read: the phone app stretches the frame
+    let h = window.innerHeight;
+    if (h < 480 || h > window.screen.height) h = Math.round(Math.min(760, Math.max(520, window.screen.height * 0.8)));
+    document.documentElement.style.setProperty('--vh', inFrame ? h + 'px' : '100dvh');
+    // the whole look-up screen is in view: nothing to scroll, so one finger may move the map
+    document.body.classList.toggle('mapfree', paged() && page === 'find' && !isFlat() && document.scrollingElement.scrollHeight <= window.innerHeight + 2);
+  }
+  function markTurn() { for (const c of document.querySelectorAll('#result > article')) c.classList.toggle('turn', +c.dataset.turn === pageRide); }
+  function showPage(p, ride, back) {
+    const same = page === p && (p !== 'doors' || pageRide === ride);
+    page = p; if (ride != null) pageRide = ride;
+    document.body.dataset.page = p; markTurn();
+    if (same) return;
+    const e = p === 'find' ? document.querySelector('.lead') : p === 'help' ? $('notes') : p === 'route' ? document.querySelector('.summary') : document.querySelector('#result > .turn');
+    if (e) { e.classList.remove('pgin', 'pgback'); void e.offsetWidth; e.classList.add(back ? 'pgback' : 'pgin'); setTimeout(() => e.classList.remove('pgin', 'pgback'), 240); }
+    if (isFlat()) document.body.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    // a train is read upward from where the rider boards
+    if (p === 'doors') { const li = document.querySelector('#result > .turn .stops li.stop:last-child'); const nx = document.querySelector('#result > .turn .stop.next'); if (nx) nx.scrollIntoView({ block: 'center' }); else if (li && !isFlat()) li.scrollIntoView({ block: 'end' }); }
+    if (p === 'find' && mapApi) mapApi.resize();
+    setVh();
+  }
+  function goPage(p, ride) {
+    if (!paged()) return;
+    if (p !== 'find' && p !== 'help' && !current) return;
+    const from = DEPTH[page], to = DEPTH[p], back = to < from || p === 'doors' && page === 'doors' && ride < pageRide;
+    if (ownHistory) { history.scrollRestoration = 'manual'; for (let k = from + 1; k <= to; k++) history.pushState({ jjPage: k, help: p === 'help' }, ''); }
+    showPage(p, ride == null ? pageRide : ride, back);
+  }
+  // From a full screen straight on to a page further in. Going back over the full screen's place in the history and then
+  // forward again would cross each other (going back takes a moment), so that place becomes the page's.
+  function turnFrom(mark, p, ride) {
+    const from = DEPTH[page], to = DEPTH[p];
+    if (!ownHistory || !history.state || !history.state[mark] || to <= from) return false;
+    history.replaceState({ jjPage: from + 1 }, '');
+    for (let k = from + 2; k <= to; k++) history.pushState({ jjPage: k }, '');
+    showPage(p, ride == null ? pageRide : ride, false);
+    return true;
+  }
+  function pageBack() {
+    if (ownHistory && history.state && history.state.jjPage) { history.back(); return; }
+    showPage(page === 'doors' ? 'route' : 'find', null, true);
+  }
+  function pagePop() {
+    if (!paged()) return;
+    const k = history.state && history.state.jjPage || 1;
+    if (k < DEPTH[page]) showPage(k === 2 ? 'route' : 'find', null, true);
+    else if (k > DEPTH[page] && current) showPage(history.state.help ? 'help' : k === 3 ? 'doors' : 'route', null, false);
+  }
+  $('help-open').addEventListener('click', () => goPage('help'));
+  $('help-back').addEventListener('click', pageBack);
+  window.addEventListener('resize', () => { const was = flatSeen; setVh(); if (!was && flatSeen) tick(true); });
+  narrow.addEventListener('change', () => { if (paged()) document.body.dataset.page = page; else delete document.body.dataset.page; if (current) render(); drawSaved(); setVh(); });
+
   // One finger over the map scrolls the page (map.part.js). Say so when a finger tries to pull the map sideways, and the
   // first few times when it goes up or down, which is mostly a rider scrolling by.
   let toldNow = false, twoTimer = 0;
@@ -2406,7 +2628,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   function bigMap(on, fromBack) {
     if (mapBig === on || !mapApi) return;
     mapBig = on; $('twof').classList.remove('on');
-    const box = $('mapbox'), flat = on && document.scrollingElement.scrollHeight <= window.innerHeight + 1;
+    const box = $('mapbox'), flat = on && isFlat();
     if (ownHistory) {   // the phone's back button closes it, as with the on-board full screen
       const there = history.state && history.state.jjMap;
       history.scrollRestoration = 'manual';
@@ -2425,7 +2647,11 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   $('zbig').addEventListener('click', () => bigMap(true));
   $('big-close').addEventListener('click', () => bigMap(false));
-  $('big-go').addEventListener('click', () => { bigMap(false); $('go').click(); });
+  $('big-go').addEventListener('click', () => {
+    if (!paged()) { bigMap(false); $('go').click(); return; }
+    bigMap(false, true);
+    if (!turnFrom('jjMap', 'route')) goPage('route');
+  });
   $('mapbox').addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && mapBig && $('pop').hidden) bigMap(false); });
   for (const id of ['go', 'msg']) new MutationObserver(syncBig).observe($(id), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
 
@@ -2444,12 +2670,14 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     $('pick-from').classList.toggle('active', pickTarget === 'from');
     $('pick-to').classList.toggle('active', pickTarget === 'to');
     if (mapApi) mapApi.showEnds(f, t);
+    document.body.classList.toggle('picked', !!(f || t));
     syncBig();
   }
   const startPick = (which) => { pickTarget = which; syncPicks(); if (mapApi) mapApi.setPicking(true); };
   // a station chosen for one end, by a tap on the map or typed into its window: the next tap fills the other end,
   // and with both ends known the route is found
   function pickEnd(which, name) {
+    const had = !!(resolveName($('from').value) && resolveName($('to').value));
     $(which).value = nameOf(name);
     pickTarget = which === 'from' ? 'to' : 'from';
     syncPicks();
@@ -2459,7 +2687,8 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       run();
       // after choosing the destination, bring the answer into view; after choosing the start, stay on the map
       const res = $('result');
-      if (!mapBig && which === 'to' && res.getBoundingClientRect().top > window.innerHeight * 0.85) bring(res, 'start');
+      if (paged()) { if (!mapBig && (which === 'to' || !had)) goPage('route'); }
+      else if (!mapBig && which === 'to' && res.getBoundingClientRect().top > window.innerHeight * 0.85) bring(res, 'start');
     }
   }
   // the start and end boxes, the windows of the two doors: tap one to say which end the map fills next, or type a name in it
@@ -2966,7 +3195,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
 
     // One finger belongs to the page (44판): a map as wide as the screen that took every touch held the page still whenever a
     // scroll began on it. Two fingers move and zoom the map; on the whole screen, and with a mouse, one is enough.
-    const big = () => box.classList.contains('big'), shared = (e) => e.pointerType !== 'mouse' && !big();
+    const big = () => box.classList.contains('big') || document.body.classList.contains('mapfree'), shared = (e) => e.pointerType !== 'mouse' && !big();
     let one = null;
     svg.addEventListener('touchstart', (e) => {
       if (big()) return;
@@ -3224,8 +3453,11 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   $('origin-count').textContent = tr(`${allStations.length}개 역 중 ${Object.keys(ORIGIN).length}개 역에 있어요.`,
     `Notes for ${Object.keys(ORIGIN).length} of ${allStations.length} stations, ${Object.keys(EN_ALL.origin).length} of them in English.`);
   foldMap(store.get('eonumun.tab') === 'name');
+  if (paged()) document.body.dataset.page = page;
   if (cleared) { syncPicks(); drawSaved(); } else run();
   booted = true;
+  setVh();
+  if (trip && paged()) goPage('doors', tripRide());
   setInterval(() => { if (!document.hidden) tick(); }, 5000);
 
   // ---- a new edition (42판, GitHub Pages only; claude.ai moves open pages on by itself) ----
