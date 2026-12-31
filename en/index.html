@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Jjangbaki showing a Seoul subway route with the side the doors open at each stop">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jjangbaki","alternateName":["짱박이","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/en/","description":"See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
-<script>window.JJ_SITE = { lang: 'en', root: '../', v: '65426362dcfa', tt: '7de87392cd86' };</script>
+<script>window.JJ_SITE = { lang: 'en', root: '../', v: '61df270dad04', tt: '7de87392cd86' };</script>
 <style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}</style>
 <title>Seoul Subway Door Side Guide: which side opens at every stop | Jjangbaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -407,7 +407,6 @@ button.name:hover strong, button.name[aria-expanded="true"] strong { text-decora
 .stop.next button.name strong, html[lang="en"] .stop.next button.name strong { font-size: 28px; }
 .stop.next .info { color: var(--ink); }
 .stop.next .pill { background: var(--door); color: var(--door-ink); }
-.stop.mine .info .where { color: var(--warn); font-weight: 700; }
 .nowrow { position: relative; z-index: 2; height: 36px; display: grid; place-items: center; }
 .nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--deep); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
 html[lang="en"] button.name strong { font-size: 18px; hyphens: auto; -webkit-hyphens: auto; }
@@ -885,7 +884,7 @@ html[data-skin="line2"] .tripbar .x { background: var(--panel); color: var(--ink
     <h3 data-en="How to read it">How to read it</h3>
     <ul>
       <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the side with a coloured door opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">The screen is the train: its left edge is the left doors, its right edge the right doors, and the side with a coloured door opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.</li>
-      <li data-en="The &#x27;quiet side&#x27; is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.">The 'quiet side' is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.</li>
+      <li data-en="The &#x27;quiet side&#x27; is the side whose doors open least at the stops in between (if both are alike, the side you came in by). Stand by those doors and fewer people push past you.">The 'quiet side' is the side whose doors open least at the stops in between (if both are alike, the side you came in by). Stand by those doors and fewer people push past you.</li>
       <li data-en="The time buttons are the next trains from your start station. Tap one to see the trip on that train. &#x27;Same arrival&#x27; means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.">The time buttons are the next trains from your start station. Tap one to see the trip on that train. 'Same arrival' means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.</li>
       <li data-en="Pick your train and tap &#x27;Start ride guide&#x27; once you are on it. From then on a bar at the foot of the screen shows the next stop and its doors; tap it for a full screen. After a change you are asked again. If your train is no longer listed, pick it under &#x27;Already on board?&#x27;, and if it runs behind, tap &#x27;1 min late&#x27;.&lt;span id=&quot;app-buzz&quot;&gt;&lt;/span&gt;">Pick your train and tap 'Start ride guide' once you are on it. From then on a bar at the foot of the screen shows the next stop and its doors; tap it for a full screen. After a change you are asked again. If your train is no longer listed, pick it under 'Already on board?', and if it runs behind, tap '1 min late'.<span id="app-buzz"></span></li>
       <li data-en="&#x27;Waits ~5 min for an express&#x27; means the train stands at that station while a faster one goes by.">'Waits ~5 min for an express' means the train stands at that station while a faster one goes by.</li>
@@ -1712,7 +1711,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const times = (n) => n === 1 ? 'once' : `${n} times`, n = d.midCount;
     const unknown = d.count.unknown ? tr(`문을 모르는 역 ${d.count.unknown}곳`, `${d.count.unknown} unknown`) : '';
     if (!n) return { v: tr('바로 내려요', 'Get off next'), s: tr('중간 역이 없어요', 'No stops in between'), s2: unknown, side: null };
-    if (d.stand === 'even') return { v: tr('양쪽 비슷', 'Both alike'), s: tr(`중간 ${n}역에서 양쪽 각 ${d.count.L}번 열려요`, `Each side opens ${times(d.count.L)} on the way`), s2: unknown, side: null };
+    if (d.stand === 'even') return { v: d.board ? tr(`${SIDE[d.board]} 문 앞`, `${SIDE[d.board]} doors`) : tr('양쪽 비슷', 'Both alike'), s: tr(`중간 ${n}역에서 양쪽이 ${d.count.L}번씩 똑같이 열려요`, `Each side opens ${times(d.count.L)} on the way`), s2: [d.board ? tr('탄 쪽에 그대로 서면 돼요', 'Stay on the side you came in by') : '', unknown].filter(Boolean).join(' · '), side: d.board };
     if (d.stand !== 'L' && d.stand !== 'R') return { v: tr('문을 몰라요', 'Unknown'), s: unknown, s2: '', side: null };
     const o = d.stand === 'L' ? 'R' : 'L', c = d.count[d.stand], where = d.stops.slice(1, -1).filter(x => !x.pass && x.side === d.stand).map(x => nameOf(x.name));
     const other = tr(`${SIDE[o]}은 ${d.count[o]}번 열려요`, `${SIDE[o]}: ${times(d.count[o])}`);
@@ -1740,7 +1739,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     if (t.side || d.stand === 'even' && d.midCount) mid.append(el('div', 'k', tr('짱박 자리', 'Quiet side')));
     mid.append(el('div', 'v', t.v), el('div', 's', t.s));
     if (t.s2) mid.append(el('div', 's s2', t.s2));
-    if (t.side) { const m = el('div', 'here ' + t.side.toLowerCase()), b = el('span'); b.append(icon('person', 19), tr('내 자리', 'You')); m.append(b); mid.append(m); }
+    if (t.side) { const m = el('div', 'here ' + t.side.toLowerCase()), b = el('span'); b.append(icon('person', 19), tr('여기 서요', 'Stand here')); m.append(b); mid.append(m); }
     box.append(mid);
     box.append(el('div', 'sr', tr('열리는 순서: ', 'Doors in order: ') + d.runs.map(r => `${r.side === '?' ? tr('모름', 'unknown') : SIDE[r.side]} ${r.n}`).join(', ')));
     return box;
@@ -2075,11 +2074,13 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // 5호선으로, 공항철도로, 의정부경전철로
   const toward = (w) => { const c = w.charCodeAt(w.length - 1) - 0xAC00, e = c >= 0 && c <= 11171 ? c % 28 : 0; return w + (e && e !== 8 ? '으로' : '로'); };
 
-  // a stop on the way where the doors open on the rider's own side, and the word beside the time
-  const opensOwn = (d, i, seat) => !!seat && i > 0 && i < d.stops.length - 1 && !d.stops[i].pass && d.stops[i].side === seat;
-  const whereWord = (d, i, seat) => !i ? tr('타는 역', 'board') : i === d.stops.length - 1 ? tr('내리는 역', 'get off') : opensOwn(d, i, seat) ? tr('내 자리 쪽', 'your side') : '';
-  function fillLanes(lanes, seat) {
-    const lane = (S) => { const c = el('span'); if (seat === S) c.append(icon('person', 19)); c.append(SIDE[S] + (seat === S ? tr(', 내 자리', ' · you') : '')); return c; };
+  // the word beside the time. The door on the wall says the rest: no word for the rider's own side (50판, the user: the doors are enough)
+  const whereWord = (d, i) => !i ? tr('타는 역', 'board') : i === d.stops.length - 1 ? tr('내리는 역', 'get off') : '';
+  // the side to stand by: the quiet one, or where both are alike the side they came in by. None when the very next stop is theirs.
+  const spotOf = (d) => d.stand === 'L' || d.stand === 'R' ? d.stand : d.midCount ? d.board : null;
+  function fillLanes(lanes, d, seat) {
+    // every train says where to stand; 'you' when the rider moved to the other side by choice
+    const lane = (S) => { const c = el('span'); if (seat === S) c.append(icon('person', 19)); c.append(SIDE[S] + (seat !== S ? '' : S === spotOf(d) ? tr(', 짱박 자리', ' · quiet side') : tr(', 내 자리', ' · you'))); return c; };
     const way = el('span', 'c'); way.append(icon('U', 13), tr('가는 쪽', 'Ahead'));
     lanes.dataset.seat = seat || '';
     lanes.replaceChildren(lane('L'), way, lane('R'));
@@ -2099,9 +2100,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     if (hero) card.append(carHero(d, ri0));
 
     // the two walls: which is which, and where the rider stands
-    const lanes = el('div', 'lanes'), seat = d.stand === 'L' || d.stand === 'R' ? d.stand : null;
+    const lanes = el('div', 'lanes'), seat = spotOf(d);
     lanes.dataset.ride = ri0;
-    fillLanes(lanes, seat);
+    fillLanes(lanes, d, seat);
     card.append(lanes);
 
     const ol = el('ol', 'stops');
@@ -2145,8 +2146,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       if (s.pass) info.append(el('span', 't pass', tr('통과', 'passes')));
       else if (s.clock != null) info.append(el('span', 't clk', hm(s.clock)));
       else if (!(g && g.best)) info.append(el('span', 't', first && isFirstRide ? tr('출발', 'start') : tr(`${Math.round(s.t)}분`, `${Math.round(s.t)} min`)));
-      info.append(el('span', 'where', whereWord(d, i, seat)));
-      if (opensOwn(d, i, seat)) li.classList.add('mine');
+      info.append(el('span', 'where', whereWord(d, i)));
       const others = (R.stationLines.get(s.name) || []).filter(L => L !== d.line).slice(0, 4);
       const prevName = i > 0 ? d.stops[i - 1].name : null;
       if (!s.pass) for (const L of others) {
@@ -2236,7 +2236,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     return { rides, plan, seq, tts: a.tts };
   }
   // where the rider stands: the quiet side, or where both are alike the side they came in by, unless they moved
-  const seatOf = (d, i, x = trip) => x.seat[i] || (d.stand === 'L' || d.stand === 'R' ? d.stand : d.board);
+  const seatOf = (d, i, x = trip) => x.seat[i] || spotOf(d) || d.board;
   const lineWord = (d) => `${LINE[d.line].name} ${dirText(d)}`;
 
   // k: what and when, n: the name, m and s: what it means for the rider
@@ -2563,9 +2563,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const k = e.over ? v.seq.length : v.seq.findIndex(x => x.i === e.i && x.j === e.j) + 1;
       for (const x of v.seq.slice(k, k + 3)) {
         if (x.i > e.i && !x.board) break;
-        const st = seatOf(x.d, x.i), S = x.board ? null : x.s.side, li = el('li', S === 'L' ? 'dl' : S === 'R' ? 'dr1' : null);
+        const S = x.board ? null : x.s.side, li = el('li', S === 'L' ? 'dl' : S === 'R' ? 'dr1' : null);
         li.append(el('span', 't', hm(x.t)), el('b', null, x.board ? lineWord(x.d) : nameOf(x.s.name)));
-        const word = x.board ? tr('갈아탈 열차', 'change') : x.last ? tr('내려요', 'get off') : !S ? tr('문 모름', 'unknown') : S === st ? tr('내 자리 쪽', 'your side') : '';
+        const word = x.board ? tr('갈아탈 열차', 'change') : x.last ? tr('내려요', 'get off') : !S ? tr('문 모름', 'unknown') : '';
         if (word) li.append(el('span', 'd e', word));
         if (S) { const sl = el('span', 'sl'); sl.append(icon(S, 20), el('span', 'sr', tr(`${SIDE[S]} 문`, `${SIDE[S].toLowerCase()} doors`))); li.append(sl); }
         u.nx.append(li);
@@ -2594,17 +2594,13 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       for (front = p.j + 1; front < e.j; front++) if (p.t + (e.t - p.t) * (stops[front].t - a.t) / (b.t - a.t) > now) break;
     }
     // the rider may have moved to the other side: every train still says where the rider stands
-    const byRide = new Map(v.seq.map(x => [x.i, x.d])), seatIn = (i) => byRide.has(i) ? seatOf(byRide.get(i), i) : null;
-    for (const x of out.querySelectorAll('.lanes')) { const st = seatIn(+x.dataset.ride); if (st && st !== x.dataset.seat) fillLanes(x, st); }
-    for (const x of out.querySelectorAll('.hero')) { const st = seatIn(+x.dataset.ride), h = x.querySelector('.here'); if (st && h) h.className = 'here ' + st.toLowerCase(); }
+    const byRide = new Map(v.seq.map(x => [x.i, x.d])), seatIn = (i) => byRide.has(i) ? trip.seat[i] || spotOf(byRide.get(i)) : null;
+    for (const x of out.querySelectorAll('.lanes')) { const i = +x.dataset.ride, st = seatIn(i); if (st && st !== x.dataset.seat) fillLanes(x, byRide.get(i), st); }
+    for (const x of out.querySelectorAll('.hero')) { const i = +x.dataset.ride, st = seatIn(i), h = x.querySelector('.here'); if (st && h) { h.className = 'here ' + st.toLowerCase(); h.firstChild.lastChild.textContent = st === spotOf(byRide.get(i)) ? tr('여기 서요', 'Stand here') : tr('내 자리', 'You'); } }
     for (const li of out.querySelectorAll('li.stop')) {
-      const [i, j] = li.dataset.at.split('-').map(Number), next = i === e.i && j === e.j, tag = li.querySelector('.info .where');
+      const [i, j] = li.dataset.at.split('-').map(Number), next = i === e.i && j === e.j;
       li.classList.toggle('next', next);
       li.classList.toggle('gone', i < e.i || i === e.i && j < front);
-      if (byRide.has(i)) {
-        li.classList.toggle('mine', opensOwn(byRide.get(i), j, seatIn(i)));
-        if (tag) tag.textContent = whereWord(byRide.get(i), j, seatIn(i));
-      }
       if (i === e.i && j === front && !e.board && !e.over) {
         const row = el('li', 'nowrow'), lab = el('span', 'lab');
         row.setAttribute('aria-hidden', 'true');
