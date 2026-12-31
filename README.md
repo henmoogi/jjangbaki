@@ -9,9 +9,9 @@
 
 **https://henmoogi.github.io/jjangbaki/** (영어 English: **https://henmoogi.github.io/jjangbaki/en/**)
 
-1. 노란 문 두 짝의 창문(출발·도착)에 역 이름을 치거나, 노선도에서 역을 누릅니다.
+1. 열차 앞모습의 두 창문(출발·도착)에 역 이름을 치거나, 노선도에서 역을 누릅니다.
 2. 경로는 **아래에서 위로** 읽습니다. 출발역이 맨 아래, 도착역이 맨 위입니다.
-3. **화면이 곧 열차입니다.** 화면 왼쪽 끝이 왼쪽 문, 오른쪽 끝이 오른쪽 문이고, 노란 쪽이 열립니다. '짱박 자리' 쪽 문 앞에 서면 중간 역에서 덜 밀립니다.
+3. **화면이 곧 열차입니다.** 화면 왼쪽 끝이 왼쪽 문, 오른쪽 끝이 오른쪽 문이고, 색칠된 문이 있는 쪽이 열립니다. '짱박 자리' 쪽 문 앞에 서면 중간 역에서 덜 밀립니다.
 4. 오른쪽 위 **EN** 단추를 누르면 영어 페이지(`/en/`)로 갑니다. 한 번 영어를 고르면 그 뒤로는 한국어 주소로 열어도 영어 페이지로 갑니다(영어 페이지의 '한국어' 단추로 되돌림). 휴대폰·브라우저 언어가 한국어가 아니면 한국어 페이지 맨 위에 영어 페이지 링크가 나옵니다.
 
 ## 기능
@@ -21,6 +21,7 @@
 - 출발 시각을 고르면 시간표로 탈 열차, 기다리는 시간, 다음 열차, 막차, 역마다 서는 시각
 - 빠른 환승 칸·문(서울교통공사 자료 범위)
 - 역 이름을 누르면 그 이름이 어디서 왔는지(역명 유래)
+- 화면 모양 두 가지: '옛 2호선'(처음 모양)과 '구름 하늘'. 맨 위의 작은 열차를 누르면 바뀝니다. 휴대폰이 어두운 화면이어도 밝게 보입니다.
 - 문 방향이 틀렸으면 문 표시를 눌러 고칠 수 있습니다. 고친 값은 **이 기기에만** 저장됩니다.
 
 ## 서버로 보내는 것이 없습니다
@@ -46,7 +47,8 @@ No install, no sign-up: open **https://henmoogi.github.io/jjangbaki/en/** (the K
 
 - Pick stations on the map or search by name (English or Korean).
 - The route reads **from bottom to top**: your start station is at the bottom.
-- The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Each ride shows the quiet side and the train times from the timetable.
+- The screen is the train: its left edge is the left doors, its right edge the right doors, and the side with a coloured door opens. Each ride shows the quiet side and the train times from the timetable.
+- Two looks: the old Line 2 cars (first) and a pale sky. Tap the little train at the top to change.
 - Tap a station name to see where the name comes from. Notes from Seoul Metro and our own short notes are translated; for other stations only the operator's Korean text is available.
 - Nothing is sent to a server. Door fixes you make are stored on your device only.
 - This is a personal project, not an official service of any rail operator. Data sources and terms: [DATA_SOURCES.md](DATA_SOURCES.md).

@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#14181D" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F4EFD8">
 <meta name="description" content="See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.">
 <link rel="canonical" href="https://henmoogi.github.io/jjangbaki/en/">
 <link rel="alternate" hreflang="ko" href="https://henmoogi.github.io/jjangbaki/">
@@ -24,68 +23,42 @@
 <meta property="og:image:alt" content="Jjangbaki showing a Seoul subway route with the side the doors open at each stop">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jjangbaki","alternateName":["짱박이","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/en/","description":"See which side the doors open at every Seoul subway stop. Search a route for the exit side, the quiet side to stand by, quick-transfer cars and the next trains. Free, no app or sign-up.","inLanguage":"en","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
-<script>window.JJ_SITE = { lang: 'en', root: '../', v: '528b3731fee6', tt: '7de87392cd86' };</script>
+<script>window.JJ_SITE = { lang: 'en', root: '../', v: '65426362dcfa', tt: '7de87392cd86' };</script>
 <style>[hidden]{display:none!important}body{margin:0}a.lang{text-decoration:none}</style>
 <title>Seoul Subway Door Side Guide: which side opens at every stop | Jjangbaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* 43판 '노란 문': the screen is the train seen from above. Its left edge is the left wall and its right edge the right wall;
-   an open door is a yellow slab on that wall. Colours, sizes and what goes where: 시안/2026-12-30_디자인/DESIGN_NOTES.md */
+/* 43판: the screen is the train seen from above. Its left edge is the left wall and its right edge the right wall; an open door
+   is a slab on that wall. 49판 '구름 하늘': pale sky colours, the same whether or not the phone is in dark mode. Colours, sizes and
+   what goes where: 시안/2026-12-30_디자인/DESIGN_NOTES.md */
 :root {
-  --ground: #E3E7EB;
-  --panel: #FFFFFF;
-  --ink: #14181D;
-  --muted: #4D5660;
-  --rule: #DDE1E5;
-  --bar: #14181D;
-  --bar2: #2A323B;
-  --on-bar: #AEB7C0;
-  --wall: #14181D;
-  --door: #FFB800;
-  --door-ink: #14181D;
-  --door-soft: #FFF1C7;
-  --door-gone: #FFE5A3; --gone-ink: #8A7B4E;
+  color-scheme: only light;
+  --ground: #EDF1F6;
+  --panel: #FDFEFF;
+  --ink: #25303C;
+  --muted: #52606E;
+  --rule: #DFE6EE;
+  --deep: #44586D;     /* filled buttons, the rider's place, the train picked: where black would be */
+  --acc: #2468A8;      /* the last letter of the name, stars, links */
+  --bar: #E6ECF3; --bar2: #D0DCE9; --bar-ink: var(--ink); --bar-ink2: #4A5A6B; --on-bar: #4A5A6B; --bar-mid: #A8B2BD;
+  --wall: #9DB0C4;
+  --door: #93CBFA; --door-ink: #0F2D47;
+  --door-soft: #E8F4FF;
+  --door-gone: #E8EEF4; --gone-ink: #5B6874; --gone-edge: #C2DEF7;
+  --pill: #DDEFFF; --pill-ink: var(--door-ink); --pill-edge: 8px;   /* a door in the list: a pale slab with a stronger strip on the wall */
+  --leaf: #B7DCFC; --leaf-ink: var(--door-ink); --knob: var(--deep);
+  --win: #EDF7FF; --win-on: #FFFFFF; --win-ink: var(--door-ink); --win-ph: #4A6177; --win-line: #7E9AB4; --win-line-on: var(--deep);
   --focus: #1B6FD1;
-  --warn: #C22F17;
-  --alarm: #B4361E;
+  --warn: #B23A22;
+  --alarm: #C24738;
   --mapbg: #FBFCFD;
-  /* parts that are drawn another way in the dark: filled yellow by day, lit edges and yellow letters by night (45판) */
-  --leaf: var(--door); --leaf-ink: var(--door-ink); --leaf-line: transparent; --knob: var(--door-ink);
-  --win: #FFE9A8; --win-on: #FFFFFF; --win-ink: var(--door-ink); --win-ph: #55503F; --win-line: var(--door-ink); --win-line-on: var(--door-ink);
-  --swap: #FFFFFF; --swap-ink: #14181D; --swap-line: var(--door-ink);
-  --pill: var(--door); --pill-ink: var(--door-ink); --pill-edge: 0px; --gone-edge: var(--door-gone);
-  --go: var(--panel); --me: var(--bar); --chip-on: var(--ink); --chip-on-ink: var(--panel); --turn-on: #FFFFFF; --turn-on-ink: #14181D;
-  --cta: var(--bar); --cta-ink: #FFFFFF; --cta-line: transparent; --float: var(--panel); --float-line: var(--rule); --btn-line: var(--ink); --opt-line: var(--on-bar);
+  --btn-line: #868D94; --opt-line: #A0AAB6;
   --dw: 96px;       /* width of an open door in the list */
   --wl: 12px;       /* width of the wall */
-  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --font-mark: "Black Han Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground: #000000; --panel: #0D0E10; --ink: #F4F2EC; --muted: #ACADAB; --rule: #26292D; --bar: #000000; --bar2: #1B1C1E; --on-bar: #A3A6A9; --wall: #272A2E;
-    --door-soft: #1D190D; --door-gone: #131311; --gone-ink: #7F7A67; --focus: #7DB4F5; --warn: #FF9A80; --alarm: #9A2B16; --mapbg: #0B0D0F;
-    --leaf: #171204; --leaf-ink: #FFCB45; --leaf-line: #FFB800; --knob: #FFB800;
-    --win: #000000; --win-on: #0D0E10; --win-ink: #F4F2EC; --win-ph: #A39E8D; --win-line: #7A5E0E; --win-line-on: #FFB800;
-    --swap: #000000; --swap-ink: #FFCB45; --swap-line: #FFB800;
-    --pill: #251D06; --pill-ink: #FFCB45; --pill-edge: 8px; --gone-edge: #4C400F;
-    --go: #141517; --me: #2A2D31; --chip-on: #33373C; --chip-on-ink: #F4F2EC; --turn-on: #33373C; --turn-on-ink: #F4F2EC;
-    --cta: #0D0E10; --cta-ink: #F4F2EC; --cta-line: #8B8E91; --float: #1E2124; --float-line: #5A5E63; --btn-line: #8B8E91; --opt-line: #5A5E63;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ground: #000000; --panel: #0D0E10; --ink: #F4F2EC; --muted: #ACADAB; --rule: #26292D; --bar: #000000; --bar2: #1B1C1E; --on-bar: #A3A6A9; --wall: #272A2E;
-  --door-soft: #1D190D; --door-gone: #131311; --gone-ink: #7F7A67; --focus: #7DB4F5; --warn: #FF9A80; --alarm: #9A2B16; --mapbg: #0B0D0F;
-  --leaf: #171204; --leaf-ink: #FFCB45; --leaf-line: #FFB800; --knob: #FFB800;
-  --win: #000000; --win-on: #0D0E10; --win-ink: #F4F2EC; --win-ph: #A39E8D; --win-line: #7A5E0E; --win-line-on: #FFB800;
-  --swap: #000000; --swap-ink: #FFCB45; --swap-line: #FFB800;
-  --pill: #251D06; --pill-ink: #FFCB45; --pill-edge: 8px; --gone-edge: #4C400F;
-  --go: #141517; --me: #2A2D31; --chip-on: #33373C; --chip-on-ink: #F4F2EC; --turn-on: #33373C; --turn-on-ink: #F4F2EC;
-  --cta: #0D0E10; --cta-ink: #F4F2EC; --cta-line: #8B8E91; --float: #1E2124; --float-line: #5A5E63; --btn-line: #8B8E91; --opt-line: #5A5E63;
-  color-scheme: dark;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mark: "Do Hyeon", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
 }
 @media (min-width: 560px) { :root { --dw: 124px; } }
 @media (max-width: 359px) { :root { --dw: 82px; } .steps .w { display: none; } }
@@ -105,22 +78,22 @@ button { cursor: pointer; }
 .pillbtn:hover { background: var(--door-soft); }
 
 /* the front of the train: name, the two doors, options, kept routes */
-.cab { background: var(--bar); color: #fff; padding-top: env(safe-area-inset-top, 0px); }
+.cab { background: var(--bar); color: var(--bar-ink); padding-top: env(safe-area-inset-top, 0px); }
 header.top { position: relative; padding: 14px 76px 12px 18px; }
 html[lang="en"] header.top { padding-right: 92px; }
 .mark { font-family: var(--font-mark); font-size: 36px; letter-spacing: 0.01em; line-height: 1; }
-.mark b { color: var(--door); font-weight: 400; }
+.mark b { color: var(--acc); font-weight: 400; }
 .tag { color: var(--on-bar); font-size: 14.5px; line-height: 1.4; margin-top: 7px; text-wrap: balance; }
-.lang { position: absolute; right: 8px; top: 10px; min-width: 52px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: #fff; padding: 0 10px; font-size: 16px; font-weight: 700; border-radius: 10px; }
+.lang { position: absolute; right: 8px; top: 10px; min-width: 52px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--bar-ink); padding: 0 10px; font-size: 16px; font-weight: 700; border-radius: 10px; }
 .lang:hover { background: var(--bar2); }
 .lang-hint { margin: 0; padding: 10px 18px 0; background: var(--bar); font-size: 15px; }
-.lang-hint a { color: var(--door); font-weight: 700; }
-.cab :focus-visible { outline-color: #fff; }
+.lang-hint a { color: var(--acc); font-weight: 700; }
+.cab :focus-visible { outline-color: var(--bar-ink); }
 
 /* two door leaves; the windows are the start and end boxes. The one the map fills next is white */
 .search { position: relative; }
 .picks { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 0 12px; }
-.pick { position: relative; display: block; cursor: text; background: var(--leaf); color: var(--leaf-ink); box-shadow: inset 0 0 0 2px var(--leaf-line); height: 166px; padding: 13px 9px 0 13px; border-radius: 14px 0 0 0; }
+.pick { position: relative; display: block; cursor: text; background: var(--leaf); color: var(--leaf-ink); height: 166px; padding: 13px 9px 0 13px; border-radius: 14px 0 0 0; }
 .pick + .swap-s + .pick, #pick-to { padding: 13px 13px 0 9px; border-radius: 0 14px 0 0; }
 .pick .win { display: block; height: 94px; padding: 11px 12px 0; border: 3px solid var(--win-line); border-radius: 16px; background: var(--win); }
 .pick.active .win { background: var(--win-on); border-color: var(--win-line-on); }
@@ -131,7 +104,7 @@ html[lang="en"] header.top { padding-right: 92px; }
 .pick input.v:focus { font-size: 20px !important; }   /* under 16px iPhones zoom the page in */
 .pick::after { content: ""; position: absolute; bottom: 16px; right: 34px; width: 8px; height: 30px; border-radius: 4px; background: var(--knob); }
 #pick-to::after { right: auto; left: 34px; }
-.swap-s { position: absolute; z-index: 1; left: 50%; bottom: 7px; width: 48px; height: 48px; margin-left: -24px; border: 3px solid var(--swap-line); border-radius: 50%; background: var(--swap); color: var(--swap-ink); display: grid; place-items: center; padding: 0; }
+.swap-s { position: absolute; z-index: 1; left: 50%; bottom: 7px; width: 48px; height: 48px; margin-left: -24px; border: 3px solid var(--deep); border-radius: 50%; background: #fff; color: var(--deep); display: grid; place-items: center; padding: 0; }
 .swap-s:hover { background: var(--win); }
 .suggest { position: absolute; z-index: 8; left: 12px; right: 12px; top: 116px; background: var(--panel); color: var(--ink); border: 2px solid var(--door-ink); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); max-height: 320px; overflow-y: auto; padding: 4px; }
 .suggest button { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 6px 12px; border: 0; background: none; border-radius: 8px; text-align: left; font-size: 18px; font-weight: 700; }
@@ -139,7 +112,7 @@ html[lang="en"] header.top { padding-right: 92px; }
 .suggest small { font-weight: 500; font-size: 14.5px; }
 
 /* the answer, right under the doors */
-.go { display: flex; align-items: center; gap: 9px; width: calc(100% - 24px); margin: 0 12px; min-height: 66px; padding: 8px 14px; border: 0; background: var(--go); color: var(--ink); text-align: left; }
+.go { display: flex; align-items: center; gap: 9px; width: calc(100% - 24px); margin: 0 12px; min-height: 66px; padding: 8px 14px; border: 0; background: var(--panel); color: var(--ink); text-align: left; }
 .go:disabled { display: none; }
 .go .g-side { font-family: var(--font-mark); font-size: 25px; line-height: 1.15; font-weight: 400; min-width: 0; }
 .go .g-ans { display: grid; gap: 1px; min-width: 0; }
@@ -148,7 +121,7 @@ html[lang="en"] header.top { padding-right: 92px; }
 .go:hover .g-more { text-decoration: underline; text-underline-offset: 3px; }
 
 .optbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
-.opill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--opt-line); background: none; color: #fff; font-size: 15.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opill { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--opt-line); background: none; color: var(--bar-ink); font-size: 15.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .opill:hover, .opill[aria-expanded="true"] { background: var(--bar2); }
 .opts { display: grid; gap: 12px; margin: 0 12px 14px; padding: 14px; border-radius: 14px; background: var(--panel); color: var(--ink); }
 .opts[hidden] { display: none; }
@@ -157,8 +130,8 @@ html[lang="en"] header.top { padding-right: 92px; }
 .orow input[type="time"] { height: 46px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--panel); padding: 0 10px; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .now, .seg button { min-height: 46px; padding: 0 15px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--panel); color: var(--ink); font-size: 16px; font-weight: 700; }
 .seg { display: inline-flex; gap: 6px; }
-.now[aria-pressed="true"], .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
-.msg { margin: 0 16px; padding-bottom: 12px; color: #FFB9A6; font-size: 15.5px; font-weight: 700; }
+.now[aria-pressed="true"], .seg button[aria-pressed="true"] { border-color: var(--deep); background: var(--deep); color: #fff; }
+.msg { margin: 0 16px; padding-bottom: 12px; color: #A32F1A; font-size: 15.5px; font-weight: 700; }
 .msg:empty { display: none; }
 
 /* routes kept on this device */
@@ -166,12 +139,12 @@ html[lang="en"] header.top { padding-right: 92px; }
 .saved[hidden] { display: none; }
 .srow { display: flex; align-items: center; }
 .srow + .srow { border-top: 1px solid var(--bar2); }
-.srow button { border: 0; background: none; color: #fff; min-height: 50px; }
+.srow button { border: 0; background: none; color: var(--bar-ink); min-height: 50px; }
 .srow button:hover { background: var(--bar2); }
 .srow .open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; text-align: left; font-size: 18px; font-weight: 700; line-height: 1.3; }
 .srow .open .ico:last-child { margin-left: auto; margin-right: 12px; color: var(--on-bar); }
 .srow .open[aria-current="true"] { background: var(--bar2); }
-.srow .st { color: var(--door); }
+.srow .st { color: var(--acc); }
 .srow .rc { color: var(--on-bar); }
 .srow small { color: var(--on-bar); font-size: 14px; font-weight: 500; white-space: nowrap; }
 .srow .del { width: 52px; display: grid; place-items: center; color: var(--on-bar); padding: 0; }
@@ -184,7 +157,6 @@ html[lang="en"] header.top { padding-right: 92px; }
    colours like text: dark ones turn light and light ones stay. A flat light halo then stayed light around text that had turned
    light, and the names blurred. Gradients are recoloured exactly like backgrounds, so they darken together with the map box. */
 #map .pbm { stop-color: var(--mapbg); }
-#map .pbp { stop-color: var(--panel); }
 /* 44판: on a touch screen one finger over the map scrolls the page, two fingers move and zoom the map (map.part.js);
    on the whole screen ('.big') one finger moves the map */
 #map { width: 100%; height: 100%; display: block; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
@@ -214,8 +186,6 @@ html[lang="en"] header.top { padding-right: 92px; }
 #map .lbl { font-family: var(--font-body); font-weight: 500; fill: var(--ink); }
 /* names get their outline from a filter that picks its colour from the letters as painted (map.part.js 'halo-l') */
 #map .names { filter: url(#halo-l); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #map .names { filter: url(#halo-d); } }
-:root[data-theme="dark"] #map .names { filter: url(#halo-d); }
 /* pin halos are not painted: the clip 'cut-c' cuts each pin, grown by the halo, out of the map below, which shows the map
    box's background, also where the start pin's face is left unpainted (26판; a mask until 25판) */
 #map .over .pin .halo { visibility: hidden; }
@@ -229,11 +199,9 @@ html[lang="en"] header.top { padding-right: 92px; }
 #map .pin .body { stroke-width: 1.5px; stroke-linejoin: round; }
 #map .pin .tag { font-size: 11px; font-weight: 500; }
 #map .pin .nm { font-size: 13.5px; font-weight: 700; }
-/* start pin: on the light map its face is the cut, so the map box's background (a forced dark darkens it; a white SVG face
-   stayed light grey under Samsung Internet's). The page's own dark keeps its panel face. */
+/* start pin: its face is the cut, so the map box's background (a forced dark darkens it; a white SVG face
+   stayed light grey under Samsung Internet's) */
 #map .pin.from .body { fill: none; stroke: var(--ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #map .pin.from .body { fill: url(#pb-panel) var(--panel); } }
-:root[data-theme="dark"] #map .pin.from .body { fill: url(#pb-panel) var(--panel); }
 #map .pin.from .nm { fill: var(--ink); }
 #map .pin.from .tag { fill: var(--muted); }
 /* end pin: an ink face with its name cut out (mask 'pin-m'), so the letters are the ground whatever a forced dark does to the ink */
@@ -241,14 +209,6 @@ html[lang="en"] header.top { padding-right: 92px; }
 #map .over .pin.to text { visibility: hidden; }
 #map .pin.to .tag { opacity: .75; }
 #map .sel { fill: none; stroke: var(--focus); stroke-width: 2.5px; }
-/* dark ground: lift line colours a little toward the ink so navy and olive lines keep their edge */
-@supports (color: color-mix(in oklab, red 50%, blue)) {
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) #map .ml:not(.gxi), :root:not([data-theme="light"]) #map .so, :root:not([data-theme="light"]) #map .rl, :root:not([data-theme="light"]) #map .rso { stroke: color-mix(in oklab, var(--c) 84%, var(--ink)); }
-  }
-  :root[data-theme="dark"] #map .ml:not(.gxi), :root[data-theme="dark"] #map .so, :root[data-theme="dark"] #map .rl, :root[data-theme="dark"] #map .rso { stroke: color-mix(in oklab, var(--c) 84%, var(--ink)); }
-}
-
 /* map controls */
 .zoom { position: absolute; right: 10px; top: 10px; display: grid; z-index: 3; }
 .zoom button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); font-size: 21px; font-weight: 500; line-height: 1; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
@@ -286,17 +246,17 @@ html[lang="en"] header.top { padding-right: 92px; }
 .zoom button { width: 44px; height: 44px; }
 .maphint { font-size: 14px; bottom: 12px; max-width: calc(100% - 158px); }
 #zfit { font-size: 15px; font-weight: 700; }
-.zbig { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 1.5px solid var(--cta-line); background: var(--cta); color: var(--cta-ink); font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
-.twof { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 24px; background: rgba(20, 24, 29, .9); color: #fff; font-size: 17px; font-weight: 700; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.zbig { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; border: 1.5px solid transparent; background: var(--deep); color: #fff; font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.twof { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 24px; background: rgba(37, 48, 60, .92); color: #fff; font-size: 17px; font-weight: 700; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .twof.on { opacity: 1; }
 .bigbar, .mapbox.big .zbig, .mapbox.big .maphint, .mapbox:not(.big) .big-go { display: none; }
 /* the map on the whole screen: where the route goes on top, the answer at the foot */
 .mapbox.big { position: fixed; z-index: 8; inset: 0; height: auto; min-height: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--bar); }
 .mapbox.big #map { flex: 1; min-height: 0; background: var(--mapbg); }
 .mapbox.big.flat { position: relative; height: var(--tall, 640px); }
-.mapbox.big .bigbar { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 14px 8px 18px; color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.mapbox.big .bigbar { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 14px 8px 18px; color: var(--bar-ink); font-size: 18px; font-weight: 700; line-height: 1.3; }
 .bigbar span { flex: 1; min-width: 0; }
-.bigbar .pillbtn { background: none; border-color: var(--on-bar); color: #fff; }
+.bigbar .pillbtn { background: none; border-color: var(--on-bar); color: var(--bar-ink); }
 .mapbox.big .zoom { top: calc(env(safe-area-inset-top, 0px) + 72px); }
 .big-go { width: 100%; margin: 0; }
 .big-go[hidden] { display: none; }
@@ -311,16 +271,16 @@ html.mapopen, html.mapopen body { overflow: hidden; }
 
 /* the route: its name and times on black, then the train */
 #result { scroll-margin-top: 0; font-variant-numeric: tabular-nums; }
-.rtop { background: var(--bar); color: #fff; padding: 10px 6px 14px; }
+.rtop { background: var(--bar); color: var(--bar-ink); padding: 10px 6px 14px; }
 .title { display: flex; align-items: center; }
-.title button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 0; background: none; color: #fff; border-radius: 12px; padding: 0; }
+.title button { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 0; background: none; color: var(--bar-ink); border-radius: 12px; padding: 0; }
 .title button:hover { background: var(--bar2); }
 .title h2 { flex: 1; min-width: 0; margin: 0; font-family: var(--font-mark); font-weight: 400; font-size: 29px; line-height: 1.2; }
-.star[aria-pressed="true"] { color: var(--door); }
-.rtop :focus-visible { outline-color: #fff; }
+.star[aria-pressed="true"] { color: var(--acc); }
+.rtop :focus-visible { outline-color: var(--bar-ink); }
 .clock { display: flex; gap: 2px 10px; flex-wrap: wrap; align-items: baseline; padding: 2px 12px 0; }
 .clock strong { font-size: 19px; font-weight: 700; }
-.clock .s { color: #D7DCE1; font-size: 16px; }
+.clock .s { color: var(--bar-ink2); font-size: 16px; }
 .facts { color: var(--on-bar); font-size: 15px; display: flex; gap: 2px 12px; flex-wrap: wrap; padding: 4px 12px 0; }
 
 /* the train from above: a yellow notch in the wall for every stop, the first stop at the foot */
@@ -329,7 +289,7 @@ html.mapopen, html.mapopen body { overflow: hidden; }
 .hero::before, .lanes::before, .stops::before { left: 0; }
 .hero::after, .lanes::after, .stops::after { right: 0; }
 .lanes::before, .lanes::after { bottom: -1px; }   /* over its own line too */
-.notch { position: absolute; z-index: 2; width: 40px; background: var(--door); box-shadow: 0 0 0 2px var(--panel); }
+.notch { position: absolute; z-index: 2; width: 40px; background: var(--notch, var(--door)); box-shadow: 0 0 0 2px var(--panel); }
 .notch.l { left: 0; border-radius: 0 5px 5px 0; }
 .notch.r { right: 0; border-radius: 5px 0 0 5px; }
 .notch.e { width: 58px; }
@@ -344,7 +304,7 @@ html.mapopen, html.mapopen body { overflow: hidden; }
 .hmid .s2 { font-size: 15px; color: var(--muted); }
 .here { display: flex; margin-top: 13px; }   /* on the side to stand by */
 .here.r { justify-content: flex-end; }
-.here span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px 0 8px; border-radius: 17px; background: var(--me); color: #fff; font-size: 15.5px; font-weight: 700; }
+.here span { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px 0 8px; border-radius: 17px; background: var(--deep); color: #fff; font-size: 15.5px; font-weight: 700; }
 .here .ico { color: var(--door); }
 .hdir { position: absolute; left: 0; right: 0; top: 9px; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 15.5px; line-height: 22px; color: var(--muted); }
 .title h2, .hmid .v, .tripbar .n, .car0 .n { overflow-wrap: normal; }   /* names are made smaller, never broken (fit) */
@@ -371,8 +331,8 @@ html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; fon
 .tchip small { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .tchip .kind { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .tchip .kind.express { color: var(--warn); }
-.tchip[aria-pressed="true"] { border-color: var(--ink); background: var(--chip-on); color: var(--chip-on-ink); }
-.tchip[aria-pressed="true"] small { color: var(--chip-on-ink); opacity: .86; }
+.tchip[aria-pressed="true"] { border-color: var(--deep); background: var(--deep); color: #fff; }
+.tchip[aria-pressed="true"] small { color: #fff; opacity: .86; }
 .tchip[aria-pressed="true"] .kind { color: inherit; }
 .tchip .flag { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 700; line-height: 18px; padding: 0 7px; border-radius: 9px; background: var(--panel); border: 1.5px solid var(--rule); color: var(--muted); white-space: nowrap; }
 .tchip .flag.warn { color: var(--warn); border-color: currentColor; }
@@ -395,10 +355,10 @@ html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; fon
 .acts4 .end { margin-left: auto; }
 
 /* one train of the route */
-.ride-head { position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 16px; background: var(--bar); color: #fff; flex-wrap: wrap; }
+.ride-head { position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 16px; background: var(--bar); color: var(--bar-ink); flex-wrap: wrap; }
 .ride-head .lb { height: 30px; border-radius: 6px; padding: 0 10px; font-size: 16px; }
 .ride-head .dir { font-size: 20px; font-weight: 700; }
-.ride-head .n { margin-left: auto; color: #D7DCE1; font-size: 16px; }
+.ride-head .n { margin-left: auto; color: var(--bar-ink2); font-size: 16px; }
 .ride-when { padding: 11px 16px; border-bottom: 1px solid var(--rule); font-size: 15.5px; display: flex; gap: 2px 12px; flex-wrap: wrap; align-items: baseline; }
 .ride-when strong { font-size: 18px; }
 .ride-when .s { color: var(--muted); }
@@ -449,7 +409,7 @@ button.name:hover strong, button.name[aria-expanded="true"] strong { text-decora
 .stop.next .pill { background: var(--door); color: var(--door-ink); }
 .stop.mine .info .where { color: var(--warn); font-weight: 700; }
 .nowrow { position: relative; z-index: 2; height: 36px; display: grid; place-items: center; }
-.nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--me); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
+.nowrow .lab { display: inline-flex; align-items: center; gap: 6px; background: var(--deep); color: #fff; border-radius: 14px; padding: 3px 13px; font-size: 15px; font-weight: 700; }
 html[lang="en"] button.name strong { font-size: 18px; hyphens: auto; -webkit-hyphens: auto; }
 html[lang="en"] .stop.passed .name strong { font-size: 15.5px; }
 
@@ -470,25 +430,26 @@ html[lang="en"] .stop.passed .name strong { font-size: 15.5px; }
 .xfer b { display: block; font-size: 18px; }
 
 /* on board (41판): a bar at the foot of the screen, and the full screen it opens into */
-.tripbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--bar); color: #fff; box-shadow: 0 -10px 28px rgba(0, 0, 0, .3);
+.tripbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--bar); color: var(--bar-ink); box-shadow: 0 -6px 22px rgba(60, 60, 90, .18);
   padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); font-variant-numeric: tabular-nums; }
 .tripbar .in { position: relative; max-width: 560px; margin: 0 auto; }
 .tripbar .main { width: 100%; min-height: 142px; border: 0; background: none; color: inherit; padding: 14px 0 12px; display: grid; grid-template-columns: 66px minmax(0, 1fr) 66px; align-items: stretch; }
 .tripbar .main.L { grid-template-columns: 112px minmax(0, 1fr) 62px; }
 .tripbar .main.R { grid-template-columns: 62px minmax(0, 1fr) 112px; }
-.tripbar .main::before { content: ""; position: absolute; left: 50%; top: 6px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: #5B6570; }
-.tripbar .main:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.tripbar .main::before { content: ""; position: absolute; left: 50%; top: 6px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--bar-mid); }
+.tripbar .main:focus-visible { outline-color: var(--bar-ink); outline-offset: -4px; }
 .tripbar .mid { min-width: 0; align-self: center; display: grid; line-height: 1.4; padding: 0 6px; }
-.tripbar .k { font-size: 15.5px; color: #D7DCE1; }
+.tripbar .k { font-size: 15.5px; color: var(--bar-ink2); }
 .tripbar .n { font-family: var(--font-mark); font-size: 46px; font-weight: 400; line-height: 1.14; }
 .tripbar .m { font-size: 16.5px; font-weight: 700; }
-.tripbar .m.warnword { color: var(--door); }
-.tripbar.warn { background: var(--alarm); }
+.tripbar .m.warnword { color: var(--acc); }
+.tripbar.warn { --bar-ink: #fff; background: var(--alarm); }
+.tripbar.warn .x { color: var(--ink); }
 .tripbar.warn .k, .tripbar.warn .m.warnword { color: #fff; }
 .tripbar.warn .main::before { background: rgba(255, 255, 255, .6); }
 .tripbar.warn .side:not(.on)::before { background: #E9B9AE; }
 .side { position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; text-align: center; font-size: 19px; font-weight: 700; line-height: 1.25; }
-.side::before { content: ""; position: absolute; top: 0; bottom: 0; width: 12px; background: #5B6570; }
+.side::before { content: ""; position: absolute; top: 0; bottom: 0; width: 12px; background: var(--bar-mid); }
 .side.l::before { left: 0; border-radius: 0 6px 6px 0; }
 .side.r::before { right: 0; border-radius: 6px 0 0 6px; }
 .side .ico.tri { display: none; }
@@ -503,9 +464,9 @@ html[lang="en"] .stop.passed .name strong { font-size: 15.5px; }
 .side.mine i { display: grid; justify-items: center; gap: 2px; }
 .side.l:not(.on) { padding-left: 12px; }
 .side.r:not(.on) { padding-right: 12px; }
-.side:not(.on) i .ico { color: var(--door); }
+.side:not(.on) i .ico { color: var(--acc); }
 .side.on i .ico { display: none; }
-.tripbar .x { position: absolute; right: 8px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #5B6570; background: var(--bar); color: #fff; display: grid; place-items: center; padding: 0; }
+.tripbar .x { position: absolute; right: 8px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--bar-mid); background: var(--bar); color: var(--bar-ink); display: grid; place-items: center; padding: 0; }
 .tripbar .x::after { content: ""; position: absolute; inset: -4px; }
 /* where the frame is as tall as the page (the phone app) nothing can stick to the screen: the bar sits above the route */
 .tripbar.flat { position: relative; box-shadow: none; padding: 0; margin-top: 24px; }
@@ -539,7 +500,7 @@ html.locked, html.locked body { overflow: hidden; }
 .car0 .s { font-size: 22px; font-weight: 700; line-height: 1.35; }
 .car0 .h { font-size: 16px; line-height: 1.4; margin-top: 10px; }
 .car0 .h:empty, .car0 .s:empty { display: none; }
-.dr { position: relative; z-index: 2; height: min(340px, 82%); width: 26px; border: 4px solid var(--wall); background: var(--on-bar); display: grid; place-content: center; justify-items: center; gap: 10px; font-size: 25px; font-weight: 700; }
+.dr { position: relative; z-index: 2; height: min(340px, 82%); width: 26px; border: 4px solid var(--wall); background: var(--bar2); display: grid; place-content: center; justify-items: center; gap: 10px; font-size: 25px; font-weight: 700; }
 .dr.l { justify-self: start; border-left: 0; border-radius: 0 10px 10px 0; }
 .dr.r { justify-self: end; border-right: 0; border-radius: 10px 0 0 10px; }
 .dr .ico, .dr span { display: none; }
@@ -551,7 +512,7 @@ html.locked, html.locked body { overflow: hidden; }
 .seats { display: flex; justify-content: space-between; gap: 8px; padding: 12px 22px; }
 .pme { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 15px; border-radius: 22px; border: 1.5px solid currentColor; background: none; color: inherit; font-size: 16.5px; font-weight: 700; }
 .pme .ico { display: none; }
-.pme[aria-pressed="true"] { border-color: var(--me); background: var(--me); color: #fff; padding-left: 11px; }
+.pme[aria-pressed="true"] { border-color: var(--deep); background: var(--deep); color: #fff; padding-left: 11px; }
 .pme[aria-pressed="true"] .ico { display: block; color: var(--door); }
 .nx { position: relative; list-style: none; margin: 0; padding: 0; }
 .nx:empty { display: none; }
@@ -566,7 +527,7 @@ html.locked, html.locked body { overflow: hidden; }
 .nx .dr1 .sl { right: 0; border-radius: 10px 0 0 10px; }
 .tripfull .acts4 { padding: 12px 26px 18px; border-top: 1px solid var(--rule); }
 /* the rider's own side opens next: the whole screen says so */
-.tripfull.warn { background: var(--alarm); color: #fff; }
+.tripfull.warn { --bar-ink: #fff; background: var(--alarm); color: #fff; }
 .tripfull.warn .k, .tripfull.warn .dirn, .tripfull.warn .dirn .c, .tripfull.warn .nx .t, .tripfull.warn .nx .d, .tripfull.warn .acts4 .t { color: #fff; }
 .tripfull.warn .nx li, .tripfull.warn .acts4 { border-color: rgba(255, 255, 255, .45); }
 .tripfull.warn .pillbtn { background: none; border-color: #fff; color: #fff; }
@@ -597,7 +558,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
 /* one thing on a screen (45판): on a phone the page turns between look-up, the route found, each train's doors, and help */
 .pagetop, .pback, .turns, .pfoot, .helpb { display: none; }
 @media (max-width: 999.98px) {
-  .pback { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; border-radius: 12px; }
+  .pback { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--bar-ink); border-radius: 12px; }
   .wrap { min-height: var(--vh, 100dvh); display: flex; flex-direction: column; overflow-x: clip; }   /* a screen sliding in must not widen the page: phones would zoom out */
   .lead { flex: 1; display: flex; flex-direction: column; position: relative; }
   .right { display: flex; flex-direction: column; }
@@ -632,7 +593,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   body.picked .mapbar { display: block; }
   body.picked .maphint { display: none; }
   #map-fold { display: none; }
-  .mapbar .reset { margin: 0; padding: 0 16px; height: 44px; border-radius: 22px; background: var(--float); border: 1.5px solid var(--float-line); text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+  .mapbar .reset { margin: 0; padding: 0 16px; height: 44px; border-radius: 22px; background: var(--panel); border: 1.5px solid var(--rule); text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
   body.mapfree #map { touch-action: none; }
   body.mapfree .maphint br, body.mapfree .maphint .two { display: none; }
   #pane-map .mapbox:not(.big) #map { position: absolute; inset: 0; }
@@ -666,7 +627,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .steps .hit { position: absolute; inset: 0 -16px; border: 0; background: none; }
   .pfoot { position: sticky; z-index: 5; bottom: 0; display: block; margin-top: auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 1px solid var(--rule); }
   body.riding .pfoot { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); padding-bottom: 12px; }
-  .pfoot button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid var(--cta-line); border-radius: 14px; background: var(--cta); color: var(--cta-ink); font-size: 18px; font-weight: 700; line-height: 1.3; text-align: left; }
+  .pfoot button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid transparent; border-radius: 14px; background: var(--deep); color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; text-align: left; }
   .pfoot button small { display: block; font-size: 14.5px; font-weight: 500; color: var(--on-bar); }
   .pfoot button .ico { margin-left: auto; }
   .pfoot.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
@@ -688,8 +649,8 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .frz { position: sticky; top: 0; z-index: 5; flex: none; background: var(--panel); }
   .frz .ride-head, .frz .lanes { position: relative; top: auto; }
   .turns { display: flex; gap: 8px; padding: 0 14px 10px; background: var(--bar); overflow-x: auto; scrollbar-width: none; }
-  .turns button { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--bar2); background: var(--bar2); color: #fff; font-size: 16px; font-weight: 700; }
-  .turns button[aria-current="true"] { background: var(--turn-on); color: var(--turn-on-ink); border-color: var(--turn-on-ink); }
+  .turns button { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--bar2); background: var(--bar2); color: var(--bar-ink); font-size: 16px; font-weight: 700; }
+  .turns button[aria-current="true"] { background: var(--deep); color: #fff; border-color: #fff; }
   /* few stops: the rows grow until the train fills the screen */
   article.turn .stops { flex: 1; display: flex; flex-direction: column; }
   article.turn .stops li.stop { flex: 1 0 auto; max-height: 250px; }
@@ -710,7 +671,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   body.riding article.turn .stops li:last-child { scroll-margin-bottom: 240px; }
 
   /* 4 help */
-  .pagetop { display: flex; align-items: center; gap: 4px; margin: 0 -18px 8px; padding: 6px 14px 6px 6px; min-height: 62px; position: sticky; top: 0; z-index: 5; background: var(--bar); color: #fff; font-size: 20px; }
+  .pagetop { display: flex; align-items: center; gap: 4px; margin: 0 -18px 8px; padding: 6px 14px 6px 6px; min-height: 62px; position: sticky; top: 0; z-index: 5; background: var(--bar); color: var(--bar-ink); font-size: 20px; }
 }
 /* too low for that (a phone held sideways, or a small one with the strip at its foot): only the line and the two sides stay */
 @media (max-width: 999.98px) and (max-height: 560px) { .frz { display: contents; } .frz .ride-head { position: sticky; top: 0; } .frz .lanes { position: sticky; top: 62px; } }
@@ -751,36 +712,86 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .notch.r { --from: 100%; }
   @keyframes slide { from { transform: translateX(var(--from, -100%)); } to { transform: none; } }
 }
+
+/* ---- 49판 '옛 2호선': the look a new visitor sees (html[data-skin="line2"]); the little train at the top changes to the pale sky above.
+   The old Line 2 cars: a cream body with a green band, a silver window frame, yellow lettering, a red destination sign. ---- */
+.skin { position: absolute; top: 10px; right: 60px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; border-radius: 10px; }
+@media (hover: hover) { .skin:hover { background: var(--bar2); } }
+html[lang="en"] .skin { right: 86px; }
+@media (max-width: 999.98px) { .skin { right: 122px; } html[lang="en"] .skin { right: 140px; } }
+@media (max-width: 359.98px) { html[lang="en"] .mark { font-size: 24px; line-height: 36px; } }
+.skin svg { display: block; }
+/* the button shows the look it changes to */
+.skin { --t1: #F4EFD8; --t2: #1F6B43; --t3: #DCE5E0; --t4: #F7D84A; }
+html[data-skin="line2"] .skin { --t1: #FDFEFF; --t2: #93CBFA; --t3: #EDF7FF; --t4: #44586D; }
+
+html[data-skin="line2"] {
+  --cream: #F4EFD8; --green: #1F6B43;
+  --ground: #E6E0C6; --panel: #FCF9EC; --ink: #1D2A22; --muted: #55604F; --rule: #E3DDC4;
+  --deep: #1F6B43; --acc: #F7D84A;
+  --bar: #1F6B43; --bar2: #2A7A50; --bar-ink: #FCF9EC; --bar-ink2: #DDE9D8; --on-bar: #D3E4D2; --bar-mid: #7FB295;
+  --wall: #D6CDA6;
+  --door: #F7D84A; --door-ink: #173F2A; --notch: #1F6B43;
+  --door-soft: #FFF5C4;
+  --door-gone: #E2E6D3; --gone-ink: #5B6656; --gone-edge: #E2E6D3;
+  --pill: #1F6B43; --pill-ink: #FBE479; --pill-edge: 0px;
+  --leaf: #1F6B43; --leaf-ink: #FCF9EC; --knob: #FCF9EC;
+  --win: #DDE5E1; --win-on: #FFFFFF; --win-ink: #1D2A22; --win-ph: #4F5C55; --win-line: #AEB8B3; --win-line-on: #F7D84A;
+  --warn: #A8323A; --alarm: #A8323A;
+  --btn-line: #7E8B7A; --opt-line: #1F6B43;
+}
+/* the front of the car: a green face in a cream frame, the two boxes behind one silver-framed windscreen */
+html[data-skin="line2"] .cab { background: var(--cream); padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 0; }
+html[data-skin="line2"] header.top { background: var(--green); border-radius: 26px 26px 0 0; }
+html[data-skin="line2"] .mark { color: var(--acc); }
+html[data-skin="line2"] .mark b { color: var(--cream); }
+html[data-skin="line2"] .lang { z-index: 0; font-size: 15.5px; }
+html[data-skin="line2"] #lang::before { content: ""; position: absolute; z-index: -1; inset: 6px 5px; border-radius: 5px; background: var(--alarm); box-shadow: inset 0 0 0 1.5px #7C1F27, 0 0 0 1.5px #17512F; }   /* the destination sign */
+html[data-skin="line2"] .lang:hover { background: none; }
+html[data-skin="line2"] .picks { padding: 0 10px; gap: 0; background: linear-gradient(var(--green) 0 116px, var(--cream) 116px 122px, var(--green) 122px); }
+html[data-skin="line2"] .pick, html[data-skin="line2"] #pick-to { background: none; border-radius: 0; padding: 12px 0 0; }
+html[data-skin="line2"] .pick .win { border-width: 4px; background: linear-gradient(155deg, #EAF0ED 0 34%, var(--win) 34% 62%, #E6EDEA 62%); }
+html[data-skin="line2"] .pick.active .win, html[data-skin="line2"] .pick:focus-within .win { background: var(--win-on); box-shadow: none; }
+html[data-skin="line2"] .pick .k { color: var(--muted); }
+html[data-skin="line2"] #pick-from .win { border-radius: 14px 3px 3px 6px; margin-right: 1px; }
+html[data-skin="line2"] #pick-to .win { border-radius: 3px 14px 6px 3px; margin-left: 1px; }
+/* head lamps */
+html[data-skin="line2"] .pick::after { bottom: 7px; left: 16px; right: auto; width: 28px; height: 32px; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #FFFFFF 0 3px, #FFF3B0 3.5px 6.5px, #9AA5A0 7px 8.5px, var(--cream) 9px); }
+html[data-skin="line2"] #pick-to::after { left: auto; right: 16px; }
+html[data-skin="line2"] .swap-s { border-color: var(--acc); background: var(--green); color: var(--acc); }
+html[data-skin="line2"] .swap-s:hover { background: var(--bar2); }
+html[data-skin="line2"] .go { width: 100%; margin: 0; border: solid var(--green); border-width: 0 10px 10px; }
+html[data-skin="line2"] .search > .optbar { padding: 12px 8px; }
+html[data-skin="line2"] .picks:has(~ .go:disabled) { padding-bottom: 6px; }
+html[data-skin="line2"] :is(.cab .opill, .srow button) { color: var(--ink); }
+html[data-skin="line2"] :is(.opill:hover, .opill[aria-expanded="true"], .srow button:hover) { background: #E9E2C4; }
+html[data-skin="line2"] :is(.saved, .srow + .srow) { border-color: #DDD5B4; }
+html[data-skin="line2"] .srow .open[aria-current="true"] { background: #E9E2C4; }
+html[data-skin="line2"] .srow .st { color: var(--green); }
+html[data-skin="line2"] :is(.srow .rc, .srow small, .srow .del, .srow .all, .srow .open .ico:last-child) { color: var(--muted); }
+html[data-skin="line2"] .srow .open .st:last-child { color: var(--green); }
+html[data-skin="line2"] :is(.lead, .mappane) { background: var(--cream); }
+html[data-skin="line2"] .cab :is(.opill, .srow button):focus-visible { outline-color: var(--focus); }
+/* along the side: the green band runs up to the front at a slant, with a cream line under it */
+html[data-skin="line2"] :is(.rtop, .ride-head, .pagetop) { background: linear-gradient(118deg, var(--green) 0 calc(100% - 84px), #185536 calc(100% - 84px)); box-shadow: inset 0 -5px var(--cream), inset 0 -7px #185536; }
+html[data-skin="line2"] .rtop { padding-bottom: 20px; }
+html[data-skin="line2"] .turns { box-shadow: none; }
+/* times on number plates, doors with square corners */
+html[data-skin="line2"] .tchip { border-radius: 6px; }
+html[data-skin="line2"] .cl .pill { border-radius: 0 5px 5px 0; }
+html[data-skin="line2"] .cr .pill { border-radius: 5px 0 0 5px; }
+html[data-skin="line2"] :is(.guide, .pfoot button) { border-radius: 9px; }
+html[data-skin="line2"] .stop.next .pill { box-shadow: inset 0 0 0 2px var(--green); }
+html[data-skin="line2"] .dr:not(.on) { background: #EAE4C8; }
+html[data-skin="line2"] .tripbar .x { background: var(--panel); color: var(--ink); }
+@media (max-width: 999.98px) {
+  html[data-skin="line2"] :is(.srow, .srow + .srow) { background: #EAE4C8; border-color: #DDD5B4; }
+  html[data-skin="line2"] .srow .open[aria-current="true"] { background: none; }
+  html[data-skin="line2"] .srow:has([aria-current="true"]) { border-color: var(--green); }
+  html[data-skin="line2"] .saved { padding: 0 8px 12px; }
+}
 </style>
-<script>
-// A browser's forced dark (Samsung Internet's dark mode, Chrome's auto dark) repaints this light page in its own greys
-// even when the page has dark colours, because the browser does not tell the page that dark is wanted.
-// Chromium gives itself away: under forced dark, the system background colour of a light-scheme element turns dark.
-// Then the page switches to its own dark colours. Runs before the page is drawn, and again when the rider comes back to it
-// (the setting may have changed meanwhile). Where this is not detected the forced dark still reads well (see map.part.css).
-(function () {
-  var root = document.documentElement;
-  function forcedDark() {
-    try {
-      if (window.matchMedia && matchMedia('(forced-colors: active)').matches) return false;
-      var probe = document.createElement('div');
-      probe.style.cssText = 'position:absolute;width:0;height:0;color-scheme:light;background-color:Canvas';
-      root.appendChild(probe);
-      var bg = getComputedStyle(probe).backgroundColor;
-      probe.remove();
-      // only an opaque rgb() answer counts: a browser without the Canvas keyword leaves it transparent
-      var m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(bg);
-      return !!m && +m[1] + +m[2] + +m[3] < 200;
-    } catch (e) { return false; }
-  }
-  function sync() {
-    if (forcedDark()) root.setAttribute('data-theme', 'dark');
-    else root.removeAttribute('data-theme');
-  }
-  sync();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
-  window.addEventListener('pageshow', sync);
-})();
+<script>(function () { var k = null; try { k = localStorage.getItem('eonumun.skin'); } catch (e) {} if (k !== 'sky') document.documentElement.dataset.skin = 'line2'; })();   // before the page is drawn: the old Line 2 cars unless the rider picked the pale sky
 </script>
 
 </head>
@@ -791,6 +802,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   <header class="top">
     <div class="mark" data-en="Jjangbak<b>i</b>">Jjangbak<b>i</b></div>
     <div class="tag" data-en="See which doors open at every stop, and ride on the side that opens least">See which doors open at every stop, and ride on the side that opens least</div>
+    <button type="button" class="skin" id="skin"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true" focusable="false"><rect x="2" y="1" width="24" height="25" rx="6" fill="var(--t1)" stroke="var(--ink)" stroke-width="1.6"/><path d="M4.500 8a4.500 4.500 0 0 1 4.500-4.500h10A4.500 4.500 0 0 1 23.500 8v15.500h-19z" fill="var(--t2)"/><rect x="6.500" y="7" width="15" height="7.500" rx="1.500" fill="var(--t3)"/><circle cx="8.500" cy="19.500" r="2" fill="var(--t4)"/><circle cx="19.500" cy="19.500" r="2" fill="var(--t4)"/><path d="M7 29l2-3M21 29l-2-3" stroke="var(--ink)" stroke-width="1.600" stroke-linecap="round"/></svg></button>
     <button type="button" class="lang helpb" id="help-open" data-en="Help">Help</button>
     <a class="lang" id="lang" href="../" hreflang="ko" lang="ko" aria-label="한국어로 보기" data-en="한국어" data-en-aria="한국어로 보기">한국어</a>
   </header>
@@ -872,19 +884,20 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
     <div class="pagetop"><button type="button" class="pback" id="help-back" aria-label="Back" data-en-aria="Back"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><b data-en="Help">Help</b></div>
     <h3 data-en="How to read it">How to read it</h3>
     <ul>
-      <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.</li>
+      <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the side with a coloured door opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">The screen is the train: its left edge is the left doors, its right edge the right doors, and the side with a coloured door opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.</li>
       <li data-en="The &#x27;quiet side&#x27; is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.">The 'quiet side' is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.</li>
       <li data-en="The time buttons are the next trains from your start station. Tap one to see the trip on that train. &#x27;Same arrival&#x27; means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.">The time buttons are the next trains from your start station. Tap one to see the trip on that train. 'Same arrival' means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.</li>
       <li data-en="Pick your train and tap &#x27;Start ride guide&#x27; once you are on it. From then on a bar at the foot of the screen shows the next stop and its doors; tap it for a full screen. After a change you are asked again. If your train is no longer listed, pick it under &#x27;Already on board?&#x27;, and if it runs behind, tap &#x27;1 min late&#x27;.&lt;span id=&quot;app-buzz&quot;&gt;&lt;/span&gt;">Pick your train and tap 'Start ride guide' once you are on it. From then on a bar at the foot of the screen shows the next stop and its doors; tap it for a full screen. After a change you are asked again. If your train is no longer listed, pick it under 'Already on board?', and if it runs behind, tap '1 min late'.<span id="app-buzz"></span></li>
       <li data-en="&#x27;Waits ~5 min for an express&#x27; means the train stands at that station while a faster one goes by.">'Waits ~5 min for an express' means the train stands at that station while a faster one goes by.</li>
       <li data-en="&#x27;3-2&#x27; next to a line badge is the car and door to get off at for the quickest change to that line (car 3, door 2). When it depends on direction both are shown. The change you make on this route is outlined.">'3-2' next to a line badge is the car and door to get off at for the quickest change to that line (car 3, door 2). When it depends on direction both are shown. The change you make on this route is outlined.</li>
       <li data-en="Tap the star next to a route to save it. Saved and recent routes open from the top of the page and stay on this device.">Tap the star next to a route to save it. Saved and recent routes open from the top of the page and stay on this device.</li>
-      <li data-en="Tap a yellow door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Other devices and other riders do not see it.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">Tap a yellow door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. <span id="fix-note">Other devices and other riders do not see it.</span> <span class="fixcount" id="fixcount"></span></li>
+      <li data-en="Tap a coloured door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. &lt;span id=&quot;fix-note&quot;&gt;Other devices and other riders do not see it.&lt;/span&gt; &lt;span class=&quot;fixcount&quot; id=&quot;fixcount&quot;&gt;&lt;/span&gt;">Tap a coloured door in the list to correct it to the side that actually opened, or to see where its value comes from. Your fix applies on this device right away. <span id="fix-note">Other devices and other riders do not see it.</span> <span class="fixcount" id="fixcount"></span></li>
+      <li data-en="Tap the little train at the top to change the look: Old Line 2 or Pale Sky.">Tap the little train at the top to change the look: Old Line 2 or Pale Sky.</li>
       <li data-en="Tap a station name (dotted underline) to see where the name comes from.">Tap a station name (dotted underline) to see where the name comes from.</li>
     </ul>
     <h3 data-en="Data and limits">Data and limits</h3>
     <ul>
-      <li data-en="Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the yellow door in the list to fix it.">Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the yellow door in the list to fix it.</li>
+      <li data-en="Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the coloured door in the list to fix it.">Door sides are computed from public data and may be wrong. If a door opens on the other side, tap the coloured door in the list to fix it.</li>
       <li data-en="Times follow the timetable. Delays and extra trains are not reflected.">Times follow the timetable. Delays and extra trains are not reflected.</li>
     </ul>
     <details>
@@ -1708,7 +1721,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         : c <= 2 ? tr(`중간 ${n}역 가운데 ${where.join(', ')}에서만 열려요`, `Open only at ${where.join(' and ')}, of ${n} stops`)
         : tr(`중간 ${n}역에서 ${c}번만 열려요`, `Open ${times(c)} at ${n} stops`) };
   }
-  // the train from above: every stop is a yellow notch in the wall on the side that opens, the first stop at the foot
+  // the train from above: every stop is a notch in the wall on the side that opens, the first stop at the foot
   function carHero(d, ri) {
     const box = el('div', 'hero'), n = d.stops.length, H = n < 3 ? 250 : Math.max(350, Math.min(584, 84 + (n - 1) * 29)), t = standText(d);
     box.style.setProperty('--h', H + 'px'); box.dataset.ride = ri;
@@ -1950,8 +1963,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         out.append(x);
       }
     }
-    fit(h2, EN ? [24, 21, 19, 17] : [29, 26, 23, 20, 18]);
-    for (const v of out.querySelectorAll('.hmid .v')) fit(v, EN ? [44, 38, 33, 28] : [58, 50, 44, 38, 32]);
+    fitNames();
     if (mapApi) mapApi.showRoute(rides);
     if (refocus) { const b = out.querySelector(refocus); refocus = null; if (b) b.focus({ preventScroll: true }); }
   }
@@ -2451,6 +2463,13 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     $('tripfull').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') bigScreen(false); });
     return u;
   }
+  // the route's name and the seat, as large as they fit; measured again when the web fonts come in
+  function fitNames() {
+    const h2 = $('result').querySelector('.title h2'); if (!h2) return;
+    fit(h2, EN ? [24, 21, 19, 17] : [29, 26, 23, 20, 18]);
+    for (const v of $('result').querySelectorAll('.hmid .v')) fit(v, EN ? [44, 38, 33, 28] : [58, 50, 44, 38, 32]);
+  }
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { fitNames(); if (trip) tick(true); });
   // text as large as it fits its box (two lines at most)
   function fit(e, sizes) {
     // words stay whole: "Jongno 5(o)-ga" must not break at its hyphen
@@ -2772,6 +2791,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     else if (k > DEPTH[page] && current) showPage(history.state.help ? 'help' : k === 3 ? 'doors' : 'route', null, false);
   }
   $('help-open').addEventListener('click', () => goPage('help'));
+  // the look: the old Line 2 cars or a pale sky. The button is a little train in the colours of the other one
+  const skinOf = () => document.documentElement.dataset.skin === 'line2';
+  function skinLabel() {
+    const t = skinOf() ? tr("화면 모양을 '구름 하늘'로 바꾸기", 'Change the look to Pale Sky') : tr("화면 모양을 '옛 2호선'으로 바꾸기", 'Change the look to Old Line 2');
+    $('skin').setAttribute('aria-label', t); $('skin').title = t;
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = skinOf() ? '#F4EFD8' : '#E6ECF3';
+  }
+  $('skin').addEventListener('click', () => {
+    if (skinOf()) delete document.documentElement.dataset.skin; else document.documentElement.dataset.skin = 'line2';
+    store.set('eonumun.skin', skinOf() ? 'line2' : 'sky'); skinLabel();
+  });
+  skinLabel();
   $('help-back').addEventListener('click', pageBack);
   window.addEventListener('resize', () => { const was = flatSeen; setVh(); if (!was && flatSeen) tick(true); });
   narrow.addEventListener('change', () => { if (paged()) document.body.dataset.page = page; else delete document.body.dataset.page; if (current) render(); drawSaved(); setVh(); });
@@ -3047,13 +3078,13 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     // user-space units: a bounding-box gradient paints nothing on a straight line or a single dot, whose box has no height
     const defs = mk('defs', {}, svg), paints = new Map();
     const solid = (id, stop) => { const g = mk('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1, y2: 0 }, defs); for (const o of [0, 1]) mk('stop', { offset: o, ...stop }, g); };
-    solid('pb-map', { class: 'pbm' }); solid('pb-panel', { class: 'pbp' });
+    solid('pb-map', { class: 'pbm' });
 
     // ---- outlines that survive Samsung Internet's dark mode (v30, checked on the rider's phone 2026-11-10) ----
     // It turns dark letters light but keeps a light outline light, flat or gradient, so a painted outline blurred the names.
     // Station names: the outline colour is worked out inside a filter from the letters as painted, after the browser has
     // recoloured them: dark letters get the light map ground, light letters a dark one (#1D1E1F is the ground Samsung's and
-    // Chrome's dark modes give #FBFCFD; the page's own dark uses its own ground). The 13th test on the phone.
+    // Chrome's dark modes give #FBFCFD). The 13th test on the phone.
     const frac = (hex) => [1, 3, 5].map(i => (parseInt(hex.substr(i, 2), 16) / 255).toFixed(3));
     const halos = [];
     const haloOf = (id, light, dark) => {
@@ -3066,7 +3097,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       ['R', 'G', 'B'].forEach((c, i) => mk('feFunc' + c, { type: 'discrete', tableValues: L[i] + ' ' + D[i] }, t));
       const m = mk('feMerge', {}, f); mk('feMergeNode', {}, m); mk('feMergeNode', { in: 'SourceGraphic' }, m);
     };
-    haloOf('halo-l', '#FBFCFD', '#1D1E1F'); haloOf('halo-d', '#FBFCFD', '#111A21');
+    haloOf('halo-l', '#FBFCFD', '#1D1E1F');
     // Start/end pins: their outline (and the start pin's face) is cut out of the map below them, so the map box's own
     // background shows there in whatever colour a dark mode gives it (the 11th test). Names are not cut this way: a second
     // copy of every name made each frame of a pan half as slow again.
