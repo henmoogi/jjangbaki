@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"짱박이","alternateName":["Jjangbaki","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/","description":"수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
 <script>
-window.JJ_SITE = { lang: 'ko', root: '', v: '03a1e6bb2706', tt: '7de87392cd86' };
+window.JJ_SITE = { lang: 'ko', root: '', v: 'a476d8f6b1c6', tt: '7de87392cd86' };
 (function () {
   var v = null;
   try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
@@ -391,6 +391,12 @@ html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; fon
 .aboard .pillbtn { padding: 0 4px; }
 .aboard .kind { font-size: 14px; color: var(--muted); }
 .flowhint { font-size: 15px; color: var(--muted); }
+/* starts the guide on board for the train picked: beside the doors on a phone, under the trains on a wide screen */
+.guide { display: grid; justify-items: center; align-content: center; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 14px; background: var(--door); color: var(--door-ink); font-size: 18px; font-weight: 700; line-height: 1.25; text-align: center; }
+.guide small { font-size: 14.5px; font-weight: 500; }
+.acts4 .pillbtn.yes { background: var(--door); color: var(--door-ink); border-color: transparent; }
+.feel { border: 0; background: none; color: var(--ink); padding: 6px 4px; margin: -6px 0; font: inherit; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.acts4 .pillbtn:has(.ico) { display: inline-flex; align-items: center; gap: 5px; }
 .acts4 { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
 .acts4 .pillbtn { padding: 0 12px; }
 .acts4 .t { flex: 1 1 100%; font-size: 15px; line-height: 1.4; color: var(--muted); }
@@ -648,6 +654,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   #tripsay { position: fixed; top: 0; left: 0; }   /* at the end of the page it made it a pixel too tall */
   .flowhint { display: none; }
   body.riding .summary .hero { min-height: 270px; }
+  body.riding .summary .hero :is(.k, .s2, .here) { display: none; }   /* on board the picture is lower: my side must not cover the side to board */
   body.riding .summary .pfoot { position: static; }
   .steps { padding: 6px 16px; flex: 1; display: flex; flex-direction: column; }
   .steps li { padding: 0; flex: 1; max-height: 150px; }
@@ -670,6 +677,10 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .pfoot button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid var(--cta-line); border-radius: 14px; background: var(--cta); color: var(--cta-ink); font-size: 18px; font-weight: 700; line-height: 1.3; text-align: left; }
   .pfoot button small { display: block; font-size: 14.5px; font-weight: 500; color: var(--on-bar); }
   .pfoot button .ico { margin-left: auto; }
+  .pfoot.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
+  .pfoot.two > button:first-child { justify-content: center; text-align: center; padding-inline: 8px; }
+  .pfoot.two .guide { display: grid; gap: 0; border: 0; background: var(--door); color: var(--door-ink); text-align: center; padding: 6px 8px; }
+  .pfoot.two .guide small { font-size: 14.5px; color: inherit; }
   .pfoot.home button { justify-content: center; background: var(--panel); color: var(--ink); border-color: var(--btn-line); }
   .pfoot.home button .ico { margin: 0; }
   body.riding .pfoot.home { display: none; }   /* on board the strip at the foot takes this place */
@@ -681,6 +692,9 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .ride-head .dir { min-width: 0; line-height: 1.25; }
   .ride-head .n { white-space: nowrap; }
   .lanes { top: 62px; }
+  /* everything above the first station stays put, and only the stations move (as rows frozen in a sheet) */
+  .frz { position: sticky; top: 0; z-index: 5; flex: none; background: var(--panel); }
+  .frz .ride-head, .frz .lanes { position: relative; top: auto; }
   .turns { display: flex; gap: 8px; padding: 0 14px 10px; background: var(--bar); overflow-x: auto; scrollbar-width: none; }
   .turns button { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--bar2); background: var(--bar2); color: #fff; font-size: 16px; font-weight: 700; }
   .turns button[aria-current="true"] { background: var(--turn-on); color: var(--turn-on-ink); border-color: var(--turn-on-ink); }
@@ -706,6 +720,9 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   /* 4 help */
   .pagetop { display: flex; align-items: center; gap: 4px; margin: 0 -18px 8px; padding: 6px 14px 6px 6px; min-height: 62px; position: sticky; top: 0; z-index: 5; background: var(--bar); color: #fff; font-size: 20px; }
 }
+/* too low for that (a phone held sideways, or a small one with the strip at its foot): only the line and the two sides stay */
+@media (max-width: 999.98px) and (max-height: 560px) { .frz { display: contents; } .frz .ride-head { position: sticky; top: 0; } .frz .lanes { position: sticky; top: 62px; } }
+@media (max-width: 999.98px) and (max-height: 700px) { body.riding .frz { display: contents; } body.riding .frz .ride-head { position: sticky; top: 0; } body.riding .frz .lanes { position: sticky; top: 62px; } }
 @media (max-width: 359px) { .steps .lb { grid-row: 1 / 3; align-self: center; } }   /* the count of stops is left out there */
 @supports (overflow-x: clip) { @media (max-width: 999.98px) and (prefers-reduced-motion: no-preference) {
   .pgin { animation: pgin .2s ease-out; }
@@ -878,7 +895,7 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
       <li data-en="The screen is the train: its left edge is the left doors, its right edge the right doors, and the yellow side opens. Hold your phone facing the way the train goes. The top of the screen points ahead, so read upward from your start station at the bottom.">화면이 곧 열차예요. 화면 왼쪽 끝이 왼쪽 문, 오른쪽 끝이 오른쪽 문이고, 노란 쪽이 열려요. 앞을 보고 휴대폰을 들면 화면 위쪽이 열차가 가는 쪽이라, 맨 아래 출발역에서 위로 올라가며 읽어요.</li>
       <li data-en="The &#x27;quiet side&#x27; is the side whose doors open least at the stops in between. Stand by those doors and fewer people push past you.">'짱박 자리'는 중간 역에서 덜 열리는 쪽이에요. 그쪽 문 앞에 서면 덜 밀려요.</li>
       <li data-en="The time buttons are the next trains from your start station. Tap one to see the trip on that train. &#x27;Same arrival&#x27; means leaving later gets you there at the same time. Change the time or day to look up another train; Saturdays and public holidays use the holiday timetable.">시각 단추는 출발역에서 탈 수 있는 다음 열차예요. 누르면 그 열차로 바꿔 보여 줘요. '도착 같음'은 늦게 타도 도착 시각이 같다는 뜻이에요. 출발 시각과 요일을 바꾸면 그때 탈 열차를 찾고, 토요일과 공휴일은 휴일 시간표를 써요.</li>
-      <li data-en="Looking up a train for now? When it leaves, a bar at the foot of the screen shows the next stop and its doors. Tap it for a full screen. Already on board? Pick your train there. If the train runs behind, tap &#x27;1 min late&#x27;.">'지금' 탈 열차를 보고 있으면, 열차가 떠날 때 화면 아래에 다음 역과 열리는 문이 떠요. 누르면 크게 보여요. 벌써 탔으면 '이미 탔다면'에서 고르고, 열차가 늦으면 '1분 늦게'로 맞춰 주세요.</li>
+      <li data-en="Pick your train and tap &#x27;Start ride guide&#x27; once you are on it. From then on a bar at the foot of the screen shows the next stop and its doors; tap it for a full screen. After a change you are asked again. If your train is no longer listed, pick it under &#x27;Already on board?&#x27;, and if it runs behind, tap &#x27;1 min late&#x27;.&lt;span id=&quot;app-buzz&quot;&gt;&lt;/span&gt;">열차에 타면 시각을 고르고 '승하차 안내 시작'을 눌러 주세요. 그때부터 화면 아래에 다음 역과 열리는 문이 뜨고, 누르면 크게 보여요. 갈아타면 다시 물어봐요. 떠난 지 좀 된 열차는 '이미 탔다면'에서 고르고, 열차가 늦으면 '1분 늦게'로 맞춰 주세요.<span id="app-buzz"></span></li>
       <li data-en="&#x27;Waits ~5 min for an express&#x27; means the train stands at that station while a faster one goes by.">'급행 먼저 보냄'은 더 빠른 열차를 먼저 보내려고 그 역에 오래 서 있다는 뜻이에요.</li>
       <li data-en="&#x27;3-2&#x27; next to a line badge is the car and door to get off at for the quickest change to that line (car 3, door 2). When it depends on direction both are shown. The change you make on this route is outlined.">노선 배지 옆 '3-2'는 그 노선으로 빨리 갈아타려면 내릴 칸과 문(3번째 칸 2번 문)이에요. 방향에 따라 다르면 둘 다 적고, 이번에 갈아탈 곳은 테두리로 표시해요.</li>
       <li data-en="Tap the star next to a route to save it. Saved and recent routes open from the top of the page and stay on this device.">길 이름 옆 별을 누르면 저장돼요. 저장한 길과 최근에 찾은 길은 맨 위에서 바로 열 수 있고, 이 기기에만 남아요.</li>
@@ -1370,6 +1387,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     person: 'M12 9.700a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400zM5.500 20.500c.3-5 2.800-8 6.500-8s6.200 3 6.500 8z', clock: 'M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 7v5.300l3.500 2',
     find: 'M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.700 15.700 20.500 20.500', go: 'M9 5l7 7-7 7', x: 'M6 6l12 12M18 6 6 18', back: 'M15 5l-7 7 7 7',
     home: 'M4 11.500 12 4.500l8 7M6.500 10v9.500h11V10',
+    bell: 'M8.500 4.500h7a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM4.500 8.500v7M19.500 8.500v7M2 10.500v3M22 10.500v3',
   };
   function icon(name, size) {
     const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), d = ICON[name], fill = d[0] === '*';
@@ -1558,7 +1576,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     else { let [h, m] = v.split(':').map(Number); if (h < 3) h += 24; when.now = false; when.T = (h * 60 + m) * 2; }
     unpin(); syncWhen(); if (current) render();
   });
-  $('when-now').addEventListener('click', () => { when.now = true; when.dayAuto = true; autoTrip = true; unpin(); syncWhen(); if (current) render(); });
+  $('when-now').addEventListener('click', () => { when.now = true; when.dayAuto = true; unpin(); syncWhen(); if (current) render(); });
   for (const v of ['8', '9']) $('day-' + v).addEventListener('click', () => { when.day = v; when.dayAuto = false; unpin(); syncWhen(); if (current) render(); });
   // back on the page after a while: 'now' has moved on, and the train picked may have left with the rider on it
   document.addEventListener('visibilitychange', () => {
@@ -1613,7 +1631,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     syncPicks();
     current = { from, to };
     openEditor = null;
-    autoTrip = true; shown = null;
+    shown = null;
     unpin();
     store.set('eonumun.last', JSON.stringify({ from, to, few }));
     if (booted && mapApi) mapApi.routeAsked();
@@ -1823,7 +1841,6 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   function draw(out) {
     out.textContent = '';
-    const was = shown;
     shown = null; tripLine = null;
     $('go').disabled = true;
     if (trip) trip.view = null;   // worked out again: a door may have been corrected
@@ -1858,9 +1875,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const c = clockNow(), g0 = plan.legs[0];
       if (when.now && when.day === c.day) {
         // only a train seen before it left: one leaving as the rider looks it up may be gone without them
-        if (g0.best && (c.now < g0.best.dep || was && was.dep === g0.best.dep)) shown = { iso: c.iso, dep: g0.best.dep, until: plan.done && !plan.est ? plan.arrive : g0.best.arr };
+        if (g0.best) shown = { iso: c.iso, dep: g0.best.dep };
         left = laterJourneys(tts, rides, c.now - 2 * Math.min(60, Math.max(10, rideMin[0])), walk, rideMin, 0, c.now)
-          .filter(p => p.legs[0].best.dep <= c.now && p.legs[0].best.arr > c.now).slice(-3);
+          .filter(p => p.legs[0].best.dep <= c.now && p.legs[0].best.arr > c.now && !(g0.best && p.legs[0].best.dep === g0.best.dep)).slice(-3);   // the train shown has a button of its own
       }
       putTrains(route, rides, plan.legs, tts);
     }
@@ -1898,9 +1915,12 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     if (left.length) under.append(leftTrains(left, rides[0].line));
     if (!mine && rides.length > 1) under.append(el('div', 'flowhint', tr('맨 아래 출발역에서 위로 올라가며 읽어요. 처음 탈 열차가 맨 아래예요.', 'Read upward from your start station at the bottom. Your first train is the lowest one.')));
     sum.append(under);
-    const foot = el('div', 'pfoot'), fb = el('button'); fb.type = 'button';
-    fb.append(tr('역마다 열리는 문 보기', 'Doors at every stop'), icon('go', 22)); fb.addEventListener('click', () => goPage('doors', 0));
-    foot.append(fb); sum.append(foot);
+    // the guide on board starts when the rider says so (47판): for the train picked above, until two minutes after it left
+    const g1 = !mine && when.now && when.day === clockNow().day && plan && plan.legs[0].best, start = g1 && g1.dep > clockNow().now - 4 ? guideButton(g1.dep) : null;
+    const foot = el('div', 'pfoot' + (start ? ' two' : '')), fb = el('button'); fb.type = 'button';
+    if (start) fb.append(tr('역마다 문 보기', 'Every stop')); else fb.append(tr('역마다 문 보기', 'Doors at every stop'), icon('go', 22));
+    fb.addEventListener('click', () => goPage('doors', 0));
+    foot.append(fb); if (start) { if (paged()) foot.append(start); else under.insertBefore(start, under.querySelector('.aboard')); } sum.append(foot);
     out.append(sum);
     // the answer in one line, right under the doors
     const ans = $('go-ans'), t0 = standText(rides[0]);
@@ -1926,6 +1946,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
           rides.forEach((q, k) => { const b = el('button', null, `${k + 1}. ${LINE[q.line].name}`); b.type = 'button'; if (k === i) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => goPage('doors', k)); turns.append(b); });
           head.after(turns);
         }
+        const frz = el('div', 'frz'); frz.append(...[...card.children].filter(x => !x.matches('.hero, .stops'))); card.prepend(frz);
         if (nextFoot) { card.append(nextFoot); nextFoot = null; }
         else {   // the last train: nothing further to turn to, so back to the first screen
           const foot1 = el('div', 'pfoot home'), b = el('button'); b.type = 'button'; b.append(icon('home', 22), tr('처음 화면으로', 'Back to the start'));
@@ -1987,7 +2008,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       if (k) b.append(el('span', 'kind ' + k, kindWord(L0, k)));
       if (f) b.append(el('span', 'flag' + (f.warn ? ' warn' : ''), f.t));
       b.setAttribute('aria-label', tr(`${dep} 출발${k ? ' ' + kindWord(L0, k) : ''}, ${p.done ? arr + ' 도착' : '환승 끊김'}`, `leave ${dep}${k ? ' ' + kindWord(L0, k).toLowerCase() : ''}, ${p.done ? 'arrive ' + arr : 'misses a change'}`) + (f && p.done ? `, ${f.t}` : ''));
-      b.addEventListener('click', () => { autoTrip = true; pinDep = i === best ? null : depOf(p); refocus = `[data-k="t${i}"]`; render(); });
+      b.addEventListener('click', () => { pinDep = i === best ? null : depOf(p); refocus = `[data-k="t${i}"]`; render(); });
       box.append(b);
     }
     if (trains.length > vis) {
@@ -2161,16 +2182,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     return card;
   }
 
-  // ---- on board (41판): once the picked train has left, the next stop's doors stay in view until the rider gets off ----
+  // ---- on board (41판): once the rider says which train they are on, the next stop's doors stay in view until they get off ----
+  // Until 46판 this started by itself when the train shown left. A train may be missed, so the rider is asked, for every
+  // train of the route (47판, trip.on).
   // A bar at the foot of the screen, which opens into a full screen. It goes by the timetable; the rider can say the train
   // runs late. The trip is kept on this device, so it goes on when the page is opened again, and it stays up while the
   // rider looks at another route.
   // trip: { from, to, few, day, iso, dep: when the first train left (timetable), late: [half-minutes behind, per ride],
-  //         after: [take a train from this time on, per change], seat: [side changed by the rider, per ride], big, until }
+  //         after: [take a train from this time on, per change], seat: [side changed by the rider, per ride], big, until,
+  //         on: [the rider is on the train of this ride] }
   const TRIP_KEY = 'eonumun.ride', TRIP_TAIL = 4;   // half-minutes the arrival stays up: a late rider can still say so
   let trip = null;
-  let autoTrip = true;     // start a trip when the train shown leaves (not again after the rider closed one)
-  let shown = null;        // the train shown for 'now': { iso, dep, until }
+  let shown = null;        // the train shown for 'now': { iso, dep }
   let tripLine = null;     // the trip's buttons in the summary (see tripActs)
   let tripKey = '', tripSaid = '', tripUi = null, tripFlat = false;
   const tripShown = () => !!trip && !!current && when.now && when.day === trip.day && few === trip.few && current.from === trip.from && current.to === trip.to;
@@ -2179,17 +2202,18 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     try {
       const t = JSON.parse(store.get(TRIP_KEY) || 'null'), c = clockNow();
       if (t && t.iso === c.iso && c.now < t.until + TRIP_TAIL && R.stationLines.has(t.from) && R.stationLines.has(t.to)
-        && [t.late, t.after, t.seat].every(Array.isArray)) trip = t;
+        && [t.late, t.after, t.seat].every(Array.isArray)) { trip = t; if (!Array.isArray(t.on)) t.on = [true]; }
     } catch (e) {}
   }
   function startTrip(dep) {
-    trip = { from: current.from, to: current.to, few, day: when.day, iso: clockNow().iso, dep, late: [], after: [], seat: [], big: false, until: dep + 60 };
+    trip = { from: current.from, to: current.to, few, day: when.day, iso: clockNow().iso, dep, late: [], after: [], seat: [], on: [true], big: false, until: dep + 60 };
+    if (APP) { bell = { ...trip }; bellSent = bellWas = ''; saveBell(); }   // the rider said so: the alerts start with it
     unpin(); saveTrip(); syncWhen(); render();
   }
   function endTrip() {
     if (trip.big) bigScreen(false);
     const was = tripShown();
-    trip = null; autoTrip = false;
+    trip = null; bellOff();
     saveTrip(); syncWhen();
     if (was) render(); else tick(true);
   }
@@ -2197,25 +2221,30 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // null while a timetable is still on its way.
   function tripView() {
     if (trip.view) return trip.view;
-    const route = R.search(trip.from, trip.to, { fewTransfers: trip.few }), rides = route && ridesOf(route), a = route && planArgs(rides, trip.day);
+    const v = viewOf(trip);
+    if (v === false) { trip = null; saveTrip(); }   // kept from an older timetable: that train is no longer there
+    if (!v) return null;
+    const until = v.seq[v.seq.length - 1].t;
+    if (trip.until !== until) { trip.until = until; saveTrip(); }
+    return trip.view = v;
+  }
+  function viewOf(x) {   // x: a trip, or one that has not left yet. false: no such train
+    const route = R.search(x.from, x.to, { fewTransfers: x.few }), rides = route && ridesOf(route), a = route && planArgs(rides, x.day);
     if (route && !a) return null;
-    const plan = route && planJourney(a.tts, rides, trip.dep, a.walk, a.rideMin, true, trip), g0 = plan && plan.legs[0];
-    // kept from an older timetable: that train is no longer there
-    if (!g0 || !g0.best || g0.best.dep - (trip.late[0] || 0) !== trip.dep) { trip = null; saveTrip(); return null; }
+    const plan = route && planJourney(a.tts, rides, x.dep, a.walk, a.rideMin, true, x), g0 = plan && plan.legs[0];
+    if (!g0 || !g0.best || g0.best.dep - (x.late[0] || 0) !== x.dep) return false;
     putTrains(route, rides, plan.legs, a.tts);
     const seq = [];
     for (let i = 0; i < rides.length; i++) {
       const d = rides[i], last = d.stops.length - 1;
-      d.late = trip.late[i] || 0; d.aboard = !i;
+      d.late = x.late[i] || 0; d.aboard = !i;
       if (!d.leg || !d.leg.best) break;   // no timetable (or no more trains) from here on: nothing to follow
       d.stops.forEach((s, j) => { if (!s.pass && s.clock != null) seq.push({ i, j, d, s, t: s.clock, in: s.clock - (s.hold ? s.hold.half : 0), board: !j, last: j === last }); });
     }
-    const until = seq[seq.length - 1].t;
-    if (trip.until !== until) { trip.until = until; saveTrip(); }
-    return trip.view = { rides, plan, seq, tts: a.tts };
+    return { rides, plan, seq, tts: a.tts };
   }
   // where the rider stands: the quiet side, or where both are alike the side they came in by, unless they moved
-  const seatOf = (d, i) => trip.seat[i] || (d.stand === 'L' || d.stand === 'R' ? d.stand : d.board);
+  const seatOf = (d, i, x = trip) => x.seat[i] || (d.stand === 'L' || d.stand === 'R' ? d.stand : d.board);
   const lineWord = (d) => `${LINE[d.line].name} ${dirText(d)}`;
 
   // k: what and when, n: the name, m and s: what it means for the rider
@@ -2223,6 +2252,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     // standing: held at the station for a faster train, doors open
     const { d, s } = e, seat = seatOf(d, e.i), standing = !e.board && !!s.hold && now >= e.in, next = v.rides[e.i + 1];
     const min = Math.floor((standing || e.board ? e.t : e.in) / 2) - Math.floor(now / 2);
+    if (e.held) return { k: tr(`갈아타는 중 · ${hm(e.t)} 떠남`, `Changing · left ${hm(e.t)}`), n: lineWord(d), m: tr(`${hm(e.t)} 열차에 탔나요?`, `Are you on the ${hm(e.t)}?`), s: tr("탔으면 '안내 시작'", "On it? Tap 'Start'"), both: true };
     if (e.board) {
       const go = min < 1 ? tr('곧 떠나요', 'leaving now') : tr(`${min}분 뒤 떠나요`, `leaves in ${min} min`);
       return { k: e.i ? tr(`갈아타는 중 · ${go}`, `Changing · ${go}`) : tr(`타는 역 · ${go}`, `On board · ${go}`), n: e.i ? lineWord(d) : nameOf(s.name),
@@ -2247,6 +2277,102 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     return w;
   }
 
+  // ---- the bell: only in the phone app (안드로이드앱/), which can buzz with the screen off ----
+  // The page works out when to buzz and what to say; the app keeps the time (window.JJ_APP, made by shell.js there).
+  // A trip starts, and goes on after a change, only when the rider says they are on the train (trip.on): trains get missed,
+  // above all at a change. After a change the app's notice asks, or the button on the page.
+  // bell: the alerts of the trip are on.
+  const APP = window.JJ_APP || null, BELL_KEY = 'eonumun.bell';
+  let bell = null, bellSent = '', bellWas = '';
+  const saveBell = () => store.set(BELL_KEY, bell ? JSON.stringify({ ...bell, view: undefined, big: undefined }) : '');
+  function loadBell() {
+    try {
+      const b = JSON.parse(store.get(BELL_KEY) || 'null'), c = clockNow();
+      if (!APP || !trip || !b || !APP.on() || b.iso !== c.iso) return;
+      bell = b; bellNews();
+    } catch (e) {}
+  }
+  function bellOff() { if (bell) { bell = null; bellSent = bellWas = ''; saveBell(); APP.stop(); } }
+  // x: the trip under way, e: where it is
+  function bellSend(x, v, e) {
+    const i = e.i, was = JSON.stringify([x.from, x.to, x.few, x.dep, x.late, x.after, x.seat, x.on, i]);
+    if (was === bellWas) return;
+    bellWas = was;
+    const riding = !!x.on[i], cur = riding ? { ride: bellTrain(x, v, i) } : { wait: bellStop(x, v, i, 3) };
+    if (riding ? !cur.ride : !cur.wait) return;
+    const s = JSON.stringify({ key: `${x.iso} ${x.from} ${x.to}`, cur, w: { yes: tr('안내 시작', 'Start'), late: tr('1분 늦음', '1 min late'), off: tr('알림 끄기', 'Turn off'), done: tr('도착할 시각이에요', 'You should be there'),
+      ride: tr('타는 중', 'On board'), turn: tr('문 열림 진동 알림', 'Door alerts') } });
+    if (s !== bellSent) { bellSent = s; APP.start(s); }
+  }
+  const bellMs = (h) => (Math.floor(Date.now() / 30000) - clockNow().now + h) * 30000;
+  // the platform where ride i is boarded: the trains the rider may turn out to be on, each with what comes after it
+  function bellStop(x, v, i, n) {
+    const opts = [];
+    for (let y = x, w = v; w && opts.length < n;) {
+      const o = bellTrain(y, w, i);
+      if (!o) break;
+      opts.push(o);
+      const d = w.rides[i], f = catchTrain(w.tts[d.line], d.stops.map(s => s.name), o.h + 1, !i).best;
+      if (!f) break;
+      y = i ? { ...y, after: Object.assign([], y.after, { [i]: o.h + 1 }), late: Object.assign([], y.late, { [i]: 0 }) } : { ...y, dep: f.dep, late: [], after: [] };
+      for (let k = 0; k < i; k++) { y.after[k] = y.after[k] || 0; y.late[k] = y.late[k] || 0; }
+      w = viewOf(y);
+    }
+    if (!opts.length) return null;
+    const name = nameOf(v.rides[i].stops[0].name);
+    return { i, opts, b: tr(`${name}에서 갈아타면 눌러 주세요. 그때부터 다시 알려 드려요`, `Tap once you have changed at ${name}, and the alerts go on`) };
+  }
+  // one train: every stop the rider passes on it, in clock time. t it leaves (or the rider is there), c what to count down to,
+  // at when to buzz (once the stop before is behind, a minute ahead at most, a minute and a half for getting off), v 1 my side, 2 get off
+  function bellTrain(x, v, i) {
+    const d = v.rides[i], seq = v.seq.filter(q => q.i === i);
+    if (seq.length < 2) return null;
+    const h = d.leg.best.dep - (x.late[i] || 0), next = v.rides[i + 1], seat = seatOf(d, i, x), end = nameOf(d.stops[d.stops.length - 1].name), at0 = hm(d.leg.best.dep);
+    const change = next ? tr(`${toward(LINE[next.line].name)} 갈아타요${d.fastOut ? `, ${d.fastOut.car} 문이 빨라요` : ''}`, `Change to ${LINE[next.line].name}${d.fastOut ? `, quickest at door ${d.fastOut.car}` : ''}`) : '';
+    const ev = seq.slice(1).map((e, k) => {
+      const { s } = e, p = seq[k], name = nameOf(s.name), mine = !!s.side && s.side === seat, left = seq.length - 2 - k;
+      const door = s.side ? tr(`${SIDE[s.side]} 문`, `${SIDE[s.side]} doors`) : tr('문 방향은 몰라요', 'Door side unknown');
+      const o = { id: `${i}-${h}-${e.j}`, t: bellMs(e.t), c: bellMs(e.in), side: s.side || '', v: 0, a: `${name} · ${door}` };   // the name and the side first: a phone cuts the line short
+      o.b = e.last ? change || tr('여기서 내려요', 'Get off here') : `${mine ? tr('내 자리 쪽이 열려요. ', 'Your side opens. ') : ''}${tr(`${left > 1 ? `${left}역 뒤` : '그다음 역'} ${end}에서 ${next ? '갈아타요' : '내려요'}`, `${next ? 'Change' : 'Off'} at ${end}, ${left} stop${left > 1 ? 's' : ''} later`)}`;
+      if (!e.last && !mine) return o;
+      o.v = e.last ? 2 : 1;
+      o.at = Math.min(o.c - 10000, Math.max(bellMs(p.t) + 5000, o.c - (e.last ? 90000 : 60000)));
+      o.va = e.last ? next ? tr(`다음 역 ${name}에서 갈아타요`, `Change at the next stop, ${name}`) : tr(`다음 역 ${name}에서 내려요`, `Get off at the next stop, ${name}`)
+        : tr(`다음 역 ${name}, 내 자리 쪽이 열려요`, `Next stop ${name}: your side opens`);
+      o.vb = e.last ? `${s.side && seat ? mine ? tr(`${door}, 내 자리 쪽이에요`, `${door}, your side`) : tr(`${door}, 반대쪽이에요`, `${door}, the other side`) : door}${change ? '. ' + change : ''}`
+        : tr(`${door}이에요. 잠깐 비켜 주세요`, `${door}. Step aside for a moment`);
+      return o;
+    });
+    return { i, h, d: bellMs(d.leg.best.dep), a: `${at0} ${lineWord(d)}`, btn: tr(`${at0} 안내 시작`, `Start, ${at0}`), ask: tr(`${at0} 열차에 탔나요?`, `Are you on the ${at0}?`),
+      s: d.stand === 'L' || d.stand === 'R' ? tr(`타면 ${SIDE[seat]} 문 앞에 서세요`, `Stand by the ${SIDE[seat].toLowerCase()} doors`) : '', ev, next: next && v.seq.some(q => q.i === i + 1) ? bellStop(x, v, i + 1, 2) : null };
+  }
+  // after a change: the rider is on ride i's train, the one that leaves at h by the timetable (null: the one shown)
+  function onBoard(i, h) {
+    if (!trip) return;
+    if (h != null) { trip.after[i] = h; trip.late[i] = 0; }
+    for (let k = 0; k < i; k++) { trip.after[k] = trip.after[k] || 0; trip.late[k] = trip.late[k] || 0; trip.on[k] = true; }
+    trip.on[i] = true; trip.view = null; saveTrip();
+  }
+  // what the rider told the app's notice while the page was asleep: trains boarded, minutes late
+  function bellNews() {
+    let n = {}; try { n = JSON.parse(APP.news()) || {}; } catch (e) {}
+    for (const r of n.rode || []) onBoard(r.i, r.h);
+    const late = Object.entries(n.late || {});
+    if (trip) for (const [i, k] of late) { for (let q = 0; q <= i; q++) trip.late[q] = trip.late[q] || 0; trip.late[i] += k; trip.view = null; saveTrip(); }
+    return !!((n.rode || []).length || late.length);
+  }
+  function bellTick(c) {
+    if (bellSent && !APP.on() || bell.iso !== c.iso) { const quit = APP.on(); bell = null; bellSent = bellWas = ''; saveBell(); if (quit) APP.stop(); if (current) render(); return; }
+    if (bellNews()) { unpin(); syncWhen(); if (current) render(); }
+  }
+  // the one button that starts it all, for the train picked above
+  function guideButton(dep) {
+    const b = el('button', 'guide'); b.type = 'button';
+    b.append(el('small', null, tr(`${hm(dep)} 열차`, `${hm(dep)} train`)), tr('승하차 안내 시작', 'Start ride guide'));
+    b.addEventListener('click', () => { startTrip(dep); tick(true); });
+    return b;
+  }
+
   // the buttons of a trip, in the summary and on the full screen
   function tripActs() {
     const box = el('div', 'acts4'), t = el('span', 't'), mk = (text, on) => { const b = el('button', 'pillbtn', text); b.type = 'button'; b.addEventListener('click', on); return b; };
@@ -2260,15 +2386,30 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const f = nextTrain(v, e);
       if (f.dep <= clockNow().now) { const { from, to } = trip, big = trip.big; startTripOn(from, to, f.dep, big); return; }
       openTripRoute(); if (trip.big) bigScreen(false);
-      trip = null; autoTrip = true; saveTrip(); syncWhen(); pinDep = f.dep; render();
+      trip = null; saveTrip();
+      bellOff();
+      syncWhen(); pinDep = f.dep; render();
+    });
+    const ring = mk('', () => {
+      const { v, e } = at;
+      if (!trip.on[e.i]) onBoard(e.i, null);
+      else if (bell) bellOff();
+      else { bell = { ...trip, view: undefined, big: undefined }; bellSent = bellWas = ''; saveBell(); bellSend(trip, v, e); }
+      redrawTrip(); tick(true);
     });
     const stop = mk(tr('그만 보기', 'Stop'), endTrip); stop.classList.add('end');
-    box.append(t, mk(tr('1분 늦게', '1 min late'), () => late(2)), back, next, stop);
+    box.append(t, ring);
+    box.append(mk(tr('1분 늦게', '1 min late'), () => late(2)), back, next, stop);
     return { box, set(v, e) {
       at = { v, e };
       const n = (trip.late[e.i] || 0) / 2, f = nextTrain(v, e);
       t.textContent = n ? tr(`${n}분 늦게 맞췄어요`, `Set ${n} min late`) : tr('시간표 기준이에요. 열차가 늦으면 맞춰 주세요', 'This follows the timetable. Train running late? Set it here');
       back.hidden = !n; next.hidden = !f;
+      {
+        const ask = !trip.on[e.i], dep = hm(e.d.leg.best.dep);   // the train is not confirmed yet: nothing buzzes until it is
+        ring.classList.toggle('yes', ask); ring.hidden = !ask && !APP;
+        ring.replaceChildren(...(APP ? [icon('bell', 20)] : []), ask ? tr(`${dep} 안내 시작`, `Start, ${dep}`) : bell ? tr('알림 끄기', 'Buzz off') : tr('진동 알림 받기', 'Buzz me'));
+      }
       if (f) next.textContent = tr(`다음 열차로 ${hm(f.dep)}`, `Next train ${hm(f.dep)}`);
     } };
   }
@@ -2359,18 +2500,23 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   }
   window.addEventListener('popstate', () => { if (mapBig) bigMap(false, true); else if (trip && trip.big) bigScreen(false, true); else pagePop(); });
 
-  // look at the clock: start the trip when the train shown has left, move it on, end it after the last stop.
+  // look at the clock: move the trip on, end it after the last stop.
   // force: draw again though nothing moved
   function tick(force) {
     const c = clockNow();
-    if (!trip && autoTrip && shown && when.now && when.day === c.day && shown.iso === c.iso && c.now >= shown.dep && c.now < shown.until) { startTrip(shown.dep); return; }
+    if (bell) bellTick(c);
+    // the train shown has left two minutes ago and the rider did not say they are on it: on to the next ones
+    // (it is still there under 'already on board')
+    if (!trip && shown && current && when.now && shown.iso === c.iso && c.now >= shown.dep + 4) { shown = null; unpin(); syncWhen(); render(); }
     const v = trip && tripView(), end = v && v.seq[v.seq.length - 1];
-    if (trip && (trip.iso !== c.iso || end && c.now >= end.t + TRIP_TAIL)) { endTrip(); return; }
+    // the first train the rider has not said they are on
+    const ask = v && v.seq.find(x => x.board && !trip.on[x.i]), wait = ask && (v.seq.find(x => x.t > c.now) || end).i >= ask.i;
+    if (trip && (trip.iso !== c.iso || end && c.now >= (wait ? Math.max(end.t, ask.t + 40) : end.t) + TRIP_TAIL)) { endTrip(); return; }
     if (!v) {
       if (!trip || !tripUi) { $('tripbar').hidden = $('tripfull').hidden = true; tripFrame(false, false); tripSaid = tripKey = ''; }
       return;
     }
-    const e = v.seq.find(x => x.t > c.now) || { ...end, over: true };
+    const e = wait ? { ...ask, held: c.now >= ask.t } : v.seq.find(x => x.t > c.now) || { ...end, over: true };
     const key = `${e.i}-${e.j}${e.over ? 'x' : ''} ${c.now}`;
     if (!force && key === tripKey) return;
     tripKey = key;
@@ -2428,6 +2574,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       }
       u.acts.set(v, e);
     }
+    if (bell) bellSend(trip, v, e);
     if (tripLine) tripLine.set(v, e);
     if (tripShown()) markStops(v, e, now);
     // the train changes: its screen comes up, when the rider was following the one before
@@ -3494,13 +3641,17 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     }
   } catch (e) {}
   // a trip under way when the page was closed goes on
-  loadTrip();
+  loadTrip(); loadBell();
   if (trip) { cleared = false; $('from').value = nameOf(trip.from); $('to').value = nameOf(trip.to); setFew(trip.few); }
   fixes = loadLocalFixes();
   updateFixCount();
   $('origin-count').textContent = tr(`${allStations.length}개 역 중 ${Object.keys(ORIGIN).length}개 역에 있어요.`,
     `Notes for ${Object.keys(ORIGIN).length} of ${allStations.length} stations, ${Object.keys(EN_ALL.origin).length} of them in English.`);
   foldMap(store.get('eonumun.tab') === 'name');
+  if (APP) {   // what the buzzes mean, and a way to feel them
+    const b = el('button', 'feel', tr('느껴 보기', 'Try them')); b.type = 'button'; b.addEventListener('click', () => { APP.buzz(1); setTimeout(() => APP.buzz(2), 1600); });
+    $('app-buzz').append(tr(' 화면을 꺼도 내 자리 쪽이 열리기 전에는 짧게 두 번, 내릴 역 앞에서는 길게 세 번 진동이 울려요. ', ' With the screen off it buzzes: two short before your side opens, three long before you get off. '), b);
+  }
   if (paged()) document.body.dataset.page = page;
   if (cleared) { syncPicks(); drawSaved(); } else run();
   booted = true;
