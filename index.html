@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"짱박이","alternateName":["Jjangbaki","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/","description":"수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
 <script>
-window.JJ_SITE = { lang: 'ko', root: '', v: 'a476d8f6b1c6', tt: '7de87392cd86' };
+window.JJ_SITE = { lang: 'ko', root: '', v: '528b3731fee6', tt: '7de87392cd86' };
 (function () {
   var v = null;
   try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
@@ -390,6 +390,7 @@ html[lang="en"] .steps .v { font-family: var(--font-body); font-weight: 700; fon
 .aboard > span { grid-column: 1 / -1; }
 .aboard .pillbtn { padding: 0 4px; }
 .aboard .kind { font-size: 14px; color: var(--muted); }
+:lang(en) .aboard .pillbtn { padding: 0; letter-spacing: -.03em; }   /* '09:13 Express' in a third of a 360px screen */
 .flowhint { font-size: 15px; color: var(--muted); }
 /* starts the guide on board for the train picked: beside the doors on a phone, under the trains on a wide screen */
 .guide { display: grid; justify-items: center; align-content: center; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 14px; background: var(--door); color: var(--door-ink); font-size: 18px; font-weight: 700; line-height: 1.25; text-align: center; }
@@ -677,8 +678,8 @@ body.riding .newver { bottom: calc(176px + env(safe-area-inset-bottom, 0px)); }
   .pfoot button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid var(--cta-line); border-radius: 14px; background: var(--cta); color: var(--cta-ink); font-size: 18px; font-weight: 700; line-height: 1.3; text-align: left; }
   .pfoot button small { display: block; font-size: 14.5px; font-weight: 500; color: var(--on-bar); }
   .pfoot button .ico { margin-left: auto; }
-  .pfoot.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
-  .pfoot.two > button:first-child { justify-content: center; text-align: center; padding-inline: 8px; }
+  .pfoot.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
+  .pfoot.two > button:not(.guide) { justify-content: center; text-align: center; padding-inline: 8px; }
   .pfoot.two .guide { display: grid; gap: 0; border: 0; background: var(--door); color: var(--door-ink); text-align: center; padding: 6px 8px; }
   .pfoot.two .guide small { font-size: 14.5px; color: inherit; }
   .pfoot.home button { justify-content: center; background: var(--panel); color: var(--ink); border-color: var(--btn-line); }
@@ -1920,7 +1921,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const foot = el('div', 'pfoot' + (start ? ' two' : '')), fb = el('button'); fb.type = 'button';
     if (start) fb.append(tr('역마다 문 보기', 'Every stop')); else fb.append(tr('역마다 문 보기', 'Doors at every stop'), icon('go', 22));
     fb.addEventListener('click', () => goPage('doors', 0));
-    foot.append(fb); if (start) { if (paged()) foot.append(start); else under.insertBefore(start, under.querySelector('.aboard')); } sum.append(foot);
+    if (start) { if (paged()) foot.append(start); else under.insertBefore(start, under.querySelector('.aboard')); } foot.append(fb); sum.append(foot);
     out.append(sum);
     // the answer in one line, right under the doors
     const ans = $('go-ans'), t0 = standText(rides[0]);
@@ -2024,13 +2025,13 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   // the trains that left a moment ago, for a rider who looks this up already on board
   function leftTrains(left, L0) {
     const box = el('div', 'aboard');
-    box.append(el('span', null, tr('이미 탔다면', 'Already on board?')));
+    box.append(el('span', null, tr('이미 탔다면 시각을 눌러 승하차 안내 시작', 'Already on board? Tap to start guide')));
     const kinds = new Set(left.map(p => p.legs[0].kind).filter(Boolean));
     for (const p of left) {
       const b = el('button', 'pillbtn', hm(depOf(p))), k = kinds.size > 1 ? p.legs[0].kind : null;
       b.type = 'button';
       if (k) b.append(' ', el('span', 'kind', kindWord(L0, k)));
-      b.setAttribute('aria-label', tr(`${hm(depOf(p))}에 떠난 열차에 탔어요`, `I am on the ${hm(depOf(p))} train`));
+      b.setAttribute('aria-label', tr(`이미 탄 ${hm(depOf(p))} 열차로 승하차 안내 시작`, `Start ride guide on the ${hm(depOf(p))} train I am on`));
       b.addEventListener('click', () => startTrip(depOf(p)));
       box.append(b);
     }
