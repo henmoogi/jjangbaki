@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"짱박이","alternateName":["Jjangbaki","Seoul Subway Door Side Guide"],"url":"https://henmoogi.github.io/jjangbaki/","description":"수도권 지하철 경로를 찾으면 역마다 어느 쪽 문이 열리는지, 덜 열리는 쪽(짱박 자리), 빠른 환승 칸, 탈 열차 시각을 보여 줍니다.","inLanguage":"ko","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"image":"https://henmoogi.github.io/jjangbaki/og.png","screenshot":"https://henmoogi.github.io/jjangbaki/og.png","spatialCoverage":{"@type":"Place","name":"Seoul Metropolitan Area, South Korea"},"license":"https://opensource.org/licenses/MIT"}</script>
 <script>
-window.JJ_SITE = { lang: 'ko', root: '', v: '61df270dad04', tt: '7de87392cd86' };
+window.JJ_SITE = { lang: 'ko', root: '', v: 'c324c83c4f74', tt: '7de87392cd86' };
 (function () {
   var v = null;
   try { v = localStorage.getItem('eonumun.lang'); } catch (e) {}
@@ -72,6 +72,7 @@ window.JJ_SITE = { lang: 'ko', root: '', v: '61df270dad04', tt: '7de87392cd86' }
 @media (min-width: 560px) { :root { --dw: 124px; } }
 @media (max-width: 359px) { :root { --dw: 82px; } .steps .w { display: none; } }
 @media (max-width: 559px) { html[lang="en"] .steps .from { display: none; } }
+@media (max-width: 399px) { html[lang="en"] .steps .lb { white-space: normal; height: auto; padding-top: 2px; padding-bottom: 2px; line-height: 1.15; } }   /* 'Gyeongui-Jungang Line' ran into the answer beside it */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word;
   padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
@@ -801,6 +802,182 @@ html[data-skin="line2"] .tripbar .x { background: var(--panel); color: var(--ink
 </style>
 <script>(function () { var k = null; try { k = localStorage.getItem('eonumun.skin'); } catch (e) {} if (k !== 'sky') document.documentElement.dataset.skin = 'line2'; })();   // before the page is drawn: the old Line 2 cars unless the rider picked the pale sky
 </script>
+<script>
+// Samsung Internet repaints every page dark when the phone is in dark mode, whatever color-scheme says (seen on the rider's
+// phone 2026-12-31, v30). This keeps the page light there. Nothing here runs in any other browser.
+//
+// How the repainting works (measured on a Galaxy by github.com/GUMBOKIM/samsung-forced-dark-mode, MIT; rules written anew here):
+// each colour keeps its tint and only its lightness is moved into a band that depends on what is painted:
+//   gradients .02-.12 | borders .27-.33 | shadows .28-.33 | SVG shapes .50-.70 (turned over under 20px) | letters .29-1, turned over
+// The bands do not overlap, so one filter on <html>, which works on the colours after the repainting, can open each band up again.
+//   1. notice: a white SVG image drawn on a canvas reads 179, not 255. Kept for the next visit, so the first drawing is right.
+//   2. rewrite the style sheet: every colour becomes the one that ends up, repainted, where the filter expects it.
+//      Backgrounds become one-colour gradients, because a button's plain background has a band of its own. Under each lies an
+//      empty layer: a rounded box with a single layer is drawn as a picture and halved once more (the rider's phone, v31).
+//   3. the filter. The background band is only 26 steps wide, so its table is fitted to the colours the page uses most.
+// The scripts that paint by themselves (line badges, the map) ask samPaint(colour, band).
+window.samPaint = null;
+(function () {
+  var KEY = 'eonumun.sam', D = document, H = D.documentElement;
+  var test = /[?&]sam=1/.test(location.search);   // for the emulator and for looking at the page on a PC
+  if (!/SamsungBrowser/i.test(navigator.userAgent) && !test) return;
+  if (/[?&]sam=0/.test(location.search)) return;   // to compare
+  if (!window.JJ_SITE) return;   // the claude.ai copy sits in a frame that may not load itself again
+  var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  var on = get() === '1';
+
+  function look(cb) {
+    var im = new Image(); im.onerror = function () { cb(null); };
+    im.onload = function () { try { var c = D.createElement('canvas'); c.width = c.height = 1; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 1, 1); cb(x.getImageData(0, 0, 1, 1).data[0]); } catch (e) { cb(null); } };
+    im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>');
+  }
+  function check() {
+    look(function (v) {
+      window.samSeen = v;
+      if (v === null) return;
+      var now = v > 165 && v < 195;   // other values: a rule set this was not made for, so leave the page as it comes
+      if (now === on) return;
+      try {
+        var past = (sessionStorage.getItem(KEY) || '').split(',').filter(function (x) { return x && Date.now() - x < 30000; });
+        if (past.length > 2) return;   // never a loop of reloads
+        sessionStorage.setItem(KEY, past.concat(Date.now()).join()); localStorage.setItem(KEY, now ? '1' : '0');
+        if (get() === (now ? '1' : '0')) location.reload();   // the page comes back as it was: route, trip and look are kept
+      } catch (e) {}
+    });
+  }
+  check();
+  // dark mode can be switched while the page is open, and nothing tells the page: look again every two seconds
+  setInterval(function () { if (!D.hidden) check(); }, 2000);
+  D.addEventListener('visibilitychange', function () { if (!D.hidden) check(); });
+  if (!on) return;
+
+  var Y = function (c) { return .299 * c[0] + .587 * c[1] + .114 * c[2]; }, clip = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var shift = function (c, d) { return [clip(c[0] + d), clip(c[1] + d), clip(c[2] + d)]; };
+  var withY = function (c, y) { var a = -1, b = 1, m, i; for (i = 0; i < 22; i++) { m = (a + b) / 2; if (Y(shift(c, m)) < y) a = m; else b = m; } return shift(c, a); };
+  // what the filter makes of a repainted value: [value, result] corners
+  var F = [[0, 0], [.02, 0], [.12, 1], [.14, .88], [.27, .86], [.33, .58], [.39, .88], [.42, 1], [.5, .88], [.7, .12], [1, 0]];
+  var filt = function (v) { for (var i = 1; i < F.length; i++) if (v <= F[i][0]) { var a = F[i - 1], b = F[i]; return a[1] + (v - a[0]) / (b[0] - a[0]) * (b[1] - a[1]); } return 0; };
+  var back = function (t) { return t >= .88 ? .5 - (t - .88) / .12 * .08 : t >= .12 ? .7 - (t - .12) / .76 * .2 : 1 - t / .12 * .3; };
+  // band: b background, t letters and small icons, g big SVG shapes, l lines, s shadows. wanted colour -> repainted value
+  var bands = {
+    b: function (t) { return [.02 + t[0] * .1, .02 + t[1] * .1, .02 + t[2] * .1]; },
+    t: function (t) { var p = t.map(back), y = Y(p); return y < .4 ? withY(p, .4) : p; },
+    g: function (t) { var p = t.map(function (v) { return back(Math.max(v, .12)); }), y = Y(p); return y < .5 ? withY(p, .5) : y > .7 ? withY(p, .7) : p; },
+    l: function (t) { var y = Y(t), q = .27 + clip((.86 - y) / .28) * .06; return t.map(function (v) { return q - (v - y) / 4.7; }); }
+  };
+  bands.i = bands.g;   // small shapes in a drawing of several colours
+  bands.s = function (t) { var p = bands.l(t); return Y(p) < .28 ? withY(p, .281) : p; };
+  var source = {   // repainted lightness -> the lightness to ask for
+    b: function (y) { return (y - .02) / .1; }, t: function (y) { return Math.min(.845, 1 - (y - .29) / .71); }, g: function (y) { return (y - .5) / .2; }, i: function (y) { return Math.min(.845, 1 - (y - .5) / .2); },
+    l: function (y) { return (y - .27) / .06; }, s: function (y) { return (y - .28) / .05; }
+  };
+  var fit = [{}, {}, {}], memo = {};
+  function conv(c, band, weight) {   // c: [r, g, b] 0-1
+    var p = bands[band](c);
+    // steps: white has the top one to itself, and the -.25 keeps the cream, the panel and the map ground on steps of their own
+    if (band === 'b') { p = p.map(function (v, i) { var q = c[i] > .998 ? 31 : Math.round(v * 255 - .25), w = fit[i][q] || (fit[i][q] = [0, 0]); w[0] += c[i] * (weight || 1); w[1] += weight || 1; return q / 255; }); }
+    var s = withY(p, clip(source[band](Y(p)))).map(function (v) { return Math.round(v * 255); });
+    if (band !== 'b') return s;
+    // whole numbers in, whole numbers out: the neighbour that lands nearest the step
+    var best = s, d0 = 99, i, j, k, miss = function (v, w) { var e = Math.abs(v * 255 - w * 255); return e + (Math.round(v * 255) === Math.round(w * 255) ? 0 : 5); };
+    for (i = -2; i < 3; i++) for (j = -2; j < 3; j++) for (k = -2; k < 3; k++) {
+      var q = [s[0] + i, s[1] + j, s[2] + k]; if (Math.min(q[0], q[1], q[2]) < 0 || Math.max(q[0], q[1], q[2]) > 255) continue;
+      var y = Y(q) / 255, o = .02 + y * .1 - y, d = miss(q[0] / 255 + o, p[0]) + miss(q[1] / 255 + o, p[1]) + miss(q[2] / 255 + o, p[2]);
+      if (d < d0) { d0 = d; best = q; }
+    }
+    return best;
+  }
+  function parse(s) {
+    var m = /^#([0-9a-f]{3,8})$/i.exec(s), h;
+    if (m) { h = m[1]; if (h.length < 5) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }).concat(h.length > 6 ? parseInt(h.substr(6), 16) / 255 : 1); }
+    m = /^rgba?\(([^)]+)\)$/i.exec(s); if (!m) return null;
+    h = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); return [h[0] / 255, h[1] / 255, h[2] / 255, h.length > 3 ? h[3] : 1];
+  }
+  var paint = window.samPaint = function (s, band, weight) {
+    var k = s + band; if (memo[k] && !weight) return memo[k];
+    var c = parse(s); if (!c) return s;
+    var q = conv(c.slice(0, 3), band, weight);
+    return memo[k] = c[3] < 1 ? 'rgba(' + q + ',' + c[3] + ')' : 'rgb(' + q + ')';
+  };
+  var NONE = ',linear-gradient(transparent,transparent)', layer = function (c) { return 'linear-gradient(' + c + ',' + c + ')' + NONE; };
+  window.samBack = function (s) { return layer(paint(s, 'b')); };
+  window.samLines = function (list) { list.forEach(function (c) { paint(c, 'b', 45); }); };   // the line colours keep steps of their own
+
+  // ---- the style sheet ----
+  // strong frames: a border can only come out pale, so these are drawn as the lowest layer of the background
+  var MORE = 'body{background:none}body::before{content:"";position:fixed;left:0;right:0;top:-80px;height:calc(100lvh + 160px);z-index:-1;background:var(--ground)}'
+    + '.pick .win{border-color:transparent;background:linear-gradient(var(--win),var(--win)) padding-box,linear-gradient(var(--win-line),var(--win-line)) border-box}'
+    + '.pick.active .win,.pick:focus-within .win{background:linear-gradient(var(--win-on),var(--win-on)) padding-box,linear-gradient(var(--win-line-on),var(--win-line-on)) border-box;border-color:transparent;box-shadow:none}'
+    + '.swap-s{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(var(--deep),var(--deep)) border-box}'
+    + '.opill,.pillbtn{border-color:transparent}'
+    + '.opill{background:linear-gradient(var(--bar),var(--bar)) padding-box,linear-gradient(var(--opt-line),var(--opt-line)) border-box}'
+    + '.pillbtn{background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(var(--btn-line),var(--btn-line)) border-box}'
+    + '.tchip[aria-pressed="true"] small{opacity:1;color:#D9E6DC}'   // letters let through half way land in the wrong band
+    + 'html[data-skin="line2"] .turns button:not([aria-current="true"]){background:#1F8255}'
+    + '.notch{box-shadow:none}.turns button:not([aria-current="true"]),.tchip[aria-pressed="true"]{border-color:transparent}'
+    + 'html[data-skin="line2"] .pick .win{border-color:transparent;background:linear-gradient(#E6EDEA,#E6EDEA) padding-box,linear-gradient(#B0B8B0,#B0B8B0) border-box}'
+    + 'html[data-skin="line2"] .pick.active .win,html[data-skin="line2"] .pick:focus-within .win{background:linear-gradient(var(--win-on),var(--win-on)) padding-box,linear-gradient(var(--win-line-on),var(--win-line-on)) border-box}'
+    + 'html[data-skin="line2"] .swap-s{border-color:transparent;background:linear-gradient(var(--green),var(--green)) padding-box,linear-gradient(var(--acc),var(--acc)) border-box}'
+    + 'html[data-skin="line2"] .opill{background:linear-gradient(var(--cream),var(--cream)) padding-box,linear-gradient(var(--opt-line),var(--opt-line)) border-box}'
+    + 'html[data-skin="line2"] .go{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(var(--green),var(--green)) border-box}'
+    + 'html[data-skin="line2"] #lang::before{box-shadow:none}'
+    + 'html[data-skin="line2"] :is(.rtop,.ride-head,.pagetop){box-shadow:none;background:linear-gradient(var(--cream),var(--cream)) left bottom/100% 5px no-repeat,linear-gradient(#1F5532,#1F5532) left bottom/100% 7px no-repeat,linear-gradient(118deg,var(--green) 0 calc(100% - 84px),#1F5532 calc(100% - 84px))}';
+  var COL = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi, sheet = [].filter.call(D.querySelectorAll('style'), function (s) { return s.textContent.indexOf('--ground:') > 0; })[0];
+  var css = (sheet.textContent + MORE).replace(/\/\*[\s\S]*?\*\//g, '');
+  var names = {}, more = true, dec = /(--[\w-]+)\s*:\s*([^;{}]+)/g, m;
+  while (more) { more = false; dec.lastIndex = 0; while ((m = dec.exec(css))) if (!names[m[1]] && (/^\s*(#|rgb)/.test(m[2]) || (m[3] = /^\s*var\((--[\w-]+)/.exec(m[2])) && names[m[3][1]])) more = names[m[1]] = true; }
+  var HEAVY = /^--(ground|panel|cream|green|win-on|mapbg|door|bar|pill|wall|alarm)$/;
+  var turn = function (v, band, w) { return v.replace(COL, function (c) { return paint(c, band, w); }).replace(/var\((--[\w-]+)/g, function (a, n) { return names[n] ? a + '-' + band : a; }).replace(/\bcurrentColor\b/g, band === 'l' ? 'currentColor' : '$&'); };
+  var one = /^\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|var\(--[\w-]+(\s*,\s*var\(--[\w-]+\))?\))\s*(!important)?\s*$/i;
+  css = css.replace(/([^{}]*)\{([^{}]*)\}/g, function (all, sel, body) {
+    if (/^\s*(from|to|[\d.]+%)\s*$/.test(sel)) return all;
+    return sel + '{' + body.replace(/([\w-]+)(\s*:\s*)((?:[^;(]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+)/g, function (d, p, c, v) {
+      if (/^--/.test(p)) { if (!names[p]) return d; return ['b', 't', 'g', 'i', 'l', 's'].map(function (b) { return p + '-' + b + c + turn(v, b, b === 'b' && /line2/.test(sel) === (H.dataset.skin === 'line2') ? HEAVY.test(p) ? 400 : 4 : 0); }).join(';') + ';' + p + c + turn(v, /^--t\d$/.test(p) ? 'g' : 't'); }
+      if (p === 'background' || p === 'background-color') {
+        if (!/#|rgb|var\(/.test(v)) return d;
+        if (one.test(v)) { var imp = /!important/.test(v) ? '!important' : ''; v = layer(turn(v.replace('!important', '').trim(), 'b', /srow|\.turns/.test(sel) ? 60 : 0)) + imp; return (p === 'background' ? p : 'background-image') + c + v; }
+        return p + c + turn(v, 'b', /\.win|\.rtop/.test(sel) ? 60 : 0) + (/gradient/.test(v) ? NONE : '');
+      }
+      if (p === 'color' || /^text-decoration/.test(p) || p === 'caret-color') return p + c + turn(v, 't');
+      if (/^(border|outline)/.test(p)) return /width|radius|style|offset/.test(p) ? d : p + c + turn(v, 'l');
+      if (p === 'box-shadow') return p + c + turn(v, 's');
+      if (p === 'stop-color') return p + c + turn(v, 'b');
+      if (p === 'fill' || p === 'stroke') {
+        if (/\.veil/.test(sel)) return p + c + v;   // a flat gradient over everything: repainted like a background
+        return p + c + turn(v.replace(/url\([^)]*\)\s*/, ''), /\.lbl|\.nm|\.tag|text/.test(sel) ? 't' : 'g');
+      }
+      return d;
+    }) + '}';
+  });
+  sheet.disabled = true;
+  var st = D.createElement('style'); st.setAttribute('data-sam', ''); st.textContent = css + 'html{filter:url(#sam-f)}.ico,.zbig svg,#zfit svg{filter:url(#sam-i)}.ico.big{filter:url(#sam-b)}.skin svg{--ink:var(--ink-g)}'; sheet.after(st);
+  sheet.media = 'not all';
+
+  // ---- the filter ----
+  window.samFilter = function () {
+    var N = 256, tab = [0, 1, 2].map(function (c) { var a = [], i, w; for (i = 0; i < N; i++) {
+      w = i <= 31 && fit[c][i];
+      // the phone scatters a gradient over neighbouring steps, and lands up to two beside the one aimed at (reds of a green,
+      // seen in the rider's captures): the steps round a much used colour give that colour too, unless another one is there
+      if (i <= 31 && !(w && w[1] >= 40)) [1, -1, 2, -2].some(function (d) { var n = fit[c][i + d]; if (n && n[1] >= 400) { w = n; return true; } });
+      a.push(clip(w ? w[0] / w[1] : filt(i / (N - 1))).toFixed(3));
+    } return a.join(' '); });
+    var d = D.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg width="0" height="0"><filter id="sam-f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer>' + ['R', 'G', 'B'].map(function (c, i) { return '<feFunc' + c + ' type="table" tableValues="' + tab[i] + '"/>'; }).join('') + '</feComponentTransfer></filter>'
+      // icons take the colour of the letters, but are repainted as shapes: move them into the letters' band (small, then big)
+      + [['sam-i', 2.55, -1.485], ['sam-b', -4.55, 2.775]].map(function (f) { var r = [.299, .587, .114].map(function (w) { return w * f[1]; });
+        return '<filter id="' + f[0] + '" color-interpolation-filters="sRGB"><feColorMatrix values="' + [0, 1, 2].map(function (i) { return r.map(function (w, j) { return (w + (i === j ? 1 : 0)).toFixed(4); }).join(' ') + ' 0 ' + f[2]; }).join(' ') + ' 0 0 0 1 0"/></filter>'; }).join('') + '</svg>';
+    var old = D.getElementById('sam-f'); if (old) old.closest('div').replaceWith(d); else H.appendChild(d);
+  };
+  samFilter();   // beside <body>, which is not there yet
+  D.addEventListener('DOMContentLoaded', function () {
+    samFilter();
+    [].forEach.call(D.querySelectorAll('.skin svg *'), function (e) { var r = e.getBoundingClientRect(); if (r.width < 20 && r.height < 20) ['fill', 'stroke'].forEach(function (k) { var v = e.getAttribute(k); if (/^var/.test(v)) e.setAttribute(k, v.replace(')', '-i)')); }); });
+  });   // again with the colours the scripts painted
+  H.classList.add('sam');
+})();
+
+</script>
 
 </head>
 <body>
@@ -1385,6 +1562,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
 (function () {
   const R = makeRouter(DATA);
   const LINE = R.lines;
+  if (window.samPaint) samLines(Object.values(LINE).map(l => l.color));
   // stations where a train held for another to pass stands on the siding (any direction: when boarding, the train's own
   // way in is not known yet here)
   const waitAt = new Set(Object.keys(DATA.waitDoors || {}).map(k => k.split('|').slice(0, 2).join('|')));
@@ -1404,7 +1582,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
   };
   function icon(name, size) {
     const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), d = ICON[name], fill = d[0] === '*';
-    for (const [k, x] of [['viewBox', '0 0 24 24'], ['width', size], ['height', size], ['class', 'ico' + (/^[LRU]$/.test(name) ? ' tri' : '')], ['aria-hidden', 'true'], ['focusable', 'false']]) v.setAttribute(k, x);
+    for (const [k, x] of [['viewBox', '0 0 24 24'], ['width', size], ['height', size], ['class', 'ico' + (/^[LRU]$/.test(name) ? ' tri' : '') + (window.samPaint && size * (/^star/.test(name) ? 18.6 : 17.2) >= 480 ? ' big' : '')], ['aria-hidden', 'true'], ['focusable', 'false']]) v.setAttribute(k, x);
     p.setAttribute('d', fill ? d.slice(1) : d);
     if (fill) p.setAttribute('fill', 'currentColor');
     else for (const [k, x] of [['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2.2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']]) p.setAttribute(k, x);
@@ -1449,7 +1627,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     const n = parseInt(hexColor.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2] > 0.24 ? '#14181D' : '#FFFFFF';
   };
-  const paintBadge = (b, L) => { b.style.background = LINE[L].color; b.style.color = inkOn(LINE[L].color); };
+  const paintBadge = (b, L) => { const c = LINE[L].color, k = inkOn(c); b.style.background = window.samPaint ? samBack(c) : c; b.style.color = window.samPaint ? samPaint(k, 't') : k; };
 
   // ---- state ----
   let fixes = {};          // key -> {side}
@@ -3161,7 +3339,9 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
     // the end pin's dark face has its name cut out the same way: under a forced dark the face turns light and the name stays the ground
     const pinF = cutOut('pin-f', {}), pinM = alphaMask('pin-m', {});
     // a fixed colour (line badges) painted the same way; the flat colour is the fallback
+    const lineOf = (color) => window.samPaint ? samPaint(color, 'g') : color;   // Samsung Internet's repainting (samsung.part.js)
     const paintOf = (color) => {
+      if (window.samPaint) return lineOf(color);
       if (!paints.has(color)) { const id = 'pb-c' + paints.size; solid(id, { 'stop-color': color }); paints.set(color, `url(#${id}) ${color}`); }
       return paints.get(color);
     };
@@ -3173,7 +3353,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const runs = l.runs.filter(r => r.D.length > 1);
       if (!runs.length) continue;
       const cls = 'ml' + (l.id === 'gtxa' ? ' gx' : l.id === 'gtxa-in' ? ' gxi' : LIGHT_RAIL.has(l.id) ? ' lr' : '');
-      mk('path', { d: runs.map(r => dOf(r.D)).join(''), class: cls, style: '--c:' + info(l.id).color }, gNet);
+      mk('path', { d: runs.map(r => dOf(r.D)).join(''), class: cls, style: '--c:' + lineOf(info(l.id).color) }, gNet);
     }
     const stopD = {}; let stopAll = '', icD = '';
     for (const s of stations) {
@@ -3182,7 +3362,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       stopD[id] = (stopD[id] || '') + dot(s.pts[0]);
       stopAll += dot(s.pts[0]);
     }
-    for (const id in stopD) mk('path', { d: stopD[id], class: 'so', style: '--c:' + info(id).color }, gNet);
+    for (const id in stopD) mk('path', { d: stopD[id], class: 'so', style: '--c:' + lineOf(info(id).color) }, gNet);
     mk('path', { d: stopAll, class: 'si' }, gNet);
     mk('path', { d: icD, class: 'io' }, gNet);
     mk('path', { d: icD, class: 'ii' }, gNet);
@@ -3311,7 +3491,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
         const g = mk('g', { class: 'bdg', transform: `translate(${f2(x)} ${f2(y)})` }, gB);
         // badge face and dark lettering keep their colours under forced dark; white lettering already does as a flat colour
         mk('rect', { x: f2(-w / 2), y: -h / 2, width: w, height: h, rx: h / 2, fill: paintOf(I.color) }, g);
-        mk('text', { y: 3.4, fill: lum(I.color) > 0.36 ? paintOf('#15202A') : '#FFFFFF' }, g).textContent = I.short;
+        mk('text', { y: 3.4, fill: window.samPaint ? samPaint(lum(I.color) > 0.36 ? '#15202A' : '#FFFFFF', 't') : lum(I.color) > 0.36 ? paintOf('#15202A') : '#FFFFFF' }, g).textContent = I.short;
       });
       // station markers block every label but their own (a little give at the rim)
       for (const s of stations) if (s.ic || SZ.stops || (route && route.st.has(s))) { const r = markerR(s) - 1.5, b = [X(s.bx0) - r, X(s.by0) - r, X(s.bx1) + r, X(s.by1) + r]; b.off = veiled && !route.st.has(s); grid.add(b, s.i); }
@@ -3592,7 +3772,7 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
       const st = new Set(), big = new Set(), pts = [];
       let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
       rides.forEach((d, ri) => {
-        const color = info(d.line).color;
+        const color = lineOf(info(d.line).color);
         let path = '', dots = '';
         for (let i = 1; i < d.stops.length; i++) {
           const seg = segment(d.line, d.stops[i - 1].name, d.stops[i].name);
@@ -3609,7 +3789,10 @@ if (typeof module !== 'undefined') module.exports = { makeRouter, doorAt, descri
           if ((i === 0) || last) big.add(s);            // ends of every ride: start, transfers, destination
           else if (!s.ic && p) dots += dot(p);
         });
-        if (dots) { mk('path', { d: dots, class: 'rso', style: '--c:' + color }, gd); mk('path', { d: dots, class: 'rsi' }, gd); }
+        if (dots) {
+          const o = mk('path', { d: dots, class: 'rso', style: '--c:' + color }, gd), w = mk('path', { d: dots, class: 'rsi' }, gd);
+          if (window.samPaint && dots.lastIndexOf('M') === 0) { o.style.setProperty('--c', samPaint(info(d.line).color, 'i')); w.style.stroke = 'var(--mapbg-i)'; }   // one dot alone is a small shape
+        }
       });
       let capD = '';
       for (const s of st) if (s.ic || big.has(s)) capD += capsule(s.pts);
